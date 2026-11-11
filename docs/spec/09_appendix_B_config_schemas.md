@@ -113,6 +113,24 @@ sensors:
   fs3000: {enabled: false, variant: 1005}
   arducam: {enabled: false, working_distance_mm: null, lens_position: null, resolution: [2304, 1296]}
   mlx90640: {hfov_deg: 55, vfov_deg: 35}   # Adafruit 55 x 35 deg listing; confirm at T7.4
+  # T7.1 / M1 / M2 (2026-11-11)
+  fs3000_table_1005: {counts: [409, 915, 1522, 2066, 2523, 2908, 3256, 3572, 3686],
+                      wind_ms: [0.0, 1.07, 2.01, 3.00, 3.97, 4.96, 5.98, 6.99, 7.23]}   # Renesas datasheet Figure 2; linear between points
+  fs3000_i2c_address: 0x28
+  bme280: {enabled: true}
+  tsl2591: {enabled: true, start_gain: high, allow_max_gain: false}
+  mlx90640_max_retries: 5
+  simulated:                            # INVENTED, laptop runs and tests only
+    air_temp_c: 24.0
+    humidity_pct: 50.0
+    pressure_hpa: 995.0
+    noise_sd: {air_temp_c: 0.05, humidity_pct: 0.5, pressure_hpa: 0.1, lux_fraction: 0.01, wind_ms: 0.05, pixel_c: 0.1}
+    lux_by_light_source: {led_lamp: 12000.0, window: 20000.0, sunlight: 60000.0}
+    wind_ms_by_fan_state: {"off": [0.0, 0.05], low: [0.5, 1.0], high: [1.5, 3.0]}
+    leaf_offset_c: -1.0
+    card_offset_c: 2.5
+    leaf_block: [8, 16, 10, 20]          # rows [start, stop), cols [start, stop) in the 24 x 32 frame
+    card_block: [2, 6, 24, 30]
 uncertainty:
   sigma_leaf_temp_c: 1.0                # placeholders; replace after thermal calibration
   sigma_air_temp_c: 0.5
