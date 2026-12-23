@@ -145,11 +145,11 @@ printed and the script goes on. The last line gives a count of each status.
 
 Run it four times:
 
-| Run | Setup | Expected (values from 2026-12-22, sensor alone on a bus) |
+| Run | Setup | Expected (sensor alone on a bus; still-air and backward-fan values from the 2026-11-27 bench test) |
 | --- | --- | --- |
 | a | Still air (cover the sensor with a cup) | count about 443–454 (this unit's zero is about 447, noise about ±4), about 0.07–0.09 m/s, `ok`. |
-| b | Fan blowing **along** the AIRFLOW arrow printed on the board | A steady value, for example count 2977 = **5.16 m/s**, `ok`. If the fan is very close: count about 3891, `overflow`. |
-| c | Fan blowing **against** the arrow | count 204–223: status **`reverse_or_below_zero`**, m/s `nan` (before 2026-12-22 this was wrongly shown as 0.00 m/s `ok`). **Known gap:** weaker backward flow (285–291 counts on 2026-12-22) still reads 0.00 m/s `ok` with the provisional cut-off of 238 counts, until wind_check.py sets a per-unit threshold. |
+| b | Fan blowing **along** the AIRFLOW arrow printed on the board | A steady value, for example count 2977 = **5.16 m/s**, `ok` (2026-12-22). If the fan is very close: count about 3891, `overflow`. |
+| c | Fan blowing **against** the arrow | count 204–223: status **`reverse_or_below_zero`**, m/s `nan` (before 2026-12-22 this was wrongly shown as 0.00 m/s `ok`). **Known gap:** weaker backward flow (285–291 counts in the 2026-11-27 bench test) still reads 0.00 m/s `ok` with the provisional cut-off of 238 counts, until wind_check.py sets a per-unit threshold. |
 | d | Still air again | the same as run a |
 
 - If the library loaded, its m/s should be within about 0.05 m/s of the raw decoder. They agreed

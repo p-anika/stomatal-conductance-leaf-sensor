@@ -53,7 +53,7 @@ So the whole program can be built and tested on the laptop before the hardware a
 - **Rejected alternatives:**
   - Stepping the TSL gain back up (not in the spec; it could flip gains every reading).
   - Treating every count below 409 as reverse flow, for now. Still air on this unit sat at
-    443–454 counts (zero about 447, noise about ±4), so a much tighter cut-off would work for
+    443–454 counts in the 2026-11-27 bench test (zero about 447, noise about ±4), so a much tighter cut-off would work for
     this unit. But the zero point differs from unit to unit, so it should be measured, not
     guessed. That is open item M4 (wind_check).
   - Retrying reverse or overflow readings. These are real answers from the sensor, not bus errors.
@@ -76,18 +76,18 @@ interpolation; no physics involved.
 4. Cut-off = 409 − 171 = **238 counts**. Below 238 the reading is `reverse_or_below_zero`; from 238
    to 409 it is 0 m/s. In words: a reading is called reverse only when it is further below zero
    than the sensor's own stated error.
-5. Check with the Pi data (2026-12-22):
-   - Still air read 443–454 counts (→ 0.07–0.09 m/s, ok).
+5. Check with the Pi data:
+   - Still air read 443–454 counts (→ 0.07–0.09 m/s, ok) in the 2026-11-27 bench test.
    - The fan blowing backwards gave 204 and 223 counts (→ `reverse_or_below_zero`), but also
      285–291 counts. Those are **above** the 238 cut-off, so they are still reported as 0 m/s ok.
    - So 171 is a **provisional** default. It catches strong reverse flow, not weak reverse flow.
    - The fix planned in M4 (wind_check.py) is a per-unit threshold: this unit's measured zero
      offset minus k × its noise SD, stored in calibration.json.
    - A correction: an earlier version of this page said "still air dipped to about 304". That came
-     from runs in the bring-up log that had no label; I assumed they were still air. They were
-     not.
+     from unlabelled runs in the 2026-12-22 log (304–519 counts). I assumed they were still air.
+     In fact they were taken while rotating the sensor to find the airflow direction.
 
-**Fan along the arrow.** Count 2977 lies between 2908 (4.96 m/s) and 3256 (5.98 m/s):
+**Fan along the arrow (2026-12-22).** Count 2977 lies between 2908 (4.96 m/s) and 3256 (5.98 m/s):
 4.96 + (2977 − 2908) / (3256 − 2908) × (5.98 − 4.96) = 4.96 + 0.198 × 1.02 = **5.16 m/s**, matching
 the Pi's reading.
 
@@ -106,7 +106,7 @@ fixed manual focus. Software: Python 3.13 on Raspberry Pi OS (Debian 13).
   FS3000 was checked only alone on a bus; the bus-3 setup is untested until its cable arrives.
   See `docs/pi_first_run_checklist.md`.
 - **The reverse-flow cut-off is provisional.** On this unit, backward-fan readings of 285–291
-  counts still pass as 0 m/s ok. It waits for the per-unit threshold from M4. Reverse flow weaker than about
+  counts (2026-11-27 bench test) still pass as 0 m/s ok. It waits for the per-unit threshold from M4. Reverse flow weaker than about
   0.36 m/s cannot be told apart from still air; it reads 0 m/s.
 - **Retries:** they are recorded in `sensor_log.csv` (`wind_attempts`, `thermal_attempts`). Rows
   that needed retries get the flag `<sensor>_retried`. That flag is information only: it

@@ -15,7 +15,7 @@ Code: `acquisition/sensors.py` (BME280, TSL2591, MLX90640, FS3000) and
   - **Fix:** the FS3000 gets its own hardware I2C bus, **bus 3** (`dtoverlay=i2c3`,
     config `sensors.fs3000.i2c_bus: 3`).
   - It is unplugged until the Qwiic-to-female cable arrives, so the bus-3 setup is **untested**.
-- **FS3000 alone on a bus (same day):**
+- **FS3000 alone on a bus** (still-air and backward-fan rows: 2026-11-27 bench test; fan-along-the-arrow and stuck-bus rows: 2026-12-22):
 
   | Condition | Count | Reading |
   | --- | --- | --- |
