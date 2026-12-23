@@ -383,7 +383,9 @@ def make_row(cfg: dict[str, Any], session_id: str, now: datetime, offset_s: floa
         "tsl_infrared": tsl.infrared, "tsl_full_spectrum": tsl.full_spectrum,
         "tsl_integration_ms": tsl.integration_ms,
         "wind_ms": wind.wind_ms if wind_on else None, "wind_raw": wind.wind_raw if wind_on else None,
+        "wind_attempts": getattr(wind, "attempts", None) if wind_on else None,
         "thermal_frame_idx": frame_idx,
+        "thermal_attempts": getattr(thermal, "attempts", 0) or None,     # 0 = Null sensor -> blank
         "thermal_min_c": float(np.nanmin(frame)) if frame is not None else None,
         "thermal_max_c": float(np.nanmax(frame)) if frame is not None else None,
         "thermal_mean_c": float(np.nanmean(frame)) if frame is not None else None,
@@ -407,7 +409,8 @@ def make_row(cfg: dict[str, Any], session_id: str, now: datetime, offset_s: floa
         "image_file": image_file or "",
         "qc_flags": SEP.join(dict.fromkeys(flags)),
     }
-    row.update({k: (str(int(v)) if k in ("thermal_frame_idx", "leaf_n_px", "card_n_px", "wet_ref_n_px")
+    row.update({k: (str(int(v)) if k in ("thermal_frame_idx", "leaf_n_px", "card_n_px", "wet_ref_n_px",
+                                          "wind_attempts", "thermal_attempts")
                     and v is not None else _num(v)) for k, v in nums.items()})
     return {c: row[c] for c in SENSOR_LOG_COLUMNS}
 
@@ -466,7 +469,7 @@ def run_logger(session_dir: Path, session_id: str, sensors: SensorSet, cfg: dict
                 os.fsync(f.fileno())
             if row["qc_flags"]:
                 logger.warning("row %d flags: %s", n, row["qc_flags"])
-            if getattr(wind, "attempts", 1) > 1:       # retries are not in sensor_log.csv (no column yet)
+            if getattr(wind, "attempts", 1) > 1:       # also in sensor_log.csv (wind_attempts, flag fs3000_retried)
                 logger.warning("row %d FS3000 needed %d attempts (status %s)", n, wind.attempts, wind.status)
             short = {k: (f"{float(row[k]):.2f}" if row[k] else "-")
                      for k in ("air_temp_c", "lux", "leaf_temp_c", "card_temp_c")}

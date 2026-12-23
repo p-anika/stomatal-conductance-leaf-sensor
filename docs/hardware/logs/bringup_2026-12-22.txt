@@ -1,0 +1,1016 @@
+Script started on 2026-12-22 14:18:29-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="10"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd ~/stomatal-conductance-leaf-sensor
+[A
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mgit branch --show-current[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit branch --show-current
+[A
+[?2004lsoftware-build
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mgit pull[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit pull
+[A
+[?2004lremote: Enumerating objects: 41, done.[K
+remote: Counting objects:   2% (1/41)[Kremote: Counting objects:   4% (2/41)[Kremote: Counting objects:   7% (3/41)[Kremote: Counting objects:   9% (4/41)[Kremote: Counting objects:  12% (5/41)[Kremote: Counting objects:  14% (6/41)[Kremote: Counting objects:  17% (7/41)[Kremote: Counting objects:  19% (8/41)[Kremote: Counting objects:  21% (9/41)[Kremote: Counting objects:  24% (10/41)[Kremote: Counting objects:  26% (11/41)[Kremote: Counting objects:  29% (12/41)[Kremote: Counting objects:  31% (13/41)[Kremote: Counting objects:  34% (14/41)[Kremote: Counting objects:  36% (15/41)[Kremote: Counting objects:  39% (16/41)[Kremote: Counting objects:  41% (17/41)[Kremote: Counting objects:  43% (18/41)[Kremote: Counting objects:  46% (19/41)[Kremote: Counting objects:  48% (20/41)[Kremote: Counting objects:  51% (21/41)[Kremote: Counting objects:  53% (22/41)[Kremote: Counting objects:  56% (23/41)[Kremote: Counting objects:  58% (24/41)[Kremote: Counting objects:  60% (25/41)[Kremote: Counting objects:  63% (26/41)[Kremote: Counting objects:  65% (27/41)[Kremote: Counting objects:  68% (28/41)[Kremote: Counting objects:  70% (29/41)[Kremote: Counting objects:  73% (30/41)[Kremote: Counting objects:  75% (31/41)[Kremote: Counting objects:  78% (32/41)[Kremote: Counting objects:  80% (33/41)[Kremote: Counting objects:  82% (34/41)[Kremote: Counting objects:  85% (35/41)[Kremote: Counting objects:  87% (36/41)[Kremote: Counting objects:  90% (37/41)[Kremote: Counting objects:  92% (38/41)[Kremote: Counting objects:  95% (39/41)[Kremote: Counting objects:  97% (40/41)[Kremote: Counting objects: 100% (41/41)[Kremote: Counting objects: 100% (41/41), done.[K
+remote: Compressing objects:  10% (1/10)[Kremote: Compressing objects:  20% (2/10)[Kremote: Compressing objects:  30% (3/10)[Kremote: Compressing objects:  40% (4/10)[Kremote: Compressing objects:  50% (5/10)[Kremote: Compressing objects:  60% (6/10)[Kremote: Compressing objects:  70% (7/10)[Kremote: Compressing objects:  80% (8/10)[Kremote: Compressing objects:  90% (9/10)[Kremote: Compressing objects: 100% (10/10)[Kremote: Compressing objects: 100% (10/10), done.[K
+remote: Total 26 (delta 16), reused 26 (delta 16), pack-reused 0 (from 0)[K
+Unpacking objects:   3% (1/26)Unpacking objects:   7% (2/26)Unpacking objects:  11% (3/26)Unpacking objects:  15% (4/26)Unpacking objects:  19% (5/26)Unpacking objects:  23% (6/26)Unpacking objects:  26% (7/26)Unpacking objects:  30% (8/26)Unpacking objects:  34% (9/26)Unpacking objects:  38% (10/26)Unpacking objects:  42% (11/26)Unpacking objects:  46% (12/26)Unpacking objects:  50% (13/26)Unpacking objects:  53% (14/26)Unpacking objects:  57% (15/26)Unpacking objects:  61% (16/26)Unpacking objects:  65% (17/26)Unpacking objects:  69% (18/26)Unpacking objects:  73% (19/26)Unpacking objects:  76% (20/26)Unpacking objects:  80% (21/26)Unpacking objects:  84% (22/26)Unpacking objects:  88% (23/26)Unpacking objects:  92% (24/26)Unpacking objects:  96% (25/26)Unpacking objects: 100% (26/26)Unpacking objects: 100% (26/26), 29.34 KiB | 400.00 KiB/s, done.
+From https://github.com/p-anika/stomatal-conductance-leaf-sensor
+   2a14082..e32bb4b  software-build -> origin/software-build
+Updating 2a14082..e32bb4b
+Fast-forward
+ acquisition/combined_logger.py            | 664 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-----------[m
+ docs/decision_log.md                      |   1 [32m+[m
+ docs/explainers/combined_logger.md        | 119 [32m++++++++++++++++++[m
+ docs/hardware/combined_logger.md          | 110 [32m+++++++++++++++++[m
+ docs/spec.md                              |  26 [32m+++[m[31m-[m
+ docs/spec/04_phases_4_to_7.md             |   2 [32m+[m[31m-[m
+ docs/spec/06_blocked_camera_wind.md       |   6 [32m+[m[31m-[m
+ docs/spec/09_appendix_B_config_schemas.md |  18 [32m+++[m
+ docs/spec_changes.md                      |   1 [32m+[m
+ docs/versions/laptop_2026-12-22.md        |  26 [32m++++[m
+ tests/test_combined_logger.py             | 366 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ 11 files changed, 1260 insertions(+), 79 deletions(-)
+ create mode 100644 docs/explainers/combined_logger.md
+ create mode 100644 docs/hardware/combined_logger.md
+ create mode 100644 docs/versions/laptop_2026-12-22.md
+ create mode 100644 tests/test_combined_logger.py
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mgit log --oneline -3[27mgit log --oneline -3
+[?2004l[?1h=[33me32bb4b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msoftware-build[m[33m, [m[1;31morigin/software-build[m[33m)[m Version snapshot: laptop 2026-12-22[m
+[33m3d51805[m T7.2: combined_logger rewrite (simulate mode, clock check, session folder, provisional ROIs)[m
+[33m389176b[m Spec: T7.1, M1, M2, N1 as implemented (sensor classes and statuses, TSL step-down gain, MLX retries, FS3000 datasheet decoding and owner-confi[m [33m[mrmed 1005 table, simulated wind, Arducam manual focus and sidecar); Appendix B sensor keys[m
+[K[?1l>[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mvcgencmd get_throttled[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cvcgencmd get_throttled
+[A
+[?2004lthrottled=0x0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mtimedatectl show -p NTPSynchronized[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctimedatectl show -p NTPSynchronized
+[A
+[?2004lNTPSynchronized=yes
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3Script started on 2026-12-22 14:37:11-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="10"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mvcgencmd get_throttled[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cvcgencmd get_throttled
+[A
+[?2004lthrottled=0x0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mtimedatectl show -p NTPSynchronized[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctimedatectl show -p NTPSynchronized
+[A
+[?2004lNTPSynchronized=yes
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- 28 -- -- -- -- -- -- -- 
+30: -- -- -- 33 -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mrpicam-hello --list-cameras[27mrpicam-hello --list-cameras
+[?2004lAvailable cameras
+-----------------
+0 : imx708 [4608x2592 10-bit RGGB] (/base/soc/i2c0mux/i2c@1/imx708@1a)
+    Modes: 'SRGGB10_CSI2P' : 1536x864 [120.13 fps - (768, 432)/3072x1728 crop]
+                             2304x1296 [56.03 fps - (0, 0)/4608x2592 crop]
+                             4608x2592 [14.35 fps - (0, 0)/4608x2592 crop]
+
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mrpicam-vid -n -t 600000 -o /dev/null[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Crpicam-vid -n -t 600000 -o /dev/null
+[A
+[?2004l[0:03:19.104631207] [1576] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.7.2+rpt20261009
+[0:03:19.152514203] [1579] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1143 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:03:19.179885192] [1579] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:184 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+[0:03:19.185364107] [1579] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx708@1a' for pipeline handler rpi/vc4
+[0:03:19.185429135] [1579] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:445 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx708@1a to Unicam device /dev/media1 and ISP device /dev/media0
+Mode selection for 640:480:12:P
+    SRGGB10_CSI2P,1536x864/0 - Score: 1486.67
+    SRGGB10_CSI2P,2304x1296/0 - Score: 1786.67
+    SRGGB10_CSI2P,4608x2592/0 - Score: 2686.67
+[0:03:20.083362419] [1576] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1216 [0mconfiguring streams: (0) 640x480-YUV420/SMPTE170M (1) 1536x864-SBGGR10_CSI2P/RAW
+[0:03:20.083802673] [1579] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:620 [0mSensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 1536x864-SBGGR10_1X10/RAW - Selected unicam format: 1536x864-pBAA/RAW
+Halting: reached timeout of 599999 milliseconds.
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mdmesg | grep -iE "unicam|csi|dropped|error" | tail -20[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdmesg | grep -iE "unicam|csi|dropped|error" | tail -20
+[?2004l[    0.025832] /soc/csi@7e801000: Fixed dependency cycle(s) with /soc/i2c0mux/i2c@1/imx708@1a
+[    0.025926] /soc/i2c0mux/i2c@1/imx708@1a: Fixed dependency cycle(s) with /soc/csi@7e801000
+[    0.027012] /soc/csi@7e801000: Fixed dependency cycle(s) with /soc/i2c0mux/i2c@1/imx708@1a
+[    0.044751] /soc/i2c0mux/i2c@1/imx708@1a: Fixed dependency cycle(s) with /soc/csi@7e801000
+[    0.049720] SCSI subsystem initialized
+[    0.465625] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    0.921425] Loading iSCSI transport class v2.0-870.
+[    6.551475] /soc/csi@7e801000: Fixed dependency cycle(s) with /soc/i2c0mux/i2c@1/imx708@1a
+[    6.551533] /soc/i2c0mux/i2c@1/imx708@1a: Fixed dependency cycle(s) with /soc/csi@7e801000
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mrpicam-still -n -o ~/ext_test.jpg[27mrpicam-still -n -o ~/ext_test.jpg
+[?2004l[0:21:25.882455218] [1622] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.7.2+rpt20261009
+[0:21:25.923237103] [1625] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1143 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:21:25.963409382] [1625] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:184 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+[0:21:25.969090876] [1625] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx708@1a' for pipeline handler rpi/vc4
+[0:21:25.969155914] [1625] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:445 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx708@1a to Unicam device /dev/media1 and ISP device /dev/media0
+Mode selection for 2304:1296:12:P
+    SRGGB10_CSI2P,1536x864/0 - Score: 3400
+    SRGGB10_CSI2P,2304x1296/0 - Score: 1000
+    SRGGB10_CSI2P,4608x2592/0 - Score: 1900
+[0:21:26.057250900] [1622] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1216 [0mconfiguring streams: (0) 2304x1296-YUV420/sYCC (1) 2304x1296-SBGGR10_CSI2P/RAW
+[0:21:26.057660409] [1625] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:620 [0mSensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 2304x1296-SBGGR10_1X10/RAW - Selected unicam format: 2304x1296-pBAA/RAW
+Mode selection for 4608:2592:12:P
+    SRGGB10_CSI2P,1536x864/0 - Score: 10600
+    SRGGB10_CSI2P,2304x1296/0 - Score: 8200
+    SRGGB10_CSI2P,4608x2592/0 - Score: 1000
+[0:21:31.129526939] [1622] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1216 [0mconfiguring streams: (0) 4608x2592-YUV420/sYCC (1) 4608x2592-SBGGR10_CSI2P/RAW
+[0:21:31.131175584] [1625] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:620 [0mSensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 4608x2592-SBGGR10_1X10/RAW - Selected unicam format: 4608x2592-pBAA/RAW
+Still capture image received
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004lbash: .venv/bin/python: No such file or directory
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27mcd ~/stomatal-conductance-leaf-sensor
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.11 m/s (count 459, ok) | bytes 33 01 cc 00 00 checksum_ok=True count=460 | library read_meters_per_second: 0.11 m/s raw 460
+raw decoder: 0.10 m/s (count 456, ok) | bytes 37 01 c8 00 00 checksum_ok=True count=456 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.10 m/s (count 456, ok) | bytes 37 01 c8 00 00 checksum_ok=True count=456 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.11 m/s (count 459, ok) | bytes 34 01 cb 00 00 checksum_ok=True count=459 | library read_meters_per_second: 0.10 m/s raw 458
+raw decoder: 0.10 m/s (count 457, ok) | bytes 36 01 c9 00 00 checksum_ok=True count=457 | library read_meters_per_second: 0.10 m/s raw 457
+raw decoder: 0.10 m/s (count 456, ok) | bytes 37 01 c8 00 00 checksum_ok=True count=456 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.10 m/s (count 456, ok) | bytes 38 01 c7 00 00 checksum_ok=True count=455 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.10 m/s (count 454, ok) | bytes 39 01 c6 00 00 checksum_ok=True count=454 | library read_meters_per_second: 0.10 m/s raw 454
+raw decoder: 0.10 m/s (count 457, ok) | bytes 36 01 c9 00 00 checksum_ok=True count=457 | library read_meters_per_second: 0.10 m/s raw 457
+raw decoder: 0.10 m/s (count 457, ok) | bytes 36 01 c9 00 00 checksum_ok=True count=457 | library read_meters_per_second: 0.10 m/s raw 457
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.10 m/s (count 457, ok) | bytes 36 01 c9 00 00 checksum_ok=True count=457 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.11 m/s (count 463, ok) | bytes 30 01 cf 00 00 checksum_ok=True count=463 | library read_meters_per_second: 0.11 m/s raw 463
+raw decoder: 0.10 m/s (count 455, ok) | bytes 38 01 c7 00 00 checksum_ok=True count=455 | library read_meters_per_second: 0.10 m/s raw 456
+raw decoder: 0.07 m/s (count 442, ok) | bytes 45 01 ba 00 00 checksum_ok=True count=442 | library read_meters_per_second: 0.07 m/s raw 442
+raw decoder: 0.14 m/s (count 475, ok) | bytes 24 01 db 00 00 checksum_ok=True count=475 | library read_meters_per_second: 0.14 m/s raw 474
+raw decoder: 0.00 m/s (count 371, ok) | bytes 8b 01 74 00 00 checksum_ok=True count=372 | library read_meters_per_second: 0.00 m/s raw 372
+raw decoder: 0.00 m/s (count 304, ok) | bytes ce 01 31 00 00 checksum_ok=True count=305 | library read_meters_per_second: 0.00 m/s raw 307
+raw decoder: 0.00 m/s (count 353, ok) | bytes 9f 01 60 00 00 checksum_ok=True count=352 | library read_meters_per_second: 0.00 m/s raw 353
+raw decoder: 0.04 m/s (count 430, ok) | bytes 57 01 a8 00 00 checksum_ok=True count=424 | library read_meters_per_second: 0.02 m/s raw 416
+raw decoder: 0.00 m/s (count 314, ok) | bytes c3 01 3c 00 00 checksum_ok=True count=316 | library read_meters_per_second: 0.00 m/s raw 320
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.03 m/s (count 423, ok) | bytes 57 01 a8 00 00 checksum_ok=True count=424 | library read_meters_per_second: 0.03 m/s raw 424
+raw decoder: 0.00 m/s (count 360, ok) | bytes 97 01 68 00 00 checksum_ok=True count=360 | library read_meters_per_second: 0.00 m/s raw 361
+raw decoder: 0.00 m/s (count 398, ok) | bytes 71 01 8e 00 00 checksum_ok=True count=398 | library read_meters_per_second: 0.00 m/s raw 399
+raw decoder: 0.23 m/s (count 519, ok) | bytes f7 02 07 00 00 checksum_ok=True count=519 | library read_meters_per_second: 0.23 m/s raw 516
+raw decoder: 0.05 m/s (count 434, ok) | bytes 4d 01 b2 00 00 checksum_ok=True count=434 | library read_meters_per_second: 0.05 m/s raw 434
+raw decoder: 0.12 m/s (count 468, ok) | bytes 2b 01 d4 00 00 checksum_ok=True count=468 | library read_meters_per_second: 0.12 m/s raw 468
+raw decoder: 0.00 m/s (count 327, ok) | bytes bb 01 44 00 00 checksum_ok=True count=324 | library read_meters_per_second: 0.00 m/s raw 319
+raw decoder: 0.08 m/s (count 445, ok) | bytes 42 01 bd 00 00 checksum_ok=True count=445 | library read_meters_per_second: 0.08 m/s raw 445
+raw decoder: 0.12 m/s (count 465, ok) | bytes 2e 01 d1 00 00 checksum_ok=True count=465 | library read_meters_per_second: 0.12 m/s raw 465
+raw decoder: 0.00 m/s (count 328, ok) | bytes b7 01 48 00 00 checksum_ok=True count=328 | library read_meters_per_second: 0.00 m/s raw 327
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.11 m/s (count 460, ok) | bytes 33 01 cc 00 00 checksum_ok=True count=460 | library read_meters_per_second: 0.11 m/s raw 460
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.02 m/s (count 417, ok) | bytes 5f 01 a0 00 00 checksum_ok=True count=416 | library read_meters_per_second: 0.01 m/s raw 414
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+raw decoder: 0.00 m/s (count 204, ok) | bytes 34 00 cc 00 00 checksum_ok=True count=204 | library read_meters_per_second: 0.00 m/s raw 204
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: nan m/s (count 3891, overflow) | bytes be 0f 33 00 00 checksum_ok=True count=3891 | library read_meters_per_second: 7.23 m/s raw 3891
+raw decoder: nan m/s (count 3891, overflow) | bytes be 0f 33 00 00 checksum_ok=True count=3891 | library read_meters_per_second: 7.23 m/s raw 3891
+raw decoder: nan m/s (count 3891, overflow) | bytes be 0f 33 00 00 checksum_ok=True count=3891 | library read_meters_per_second: 7.23 m/s raw 3891
+raw decoder: 0.05 m/s (count 432, ok) | bytes 4f 01 b0 00 00 checksum_ok=True count=432 | library read_meters_per_second: 0.05 m/s Script started on 2026-12-22 15:19:14-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="10"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd ~/stomatal-conductance-leaf-sensor
+[A
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7msudo poweroff[27msudo poweroff
+[?2004l[sudo] password for anika-pi4b-csrsef: 
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[Script started on 2026-12-22 15:50:09-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="10"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd ~/stomatal-conductance-leaf-sensor
+[A
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+Traceback (most recent call last):
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/hardware_tests/test_fs3000.py"[0m, line [35m39[0m, in [35m<module>[0m
+    b = bytes([31mraw.raw_reader[0m[1;31m()[0m)
+              [31m~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/acquisition/sensors.py"[0m, line [35m247[0m, in [35mraw_reader[0m
+    [31mbus.i2c_rdwr[0m[1;31m(msg)[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^^^^[0m
+  File [35m"/usr/lib/python3/dist-packages/smbus2/smbus2.py"[0m, line [35m658[0m, in [35mi2c_rdwr[0m
+    [31mioctl[0m[1;31m(self.fd, I2C_RDWR, ioctl_data)[0m
+    [31m~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mOSError[0m: [35m[Errno 5] Input/output error[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+Traceback (most recent call last):
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/hardware_tests/test_fs3000.py"[0m, line [35m39[0m, in [35m<module>[0m
+    b = bytes([31mraw.raw_reader[0m[1;31m()[0m)
+              [31m~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/acquisition/sensors.py"[0m, line [35m247[0m, in [35mraw_reader[0m
+    [31mbus.i2c_rdwr[0m[1;31m(msg)[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^^^^[0m
+  File [35m"/usr/lib/python3/dist-packages/smbus2/smbus2.py"[0m, line [35m658[0m, in [35mi2c_rdwr[0m
+    [31mioctl[0m[1;31m(self.fd, I2C_RDWR, ioctl_data)[0m
+    [31m~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mOSError[0m: [35m[Errno 5] Input/output error[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- 29 -- -- -- -- -- -- 
+30: -- -- -- 33 -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- 77                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py[27mPYTHONPATH=. .venv/bin/python hardware_tests/test_fs3000.py
+[?2004llibrary found: QwiicFS3000 methods: ['read_meters_per_second', 'read_miles_per_hour', 'read_raw']
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+raw decoder: 0.00 m/s (count 0, ok) | bytes 00 00 00 00 00 checksum_ok=True count=0 | library read_meters_per_second: 0.00 m/s raw 0
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect[27mi2cdetect
+[?2004lError: No i2c-bus specified!
+Usage: i2cdetect [-y] [-a] [-q|-r] I2CBUS [FIRST LAST]
+       i2cdetect -F I2CBUS
+       i2cdetect -l
+  I2CBUS is an integer or an I2C bus name
+  If provided, FIRST and LAST limit the probing range.
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27mi2cdetect -y 1
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- 29 -- -- -- -- -- -- 
+30: -- -- -- 33 -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- 77                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7msudo nano /boot/firmware/config.txt[27msudo nano /boot/firmware/config.txt
+[?2004l[sudo] password for anika-pi4b-csrsef: 
+[?2004h[?1049h[22;0;0t[1;10r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[8;69H(B[0;7m[ Reading... ](B[m[8;67H(B[0;7m[ Read 54 lines ](B[m[H(B[0;7m  GNU nano 8.4                                                   /boot/firmware/config.txt                                                            [1;149H(B[m[9d(B[0;7m^G(B[m Help[9;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[9;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[9;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[10d(B[0;7m^X(B[m Exit[10;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[10;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[10;113H(B[0;7mM-6(B[m Copy[10;129H(B[0;7m^B(B[m Where Was[2d[36m# For more options and information see[3d# http://rptl.io/configtxt[4d# Some settings may impact device functionality. See link above for details[6d# Uncomment some or all of these to enable the optional hardware interfaces[7d[39m(B[mdtparam=i2c_arm=on[2d[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h7[2;7r8[7d
+[1;10r[7;1H[36m#dtparam=i2s=on[39m(B[m[?25l[?12l[?25h7[2;7r8[2S[1;10r[6;1H[36m#dtparam=spi=on[7d[39m(B[m[?25l[?12l[?25h7[2;7r8[2S[1;10r[6;1H[36m# Enable audio (loads snd_bcm2835)[7d[39m(B[mdtparam=audio=on[?25l[?12l[?25h7[2;7r8
+[1;10r[7;1H[?25l[?12l[?25h[A[?25l[?12l[?25h[4d[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h7[2;7r8M[1;10r[2;1Hdtparam=i2c_arm=on[?25l[?12l[?25h7[2;7r8M[1;10r[2;1H[36m# Uncomment some or all of these to enable the optional hardware interfaces[39m(B[m[?25l[8d[K[?12l[?25h[2;7r[2;1HM[1;10r[2;1H[?25l[?12l[?25h7[2;8r8M[1;10r[2;1H[36m# Some settings may impact device functionality. See link above for details[39m(B[m[?25l[?12l[?25h7[2;7r8M[1;10r[2;1H[36m# http://rptl.io/configtxt[39m(B[m[?25l[?12l[?25h7[2;7r8M[1;10r[2;1H[36m# For more options and information see[39m(B[m[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[10;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;13r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J[?2004h[?1h=[?1h=(B[0;7m  GNU nano 8.4                                                   /boot/firmware/config.txt                                                            [1;149H(B[m[2d[36m# For more options and information see[3d# http://rptl.io/configtxt[4d# Some settings may impact device functionality. See link above for details[6d# Uncomment some or all of these to enable the optional hardware interfaces[7d[39m(B[mdtparam=i2c_arm=on[8d[36m#dtparam=i2s=on[9d#dtparam=spi=on[12d[39m(B[0;7m^G(B[m Help[12;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[12;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[12;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[13d(B[0;7m^X(B[m Exit[13;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[13;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[13;113H(B[0;7mM-6(B[m Copy[13;129H(B[0;7m^B(B[m Where Was[?25l[?12l[?25h[2d[?25l[?12l[?25h[13;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;25r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 8.4                                                   /boot/firmware/config.txt                                                            [2;1H(B[0m[36m# For more options and information see[3d# http://rptl.io/configtxt[4d# Some settings may impact device functionality. See link above for details[6d# Uncomment some or all of these to enable the optional hardware interfaces[7d[39m(B[mdtparam=i2c_arm=on[8d[36m#dtparam=i2s=on[9d#dtparam=spi=on[H[39m(B[m[?2004h[?1h=[?1h=[149G[11d[36m# Enable audio (loads snd_bcm2835)[12d[39m(B[mdtparam=audio=on[14d[36m# Additional overlays and parameters are documented[15d# /boot/firmware/overlays/README[17d# Automatically load overlays for detected cameras[18d[39m(B[mcamera_auto_detect=1[20d[36m# Automatically load overlays for detected DSI displays[21d[39m(B[mdisplay_auto_detect=1[24d(B[0;7m^G(B[m Help[24;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[24;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[24;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[25d(B[0;7m^X(B[m Exit[25;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[25;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[25;113H(B[0;7mM-6(B[m Copy[25;129H(B[0;7m^B(B[m Where Was[?25l[?12l[?25h[2d[?25l[?12l[?25h[25;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;29r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 8.4                                                   /boot/firmware/config.txt                                                            [2;1H(B[0m[36m# For more options and information see[3d# http://rptl.io/configtxt[4d# Some settings may impact device functionality. See link above for details[6d# Uncomment some or all of these to enable the optional hardware interfaces[7d[39m(B[mdtparam=i2c_arm=on[8d[36m#dtparam=i2s=on[9d#dtparam=spi=on[11d# Enable audio (loads snd_bcm2835)[12d[39m(B[mdtparam=audio=on[H[?2004h[?1h=[?1h=[149G[14d[36m# Additional overlays and parameters are documented[15d# /boot/firmware/overlays/README[17d# Automatically load overlays for detected cameras[18d[39m(B[mcamera_auto_detect=1[20d[36m# Automatically load overlays for detected DSI displays[21d[39m(B[mdisplay_auto_detect=1[23d[36m# Automatically load initramfs files, if found[24d[39m(B[mauto_initramfs=1[26d[36m# Enable DRM VC4 V3D driver[28d[39m(B[0;7m^G(B[m Help[28;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[28;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[28;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[29d(B[0;7m^X(B[m Exit[29;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[29;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[29;113H(B[0;7mM-6(B[m Copy[29;129H(B[0;7m^B(B[m Where Was[?25l[?12l[?25h[2d[?25l[?12l[?25h[29;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;31r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 8.4                                                   /boot/firmware/config.txt                                                            [2;1H(B[0m[36m# For more options and information see[3d# http://rptl.io/configtxt[4d# Some settings may impact device functionality. See link above for details[6d# Uncomment some or all of these to enable the optional hardware interfaces[7d[39m(B[mdtparam=i2c_arm=on[8d[36m#dtparam=i2s=on[9d#dtparam=spi=on[11d# Enable audio (loads snd_bcm2835)[12d[39m(B[mdtparam=audio=on[14d[36m# Additional overlays and parameters are documented[15d# /boot/firmware/overlays/README[17d# Automatically load overlays for detected cameras[18d[39m(B[mcamera_auto_detect=1[20d[36m# Automatically load overlays for detected DSI displays[21d[39m(B[mdisplay_auto_detect=1[23d[36m# Automatically load initramfs files, if found[24d[39m(B[mauto_initramfs=1[H[?2004h[?1h=[?1h=[149G[26d[36m# Enable DRM VC4 V3D driver[27d[39m(B[mdtoverlay=vc4-kms-v3d[28dmax_framebuffers=2[30d(B[0;7m^G(B[m Help[30;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[30;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[30;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[31d(B[0;7m^X(B[m Exit[31;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[31;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[31;113H(B[0;7mM-6(B[m Copy[31;129H(B[0;7m^B(B[m Where Was[?25l[?12l[?25h[2d[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[10d[?25l[?12l[?25h[12d[?25l[?12l[?25h[13d[?25l[?12l[?25h[14d[?25l[?12l[?25h[15d[?25l[?12l[?25h[16d[?25l[?12l[?25h[17d[?25l[?12l[?25h[18d[?25l[?12l[?25h[19d[?25l[?12l[?25h[20d[?25l[?12l[?25h[21d[?25l[?12l[?25h[22d[?25l[?12l[?25h[23d[?25l[?12l[?25h[24d[?25l[?12l[?25h[25d[?25l[?12l[?25h[27d[?25l[?12l[?25h[28d[?25l[?12l[?25h7[2;29r8[29d[2S[1;31r[28;1H[36m# Don't have the firmware create an initial video= setting in cmdline.txt.[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[36m# Use the kernel's default instead.[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1Hdisable_fw_kms_setup=1[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[36m# Run in 64-bit mode[39m(B[m[?25l[?12l[?25h7[2;29r8[29d[2S[1;31r[27;1Harm_64bit=1[28d[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[36m# Disable compensation for displays with overscan[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1Hdisable_overscan=1[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[36m# Run as fast as firmware / board allows[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1Harm_boost=1[?25l[?12l[?25h7[2;29r8[29d[4S[1;31r[26;1H(B[0;1m[32m[cm4][27d(B[0m[36m# Enable host mode on the 2711 built-in XHCI USB controller.[28d# This line should be removed if the legacy DWC2 controller is required[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[36m# (e.g. for USB device mode) or if USB support is not required.[39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1Hotg_mode=1[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H(B[0;1m[32m[cm5][39m(B[m[?25l[?12l[?25h7[2;29r8[29d[2S[1;31r[27;1Hdtoverlay=dwc2,dr_mode=host[28d[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H(B[0;1m[32m[pi5][39m(B[m[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1Hdtoverlay=nospi10[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[?25l[?12l[?25h7[2;29r8[29d[2S[1;31r[27;1H(B[0;1m[32m[all][28d[39m(B[m[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[1;92H(B[0;7m*[149G(B[m[28ddtoverlay=i2c3[?12l[?25h[?25l[?12l[?25h7[2;29r8[29d
+[1;31r[28;1H[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l7[2;29r8[29d
+[1;31r[28;1H[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[30;17H[21X[30;38H(B[0;7mM-D(B[m DOS Format   [30;65H          (B[0;7mM-A(B[m Append[20X[30;112H(B[0;7mM-B(B[m Backup File[K[31;2H(B[0;7mC(B[m Cancel[17G[21X[31;38H(B[0;7mM-M(B[m Mac Format     [31;65H          (B[0;7mM-P(B[m Prepend[19X[31;112H(B[Script started on 2026-12-22 16:33:49-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="31"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27mcd ~/stomatal-conductance-leaf-sensor
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci2cdetect -y 1
+[A
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mls /dev/i2c-*[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls /dev/i2c-*
+[A
+[?2004l[0m[40;33;01m/dev/i2c-0[0m  [40;33;01m/dev/i2c-1[0m  [40;33;01m/dev/i2c-10[0m  [40;33;01m/dev/i2c-20[0m  [40;33;01m/dev/i2c-21[0m  [40;33;01m/dev/i2c-22[0m  [40;33;01m/dev/i2c-3[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mdtoverlay -h i2c3[27mdtoverlay -h i2c3
+[?2004lName:   i2c3
+
+Info:   Enable the i2c3 bus. BCM2711 only.
+
+Usage:  dtoverlay=i2c3,<param>
+
+Params: pins_2_3                Use GPIOs 2 and 3
+        pins_4_5                Use GPIOs 4 and 5 (default)
+        baudrate                Set the baudrate for the interface (default
+                                "100000")
+
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci2cdetect -y 1
+[A
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci2cdetect -y 1
+[A
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:             Script started on 2026-12-22 16:39:06-08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="31"]
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~ $[00m [7mcd ~/stomatal-conductance-leaf-sensor[27mcd ~/stomatal-conductance-leaf-sensor
+[?2004l[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mi2cdetect -y 1[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci2cdetect -y 1
+[A
+[?2004l     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- 29 -- -- -- -- -- -- 
+30: -- -- -- 33 -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- 77                         
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mls /dev/i2c-*[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls /dev/i2c-*
+[A
+[?2004l[0m[40;33;01m/dev/i2c-0[0m  [40;33;01m/dev/i2c-1[0m  [40;33;01m/dev/i2c-10[0m  [40;33;01m/dev/i2c-20[0m  [40;33;01m/dev/i2c-21[0m  [40;33;01m/dev/i2c-22[0m  [40;33;01m/dev/i2c-3[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mdtoverlay -h i2c3[27mdtoverlay -h i2c3
+[?2004lName:   i2c3
+
+Info:   Enable the i2c3 bus. BCM2711 only.
+
+Usage:  dtoverlay=i2c3,<param>
+
+Params: pins_2_3                Use GPIOs 2 and 3
+        pins_4_5                Use GPIOs 4 and 5 (default)
+        baudrate                Set the baudrate for the interface (default
+                                "100000")
+
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m pytest -q tests/test_sensors_hardware.py --hardware -k[27m[7m [27m[7m"not fs3000"[27m[A]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m .venv/bin/python -m pytest -q tests/test_sensors_hardware.py --hardware -k "not fs3000"
+[?2004l[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                                                                                                           [100%][0m
+[33m================================================================== warnings summary ==================================================================[0m
+tests/test_sensors_hardware.py::test_arducam_real
+  /usr/lib/python3/dist-packages/picamera2/previews/null_preview.py:63: DeprecationWarning: setDaemon() is deprecated, set the daemon attribute instead
+    self.thread.setDaemon(True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[33m[32m4 passed[0m, [33m[1m1 deselected[0m, [33m[1m1 warning[0m[33m in 4.12s[0m[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --help[27m.venv/bin/python -m acquisition.combined_logger --help
+[?2004lTraceback (most recent call last):
+  File [35m"<frozen runpy>"[0m, line [35m198[0m, in [35m_run_module_as_main[0m
+  File [35m"<frozen runpy>"[0m, line [35m88[0m, in [35m_run_code[0m
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/acquisition/combined_logger.py"[0m, line [35m54[0m, in [35m<module>[0m
+    import pandas as pd
+[1;35mModuleNotFoundError[0m: [35mNo module named 'pandas'[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --help[27m.venv/bin/python -m acquisition.combined_logger --help
+[?2004lTraceback (most recent call last):
+  File [35m"<frozen runpy>"[0m, line [35m198[0m, in [35m_run_module_as_main[0m
+  File [35m"<frozen runpy>"[0m, line [35m88[0m, in [35m_run_code[0m
+  File [35m"/home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/acquisition/combined_logger.py"[0m, line [35m54[0m, in [35m<module>[0m
+    import pandas as pd
+[1;35mModuleNotFoundError[0m: [35mNo module named 'pandas'[0m
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7msudo apt install -y python3-pandas[27msudo apt install -y python3-pandas
+[?2004l[sudo] password for anika-pi4b-csrsef: 
+Reading package lists... 0%Reading package lists... 100%                              Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... 93%                                Reading state information... 0%Reading state information... 0%                                The following packages were automatically installed and are no longer required:
+  libfuse2t64  libqt5x11extras5
+Use 'sudo apt autoremove' to remove them.
+
+Installing:
+[32m  python3-pandas
+[0m
+Installing dependencies:
+[32m  fonts-lyx      libjs-jquery-ui         python-tables-data  python3-defusedxml  python3-matplotlib   python3-pooch       python3-tz
+  isympy-common  libqhull-r8.0           python3-bottleneck  python3-et-xmlfile  python3-mpmath       python3-pyparsing   python3-ufolib2
+  isympy3        libsz2                  python3-brotli      python3-fonttools   python3-numexpr      python3-pytz        python3-unicodedata2
+  libaec0        libzopfli1              python3-contourpy   python3-fs          python3-odf          python3-scipy       python3-zopfli
+  libblosc1      python-matplotlib-data  python3-cpuinfo     python3-kiwisolver  python3-openpyxl     python3-sympy       unicode-data
+  libblosc2-4    python-odf-doc          python3-cycler      python3-legacy-cgi  python3-pandas-lib   python3-tables
+  libhdf5-310    python-odf-tools        python3-decorator   python3-lz4         python3-pil.imagetk  python3-tables-lib
+[0m
+Suggested packages:
+  libjs-jquery-ui-docs   fonts-staypuft         python3-cairocffi  texlive-extra-utils  python-pandas-doc     python-scipy-doc     vitables
+  python-bottleneck-doc  gir1.2-gtk-4.0         python3-gi-cairo   texlive-latex-extra  python3-statsmodels   texlive-fonts-extra
+  python-cycler-doc      inkscape               python3-gobject    python-mpmath-doc    python-pil-doc        python-sympy-doc
+  cm-super-minimal       ipython3               python3-sip        python3-gmpy2        python3-paramiko      python3-netcdf4
+  dvipng                 python-matplotlib-doc  python3-tornado    python-openpyxl-doc  python-pyparsing-doc  python-tables-doc
+
+Summary:
+  Upgrading: 0, Installing: 48, Removing: 0, Not Upgrading: 204
+  Download size: 73.4 MB
+  Space needed: 302 MB / 21.5 GB available
+
+[33m0% [Working][0m            Get:1 http://deb.debian.org/debian trixie/main arm64 fonts-lyx all 2.4.3-1 [190 kB]
+[33m0% [1 fonts-lyx 8,664 B/190 kB 5%][0m[33m                                  1% [Working][0m            Get:2 http://deb.debian.org/debian trixie/main arm64 isympy-common all 1.13.3-5 [234 kB]
+[33m1% [2 isympy-common 680 B/234 kB 0%][0m[33m                                    1% [Working][0m            Get:3 http://deb.debian.org/debian trixie/main arm64 python3-mpmath all 1.3.0-1 [419 kB]
+[33m1% [3 python3-mpmath 15.0 kB/419 kB 4%][0m[33m                                       2% [Working][0m            Get:4 http://deb.debian.org/debian trixie/main arm64 python3-sympy all 1.13.3-5 [4,148 kB]
+[33m2% [4 python3-sympy 0 B/4,148 kB 0%][0m[33m6% [4 python3-sympy 3,435 kB/4,148 kB 83%][0m[33m                                          7% [Working][0m            Get:5 http://deb.debian.org/debian trixie/main arm64 isympy3 all 1.13.3-5 [6,748 B]
+[33m7% [5 isympy3 6,748 B/6,748 B 100%][0m[33m                                   8% [Working][0m            Get:6 http://deb.debian.org/debian trixie/main arm64 libaec0 arm64 1.1.3-1+b1 [22.5 kB]
+[33m8% [6 libaec0 8,192 B/22.5 kB 36%][0m[33m                                  8% [Working][0m            Get:7 http://deb.debian.org/debian trixie/main arm64 libblosc1 arm64 1.21.5+ds-1+b2 [39.2 kB]
+[33m8% [7 libblosc1 20.8 kB/39.2 kB 53%][0m[33m                                    8% [Working][0m            Get:8 http://deb.debian.org/debian trixie/main arm64 libblosc2-4 arm64 2.17.1+ds-1 [166 kB]
+[33m8% [8 libblosc2-4 20.5 kB/166 kB 12%][0m[33m                                     9% [Working][0m            Get:9 http://deb.debian.org/debian trixie/main arm64 libsz2 arm64 1.1.3-1+b1 [8,044 B]
+[33m9% [9 libsz2 8,044 B/8,044 B 100%][0m[33m                                  9% [Working][0m            Get:10 http://deb.debian.org/debian trixie/main arm64 libhdf5-310 arm64 1.14.5+repack-3 [1,155 kB]
+[33m9% [10 libhdf5-310 2,261 B/1,155 kB 0%][0m[33m                                       11% [Working][0m             Get:11 http://deb.debian.org/debian trixie/main arm64 libjs-jquery-ui all 1.13.2+dfsg-1 [250 kB]
+[33m11% [11 libjs-jquery-ui 20.8 kB/250 kB 8%][0m[33m                                          12% [Working][0m             Get:12 http://deb.debian.org/debian trixie/main arm64 libqhull-r8.0 arm64 2020.2-6+b2 [229 kB]
+[33m12% [12 libqhull-r8.0 20.9 kB/229 kB 9%][0m[33m                                        12% [Working][0m             Get:13 http://deb.debian.org/debian trixie/main arm64 libzopfli1 arm64 1.0.3-3 [95.2 kB]
+[33m12% [13 libzopfli1 4,953 B/95.2 kB 5%][0m[33m                                      13% [Working][0m             Get:14 http://deb.debian.org/debian trixie/main arm64 python-matplotlib-data all 3.10.1+dfsg1-4 [2,737 kB]
+[33m13% [14 python-matplotlib-data 1,327 B/2,737 kB 0%][0m[33m16% [14 python-matplotlib-data 2,737 kB/2,737 kB 100%][0m[33m                                                      16% [Working][0m             Get:15 http://deb.debian.org/debian trixie/main arm64 python-odf-doc all 1.4.2-4 [5,344 kB]
+[33m16% [15 python-odf-doc 36.9 kB/5,344 kB 1%][0m[33m20% [15 python-odf-doc 3,613 kB/5,344 kB 68%][0m[33m                                             23% [Working][0m             Get:16 http://deb.debian.org/debian trixie/main arm64 python3-legacy-cgi all 2.6.3-1 [16.5 kB]
+[33m23% [16 python3-legacy-cgi 12.8 kB/16.5 kB 78%][0m[33m                                               23% [Working][0m             Get:17 http://deb.debian.org/debian trixie/main arm64 python3-defusedxml all 0.7.1-3 [43.4 kB]
+[33m23% [17 python3-defusedxml 8,192 B/43.4 kB 19%][0m[33m                                               24% [Working][0m             Get:18 http://deb.debian.org/debian trixie/main arm64 python3-odf all 1.4.2-4 [78.4 kB]
+[33m24% [18 python3-odf 12.3 kB/78.4 kB 16%][0m[33m                                        24% [Working][0m             Get:19 http://deb.debian.org/debian trixie/main arm64 python-odf-tools all 1.4.2-4 [28.4 kB]
+[33m24% [19 python-odf-tools 7,953 B/28.4 kB 28%][0m[33m                                             24% [Working][0m             Get:20 http://deb.debian.org/debian trixie/main arm64 python-tables-data all 3.10.2-2 [47.3 kB]
+[33m25% [20 python-tables-data 28.7 kB/47.3 kB 61%][0m[33m                                               25% [Working][0m             Get:21 http://deb.debian.org/debian trixie/main arm64 python3-bottleneck arm64 1.4.2+ds1-2+b1 [82.4 kB]
+[33m25% [21 python3-bottleneck 32.8 kB/82.4 kB 40%][0m[33m                                               25% [Working][0m             Get:22 http://deb.debian.org/debian trixie/main arm64 python3-brotli arm64 1.1.0-2+deb13u1 [303 kB]
+[33m25% [22 python3-brotli 28.7 kB/303 kB 9%][0m[33m                                         26% [Working][0m             Get:23 http://deb.debian.org/debian trixie/main arm64 python3-contourpy arm64 1.3.1-1+b1 [190 kB]
+[33m26% [23 python3-contourpy 12.3 kB/190 kB 6%][0m[33m                                            27% [Working][0m             Get:24 http://deb.debian.org/debian trixie/main arm64 python3-cpuinfo all 9.0.0+git20221119-3 [23.5 kB]
+[33m27% [24 python3-cpuinfo 10.9 kB/23.5 kB 46%][0m[33m                                            27% [Working][0m             Get:25 http://deb.debian.org/debian trixie/main arm64 python3-cycler all 0.12.1-1 [9,496 B]
+[33m27% [25 python3-cycler 9,496 B/9,496 B 100%][0m[33m                                            28% [Working][0m             Get:26 http://deb.debian.org/debian trixie/main arm64 python3-decorator all 5.2.1-2 [33.0 kB]
+[33m28% [26 python3-decorator 0 B/33.0 kB 0%][0m[33m                                         28% [Working][0m             Get:27 http://deb.debian.org/debian trixie/main arm64 python3-et-xmlfile all 2.0.0-1 [78.2 kB]
+[33m28% [27 python3-et-xmlfile 6,457 B/78.2 kB 8%][0m[33m                                              29% [Working][0m             Get:28 http://deb.debian.org/debian trixie/main arm64 python3-fs all 2.4.16-7 [95.2 kB]
+[33m29% [28 python3-fs 11.2 kB/95.2 kB 12%][0m[33m                                       29% [Working][0m             Get:29 http://deb.debian.org/debian trixie/main arm64 python3-lz4 arm64 4.4.0+dfsg-2 [25.3 kB]
+[33m29% [29 python3-lz4 6,217 B/25.3 kB 25%][0m[33m                                        30% [Working][0m             Get:30 http://deb.debian.org/debian trixie/main arm64 python3-scipy arm64 1.15.3-1 [14.9 MB]
+[33m30% [30 python3-scipy 1,762 B/14.9 MB 0%][0m[33m33% [30 python3-scipy 3,462 kB/14.9 MB 23%][0m[33m37% [30 python3-scipy 6,700 kB/14.9 MB 45%][0m[33m                                           41% [30 python3-scipy 10.1 MB/14.9 MB 68%][0m[33m44% [30 python3-scipy 13.5 MB/14.9 MB 91%][0m[33m46% [30 python3-scipy 14.9 MB/14.9 MB 100%][0m[33m46% [30 python3-scipy 14.9 MB/14.9 MB 100%][0m[33m46% [30 python3-scipy 14.9 MB/14.9 MB 100%]                                                                                             4,963 kB/s 8s[0m[33m46% [Working]                                                                                                                           4,963 kB/s 8s[0m                                                                                                                                                     Get:31 http://deb.debian.org/debian trixie/main arm64 python3-ufolib2 all 0.17.1+dfsg1-1 [33.0 kB]
+[33m46% [31 python3-ufolib2 9,764 B/33.0 kB 30%]                                                                                            4,963 kB/s 8s[0m[33m47% [Working]                                                                                                                           4,963 kB/s 8s[0m                                                                                                                                                     Get:32 http://deb.debian.org/debian trixie/main arm64 python3-unicodedata2 arm64 15.1.0+ds-1+b5 [298 kB]
+[33m47% [32 python3-unicodedata2 28.7 kB/298 kB 10%]                                                                                        4,963 kB/s 8s[0m[33m47% [Working]                                                                                                                           4,963 kB/s 8s[0m                                                                                                                                                     Get:33 http://deb.debian.org/debian trixie/main arm64 python3-zopfli arm64 0.2.3.post1-1 [10.2 kB]
+[33m47% [33 python3-zopfli 10.2 kB/10.2 kB 100%]                                                                                            4,963 kB/s 8s[0m[33m48% [Working]                                                                                                                           4,963 kB/s 8s[0m                                                                                                                                                     Get:34 http://deb.debian.org/debian trixie/main arm64 unicode-data all 15.1.0-1 [8,547 kB]
+[33m48% [34 unicode-data 7,208 B/8,547 kB 0%]                                                                                               4,963 kB/s 8s[0m[33m57% [34 unicode-data 8,547 kB/8,547 kB 100%]                                                                                            4,963 kB/s 6s[0m[33m58% [Working]                                                                                                                           4,963 kB/s 6s[0m                                                                                                                                                     Get:35 http://deb.debian.org/debian trixie/main arm64 python3-fonttools arm64 4.57.0-1+deb13u1 [1,366 kB]
+[33m58% [35 python3-fonttools 32.8 kB/1,366 kB 2%]                                                                                          4,963 kB/s 6s[0m[33m59% [Working]                                                                                                                           4,963 kB/s 6s[0m                                                                                                                                                     Get:36 http://deb.debian.org/debian trixie/main arm64 python3-kiwisolver arm64 1.4.7-3+b1 [57.8 kB]
+[33m59% [36 python3-kiwisolver 10.2 kB/57.8 kB 18%]                                                                                         4,963 kB/s 6s[0m[33m60% [Working]                                                                                                                           4,963 kB/s 6s[0m                                                                                                                                                     Get:37 http://deb.debian.org/debian trixie/main arm64 python3-pil.imagetk arm64 11.1.0-5+deb13u4 [81.6 kB]
+[33m60% [37 python3-pil.imagetk 17.2 kB/81.6 kB 21%]                                                                                        4,963 kB/s 6s[0m[33m60% [Working]                                                                                                                           4,963 kB/s 6s[0m                                                                                                                                                     Get:38 http://deb.debian.org/debian trixie/main arm64 python3-pyparsing all 3.1.2-1 [146 kB]
+[33m60% [38 python3-pyparsing 438 B/146 kB 0%]                                                                                              4,963 kB/s 6s[0m[33m61% [Working]                                                                                                                           4,963 kB/s 6s[0m                                                                                                                                                     Get:39 http://deb.debian.org/debian trixie/main arm64 python3-matplotlib arm64 3.10.1+dfsg1-4 [23.7 MB]
+[33m61% [39 python3-matplotlib 0 B/23.7 MB 0%]                                                                                              4,963 kB/s 6s[0m[33m65% [39 python3-matplotlib 3,458 kB/23.7 MB 15%]                                                                                        4,963 kB/s 5s[0m[33m69% [39 python3-matplotlib 6,917 kB/23.7 MB 29%]                                                                                        4,963 kB/s 5s[0m[33m72% [39 python3-matplotlib 10.2 MB/23.7 MB 43%]                                                                                         4,963 kB/s 4s[0m[33m76% [39 python3-matplotlib 13.6 MB/23.7 MB 57%]                                                                                         4,963 kB/s 3s[0m[33m79% [39 python3-matplotlib 16.8 MB/23.7 MB 71%]                                                                                         4,963 kB/s 3s[0m[33m83% [39 python3-matplotlib 20.2 MB/23.7 MB 85%]                                                                                         4,963 kB/s 2s[0m[33m87% [39 python3-matplotlib 23.5 MB/23.7 MB 99%]                                                                                         4,963 kB/s 1s[0m[33m87% [39 python3-matplotlib 23.7 MB/23.7 MB 100%]                                                                                        4,963 kB/s 1s[0m[33m87% [Working]                                                                                                                           4,963 kB/s 1s[0m                                                                                                                                                     Get:40 http://deb.debian.org/debian trixie/main arm64 python3-numexpr arm64 2.10.2-1+b2 [124 kB]
+[33m87% [40 python3-numexpr 3,599 B/124 kB 3%]                                                                                              4,963 kB/s 1s[0m[33m88% [Waiting for headers]                                                                                                               4,963 kB/s 1s[0m                                                                                                                                                     Get:41 http://deb.debian.org/debian trixie/main arm64 python3-openpyxl all 3.1.5+dfsg-2 [166 kB]
+[33m88% [41 python3-openpyxl 9,622 B/166 kB 6%]                                                                                             4,963 kB/s 1s[0m[33m88% [Working]                                                                                                                           4,963 kB/s 1s[0m                                                                                                                                                     Get:42 http://deb.debian.org/debian trixie/main arm64 python3-pytz all 2025.2-3 [152 kB]
+[33m88% [42 python3-pytz 39.6 kB/152 kB 26%]                                                                                                4,963 kB/s 1s[0m[33m89% [Working]                                                                                                                           4,963 kB/s 1s[0m                                                                                                                                                     Get:43 http://deb.debian.org/debian trixie/main arm64 python3-pandas-lib arm64 2.2.3+dfsg-9 [3,877 kB]
+[33m89% [43 python3-pandas-lib 18.0 kB/3,877 kB 0%]                                                                                         4,963 kB/s 1s[0m[33m94% [Working]                                                                                                                           4,963 kB/s 0s[0m                                                                                                                                                     Get:44 http://deb.debian.org/debian trixie/main arm64 python3-pandas all 2.2.3+dfsg-9 [3,097 kB]
+[33m94% [44 python3-pandas 17.7 kB/3,097 kB 1%]                                                                                             4,963 kB/s 0s[0m[33m97% [Working]                                                                                                                           4,963 kB/s 0s[0m                                                                                                                                                     Get:45 http://deb.debian.org/debian trixie/main arm64 python3-pooch all 1.8.2-1 [58.4 kB]
+[33m97% [45 python3-pooch 20.7 kB/58.4 kB 35%]                                                                                              4,963 kB/s 0s[0m[33m98% [Working]                                                                                                                           4,963 kB/s 0s[0m                                                                                                                                                     Get:46 http://deb.debian.org/debian trixie/main arm64 python3-tables-lib arm64 3.10.2-2+b1 [427 kB]
+[33m98% [46 python3-tables-lib 6,631 B/427 kB 2%]                                                                                           4,963 kB/s 0s[0m[33m99% [Working]                                                                                                                           4,963 kB/s 0s[0m                                                                                                                                                     Get:47 http://deb.debian.org/debian trixie/main arm64 python3-tables all 3.10.2-2 [353 kB]
+[33m99% [47 python3-tables 709 B/353 kB 0%]                                                                                                 4,963 kB/s 0s[0m[33m100% [Working]                                                                                                                          4,963 kB/s 0s[0m                                                                                                                                                     Get:48 http://deb.debian.org/debian trixie/main arm64 python3-tz all 2025.2-3 [4,280 B]
+[33m100% [48 python3-tz 4,280 B/4,280 B 100%]                                                                                               4,963 kB/s 0s[0m[33m100% [Working]                                                                                                                          4,963 kB/s 0s[0m                                                                                                                                                     Fetched 73.4 MB in 12s (6,148 kB/s)
+Extracting templates from packages: 62%Extracting templates from packages: 100%
+
+7[0;30r8[1ASelecting previously unselected package fonts-lyx.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 142701 files and directories currently installed.)
+Preparing to unpack .../00-fonts-lyx_2.4.3-1_all.deb ...
+7[31;0f[42m[30mProgress: [  0%][49m[39m [                                                                                                                                ] 8Unpacking fonts-lyx (2.4.3-1) ...
+7[31;0f[42m[30mProgress: [  1%][49m[39m [█▎                                                                                                                              ] 8Selecting previously unselected package isympy-common.
+Preparing to unpack .../01-isympy-common_1.13.3-5_all.deb ...
+Unpacking isympy-common (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [  2%][49m[39m [██▋                                                                                                                             ] 8Selecting previously unselected package python3-mpmath.
+Preparing to unpack .../02-python3-mpmath_1.3.0-1_all.deb ...
+Unpacking python3-mpmath (1.3.0-1) ...
+7[31;0f[42m[30mProgress: [  3%][49m[39m [███▉                                                                                                                            ] 8Selecting previously unselected package python3-sympy.
+Preparing to unpack .../03-python3-sympy_1.13.3-5_all.deb ...
+Unpacking python3-sympy (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [  4%][49m[39m [█████▎                                                                                                                          ] 8Selecting previously unselected package isympy3.
+Preparing to unpack .../04-isympy3_1.13.3-5_all.deb ...
+Unpacking isympy3 (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [  5%][49m[39m [██████▋                                                                                                                         ] 8Selecting previously unselected package libaec0:arm64.
+Preparing to unpack .../05-libaec0_1.1.3-1+b1_arm64.deb ...
+Unpacking libaec0:arm64 (1.1.3-1+b1) ...
+7[31;0f[42m[30mProgress: [  6%][49m[39m [███████▉                                                                                                                        ] 8Selecting previously unselected package libblosc1:arm64.
+Preparing to unpack .../06-libblosc1_1.21.5+ds-1+b2_arm64.deb ...
+Unpacking libblosc1:arm64 (1.21.5+ds-1+b2) ...
+7[31;0f[42m[30mProgress: [  7%][49m[39m [█████████▎                                                                                                                      ] 8Selecting previously unselected package libblosc2-4:arm64.
+Preparing to unpack .../07-libblosc2-4_2.17.1+ds-1_arm64.deb ...
+Unpacking libblosc2-4:arm64 (2.17.1+ds-1) ...
+7[31;0f[42m[30mProgress: [  8%][49m[39m [██████████▌                                                                                                                     ] 8Selecting previously unselected package libsz2:arm64.
+Preparing to unpack .../08-libsz2_1.1.3-1+b1_arm64.deb ...
+Unpacking libsz2:arm64 (1.1.3-1+b1) ...
+7[31;0f[42m[30mProgress: [  9%][49m[39m [███████████▉                                                                                                                    ] 8Selecting previously unselected package libhdf5-310:arm64.
+Preparing to unpack .../09-libhdf5-310_1.14.5+repack-3_arm64.deb ...
+Unpacking libhdf5-310:arm64 (1.14.5+repack-3) ...
+7[31;0f[42m[30mProgress: [ 10%][49m[39m [█████████████▎                                                                                                                  ] 8Selecting previously unselected package libjs-jquery-ui.
+Preparing to unpack .../10-libjs-jquery-ui_1.13.2+dfsg-1_all.deb ...
+Unpacking libjs-jquery-ui (1.13.2+dfsg-1) ...
+7[31;0f[42m[30mProgress: [ 11%][49m[39m [██████████████▌                                                                                                                 ] 8Selecting previously unselected package libqhull-r8.0:arm64.
+Preparing to unpack .../11-libqhull-r8.0_2020.2-6+b2_arm64.deb ...
+Unpacking libqhull-r8.0:arm64 (2020.2-6+b2) ...
+7[31;0f[42m[30mProgress: [ 12%][49m[39m [███████████████▉                                                                                                                ] 8Selecting previously unselected package libzopfli1.
+Preparing to unpack .../12-libzopfli1_1.0.3-3_arm64.deb ...
+Unpacking libzopfli1 (1.0.3-3) ...
+7[31;0f[42m[30mProgress: [ 13%][49m[39m [█████████████████▏                                                                                                              ] 8Selecting previously unselected package python-matplotlib-data.
+Preparing to unpack .../13-python-matplotlib-data_3.10.1+dfsg1-4_all.deb ...
+Unpacking python-matplotlib-data (3.10.1+dfsg1-4) ...
+7[31;0f[42m[30mProgress: [ 15%][49m[39m [██████████████████▌                                                                                                             ] 8Selecting previously unselected package python-odf-doc.
+Preparing to unpack .../14-python-odf-doc_1.4.2-4_all.deb ...
+7[31;0f[42m[30mProgress: [ 15%][49m[39m [███████████████████▏                                                                                                            ] 8Unpacking python-odf-doc (1.4.2-4) ...
+Selecting previously unselected package python3-legacy-cgi.
+Preparing to unpack .../15-python3-legacy-cgi_2.6.3-1_all.deb ...
+7[31;0f[42m[30mProgress: [ 16%][49m[39m [████████████████████▌                                                                                                           ] 8Unpacking python3-legacy-cgi (2.6.3-1) ...
+Selecting previously unselected package python3-defusedxml.
+Preparing to unpack .../16-python3-defusedxml_0.7.1-3_all.deb ...
+7[31;0f[42m[30mProgress: [ 17%][49m[39m [█████████████████████▉                                                                                                          ] 8Unpacking python3-defusedxml (0.7.1-3) ...
+Selecting previously unselected package python3-odf.
+Preparing to unpack .../17-python3-odf_1.4.2-4_all.deb ...
+7[31;0f[42m[30mProgress: [ 18%][49m[39m [███████████████████████▏                                                                                                        ] 8Unpacking python3-odf (1.4.2-4) ...
+Selecting previously unselected package python-odf-tools.
+Preparing to unpack .../18-python-odf-tools_1.4.2-4_all.deb ...
+7[31;0f[42m[30mProgress: [ 19%][49m[39m [████████████████████████▌                                                                                                       ] 8Unpacking python-odf-tools (1.4.2-4) ...
+Selecting previously unselected package python-tables-data.
+Preparing to unpack .../19-python-tables-data_3.10.2-2_all.deb ...
+7[31;0f[42m[30mProgress: [ 20%][49m[39m [█████████████████████████▊                                                                                                      ] 8Unpacking python-tables-data (3.10.2-2) ...
+Selecting previously unselected package python3-bottleneck.
+Preparing to unpack .../20-python3-bottleneck_1.4.2+ds1-2+b1_arm64.deb ...
+7[31;0f[42m[30mProgress: [ 21%][49m[39m [███████████████████████████▏                                                                                                    ] 8Unpacking python3-bottleneck (1.4.2+ds1-2+b1) ...
+Selecting previously unselected package python3-brotli.
+Preparing to unpack .../21-python3-brotli_1.1.0-2+deb13u1_arm64.deb ...
+7[31;0f[42m[30mProgress: [ 22%][49m[39m [████████████████████████████▌                                                                                                   ] 8Unpacking python3-brotli (1.1.0-2+deb13u1) ...
+Selecting previously unselected package python3-contourpy.
+Preparing to unpack .../22-python3-contourpy_1.3.1-1+b1_arm64.deb ...
+7[31;0f[42m[30mProgress: [ 23%][49m[39m [█████████████████████████████▊                                                                                                  ] 8Unpacking python3-contourpy (1.3.1-1+b1) ...
+Selecting previously unselected package python3-cpuinfo.
+Preparing to unpack .../23-python3-cpuinfo_9.0.0+git20221119-3_all.deb ...
+7[31;0f[42m[30mProgress: [ 24%][49m[39m [███████████████████████████████▏                                                                                                ] 8Unpacking python3-cpuinfo (9.0.0+git20221119-3) ...
+Selecting previously unselected package python3-cycler.
+Preparing to unpack .../24-python3-cycler_0.12.1-1_all.deb ...
+7[31;0f[42m[30mProgress: [ 25%][49m[39m [████████████████████████████████▍                                                                                               ] 8Unpacking python3-cycler (0.12.1-1) ...
+Selecting previously unselected package python3-decorator.
+Preparing to unpack .../25-python3-decorator_5.2.1-2_all.deb ...
+7[31;0f[42m[30mProgress: [ 26%][49m[39m [█████████████████████████████████▊                                                                                              ] 8Unpacking python3-decorator (5.2.1-2) ...
+Selecting previously unselected package python3-et-xmlfile.
+Preparing to unpack .../26-python3-et-xmlfile_2.0.0-1_all.deb ...
+7[31;0f[42m[30mProgress: [ 27%][49m[39m [███████████████████████████████████▏                                                                                            ] 8Unpacking python3-et-xmlfile (2.0.0-1) ...
+Selecting previously unselected package python3-fs.
+Preparing to unpack .../27-python3-fs_2.4.16-7_all.deb ...
+7[31;0f[42m[30mProgress: [ 28%][49m[39m [████████████████████████████████████▍                                                                                           ] 8Unpacking python3-fs (2.4.16-7) ...
+7[31;0f[42m[30mProgress: [ 29%][49m[39m [█████████████████████████████████████▏                                                                                          ] 8Selecting previously unselected package python3-lz4.
+Preparing to unpack .../28-python3-lz4_4.4.0+dfsg-2_arm64.deb ...
+Unpacking python3-lz4 (4.4.0+dfsg-2) ...
+7[31;0f[42m[30mProgress: [ 30%][49m[39m [██████████████████████████████████████▍                                                                                         ] 8Selecting previously unselected package python3-scipy.
+Preparing to unpack .../29-python3-scipy_1.15.3-1_arm64.deb ...
+Unpacking python3-scipy (1.15.3-1) ...
+7[31;0f[42m[30mProgress: [ 31%][49m[39m [███████████████████████████████████████▊                                                                                        ] 8Selecting previously unselected package python3-ufolib2.
+Preparing to unpack .../30-python3-ufolib2_0.17.1+dfsg1-1_all.deb ...
+Unpacking python3-ufolib2 (0.17.1+dfsg1-1) ...
+7[31;0f[42m[30mProgress: [ 32%][49m[39m [█████████████████████████████████████████                                                                                       ] 8Selecting previously unselected package python3-unicodedata2.
+Preparing to unpack .../31-python3-unicodedata2_15.1.0+ds-1+b5_arm64.deb ...
+Unpacking python3-unicodedata2 (15.1.0+ds-1+b5) ...
+7[31;0f[42m[30mProgress: [ 33%][49m[39m [██████████████████████████████████████████▍                                                                                     ] 8Selecting previously unselected package python3-zopfli.
+Preparing to unpack .../32-python3-zopfli_0.2.3.post1-1_arm64.deb ...
+Unpacking python3-zopfli (0.2.3.post1-1) ...
+7[31;0f[42m[30mProgress: [ 34%][49m[39m [███████████████████████████████████████████▊                                                                                    ] 8Selecting previously unselected package unicode-data.
+Preparing to unpack .../33-unicode-data_15.1.0-1_all.deb ...
+Unpacking unicode-data (15.1.0-1) ...
+7[31;0f[42m[30mProgress: [ 35%][49m[39m [█████████████████████████████████████████████                                                                                   ] 8Selecting previously unselected package python3-fonttools.
+Preparing to unpack .../34-python3-fonttools_4.57.0-1+deb13u1_arm64.deb ...
+Unpacking python3-fonttools (4.57.0-1+deb13u1) ...
+7[31;0f[42m[30mProgress: [ 36%][49m[39m [██████████████████████████████████████████████▍                                                                                 ] 8Selecting previously unselected package python3-kiwisolver.
+Preparing to unpack .../35-python3-kiwisolver_1.4.7-3+b1_arm64.deb ...
+Unpacking python3-kiwisolver (1.4.7-3+b1) ...
+7[31;0f[42m[30mProgress: [ 37%][49m[39m [███████████████████████████████████████████████▊                                                                                ] 8Selecting previously unselected package python3-pil.imagetk:arm64.
+Preparing to unpack .../36-python3-pil.imagetk_11.1.0-5+deb13u4_arm64.deb ...
+Unpacking python3-pil.imagetk:arm64 (11.1.0-5+deb13u4) ...
+7[31;0f[42m[30mProgress: [ 38%][49m[39m [█████████████████████████████████████████████████                                                                               ] 8Selecting previously unselected package python3-pyparsing.
+Preparing to unpack .../37-python3-pyparsing_3.1.2-1_all.deb ...
+Unpacking python3-pyparsing (3.1.2-1) ...
+7[31;0f[42m[30mProgress: [ 39%][49m[39m [██████████████████████████████████████████████████▍                                                                             ] 8Selecting previously unselected package python3-matplotlib.
+Preparing to unpack .../38-python3-matplotlib_3.10.1+dfsg1-4_arm64.deb ...
+Unpacking python3-matplotlib (3.10.1+dfsg1-4) ...
+7[31;0f[42m[30mProgress: [ 40%][49m[39m [███████████████████████████████████████████████████▋                                                                            ] 8Selecting previously unselected package python3-numexpr.
+Preparing to unpack .../39-python3-numexpr_2.10.2-1+b2_arm64.deb ...
+Unpacking python3-numexpr (2.10.2-1+b2) ...
+7[31;0f[42m[30mProgress: [ 41%][49m[39m [█████████████████████████████████████████████████████                                                                           ] 8Selecting previously unselected package python3-openpyxl.
+Preparing to unpack .../40-python3-openpyxl_3.1.5+dfsg-2_all.deb ...
+Unpacking python3-openpyxl (3.1.5+dfsg-2) ...
+7[31;0f[42m[30mProgress: [ 42%][49m[39m [██████████████████████████████████████████████████████▍                                                                         ] 8Selecting previously unselected package python3-pytz.
+Preparing to unpack .../41-python3-pytz_2025.2-3_all.deb ...
+7[31;0f[42m[30mProgress: [ 43%][49m[39m [███████████████████████████████████████████████████████                                                                         ] 8Unpacking python3-pytz (2025.2-3) ...
+Selecting previously unselected package python3-pandas-lib:arm64.
+Preparing to unpack .../42-python3-pandas-lib_2.2.3+dfsg-9_arm64.deb ...
+7[31;0f[42m[30mProgress: [ 44%][49m[39m [████████████████████████████████████████████████████████▎                                                                       ] 8Unpacking python3-pandas-lib:arm64 (2.2.3+dfsg-9) ...
+Selecting previously unselected package python3-pandas.
+Preparing to unpack .../43-python3-pandas_2.2.3+dfsg-9_all.deb ...
+7[31;0f[42m[30mProgress: [ 45%][49m[39m [█████████████████████████████████████████████████████████▋                                                                      ] 8Unpacking python3-pandas (2.2.3+dfsg-9) ...
+Selecting previously unselected package python3-pooch.
+Preparing to unpack .../44-python3-pooch_1.8.2-1_all.deb ...
+7[31;0f[42m[30mProgress: [ 46%][49m[39m [███████████████████████████████████████████████████████████                                                                     ] 8Unpacking python3-pooch (1.8.2-1) ...
+Selecting previously unselected package python3-tables-lib.
+Preparing to unpack .../45-python3-tables-lib_3.10.2-2+b1_arm64.deb ...
+7[31;0f[42m[30mProgress: [ 47%][49m[39m [████████████████████████████████████████████████████████████▎                                                                   ] 8Unpacking python3-tables-lib (3.10.2-2+b1) ...
+Selecting previously unselected package python3-tables.
+Preparing to unpack .../46-python3-tables_3.10.2-2_all.deb ...
+7[31;0f[42m[30mProgress: [ 48%][49m[39m [█████████████████████████████████████████████████████████████▋                                                                  ] 8Unpacking python3-tables (3.10.2-2) ...
+Selecting previously unselected package python3-tz.
+Preparing to unpack .../47-python3-tz_2025.2-3_all.deb ...
+7[31;0f[42m[30mProgress: [ 49%][49m[39m [███████████████████████████████████████████████████████████████                                                                 ] 8Unpacking python3-tz (2025.2-3) ...
+Setting up python3-lz4 (4.4.0+dfsg-2) ...
+7[31;0f[42m[30mProgress: [ 50%][49m[39m [████████████████████████████████████████████████████████████████▎                                                               ] 8Setting up python3-defusedxml (0.7.1-3) ...
+7[31;0f[42m[30mProgress: [ 51%][49m[39m [█████████████████████████████████████████████████████████████████▋                                                              ] 8Setting up python3-unicodedata2 (15.1.0+ds-1+b5) ...
+7[31;0f[42m[30mProgress: [ 52%][49m[39m [██████████████████████████████████████████████████████████████████▉                                                             ] 8Setting up fonts-lyx (2.4.3-1) ...
+7[31;0f[42m[30mProgress: [ 53%][49m[39m [████████████████████████████████████████████████████████████████████▎                                                           ] 8Setting up python3-pandas-lib:arm64 (2.2.3+dfsg-9) ...
+7[31;0f[42m[30mProgress: [ 54%][49m[39m [█████████████████████████████████████████████████████████████████████▋                                                          ] 8Setting up isympy-common (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [ 55%][49m[39m [██████████████████████████████████████████████████████████████████████▉                                                         ] 8Setting up libqhull-r8.0:arm64 (2020.2-6+b2) ...
+7[31;0f[42m[30mProgress: [ 56%][49m[39m [████████████████████████████████████████████████████████████████████████▎                                                       ] 8Setting up python3-pytz (2025.2-3) ...
+7[31;0f[42m[30mProgress: [ 58%][49m[39m [█████████████████████████████████████████████████████████████████████████▌                                                      ] 87[31;0f[42m[30mProgress: [ 58%][49m[39m [██████████████████████████████████████████████████████████████████████████▎                                                     ] 8Setting up libaec0:arm64 (1.1.3-1+b1) ...
+7[31;0f[42m[30mProgress: [ 59%][49m[39m [███████████████████████████████████████████████████████████████████████████▌                                                    ] 8Setting up python3-tz (2025.2-3) ...
+7[31;0f[42m[30mProgress: [ 60%][49m[39m [████████████████████████████████████████████████████████████████████████████▉                                                   ] 8Setting up python3-fs (2.4.16-7) ...
+7[31;0f[42m[30mProgress: [ 61%][49m[39m [██████████████████████████████████████████████████████████████████████████████▎                                                 ] 8Setting up unicode-data (15.1.0-1) ...
+7[31;0f[42m[30mProgress: [ 62%][49m[39m [███████████████████████████████████████████████████████████████████████████████▌                                                ] 8Setting up python3-decorator (5.2.1-2) ...
+7[31;0f[42m[30mProgress: [ 63%][49m[39m [████████████████████████████████████████████████████████████████████████████████▉                                               ] 8Setting up libblosc2-4:arm64 (2.17.1+ds-1) ...
+7[31;0f[42m[30mProgress: [ 64%][49m[39m [██████████████████████████████████████████████████████████████████████████████████▏                                             ] 8Setting up libjs-jquery-ui (1.13.2+dfsg-1) ...
+7[31;0f[42m[30mProgress: [ 65%][49m[39m [███████████████████████████████████████████████████████████████████████████████████▌                                            ] 8Setting up python3-pandas (2.2.3+dfsg-9) ...
+7[31;0f[42m[30mProgress: [ 66%][49m[39m [████████████████████████████████████████████████████████████████████████████████████▉                                           ] 8Setting up python3-pyparsing (3.1.2-1) ...
+7[31;0f[42m[30mProgress: [ 67%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████▏                                         ] 8Setting up libzopfli1 (1.0.3-3) ...
+7[31;0f[42m[30mProgress: [ 68%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████▌                                        ] 8Setting up python3-pil.imagetk:arm64 (11.1.0-5+deb13u4) ...
+7[31;0f[42m[30mProgress: [ 69%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████▊                                       ] 8Setting up python3-pooch (1.8.2-1) ...
+7[31;0f[42m[30mProgress: [ 70%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████▏                                     ] 8Setting up python3-brotli (1.1.0-2+deb13u1) ...
+7[31;0f[42m[30mProgress: [ 72%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████▌                                    ] 8Setting up python3-cycler (0.12.1-1) ...
+7[31;0f[42m[30mProgress: [ 72%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████▏                                   ] 8Setting up python-odf-doc (1.4.2-4) ...
+7[31;0f[42m[30mProgress: [ 73%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████▌                                  ] 8Setting up python3-kiwisolver (1.4.7-3+b1) ...
+7[31;0f[42m[30mProgress: [ 74%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████▊                                 ] 8Setting up python3-bottleneck (1.4.2+ds1-2+b1) ...
+7[31;0f[42m[30mProgress: [ 75%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████▏                               ] 8Setting up python3-numexpr (2.10.2-1+b2) ...
+7[31;0f[42m[30mProgress: [ 76%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████████▍                              ] 8Setting up python3-cpuinfo (9.0.0+git20221119-3) ...
+7[31;0f[42m[30mProgress: [ 77%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████▊                             ] 8Setting up python3-legacy-cgi (2.6.3-1) ...
+7[31;0f[42m[30mProgress: [ 78%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████▏                           ] 8Setting up libblosc1:arm64 (1.21.5+ds-1+b2) ...
+7[31;0f[42m[30mProgress: [ 79%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████████████▍                          ] 8Setting up python3-et-xmlfile (2.0.0-1) ...
+7[31;0f[42m[30mProgress: [ 80%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████▊                         ] 8Setting up python3-contourpy (1.3.1-1+b1) ...
+7[31;0f[42m[30mProgress: [ 81%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████                        ] 8Setting up python3-mpmath (1.3.0-1) ...
+7[31;0f[42m[30mProgress: [ 82%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████████████████▍                      ] 8Setting up python-matplotlib-data (3.10.1+dfsg1-4) ...
+7[31;0f[42m[30mProgress: [ 83%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████▊                     ] 8Setting up python-tables-data (3.10.2-2) ...
+7[31;0f[42m[30mProgress: [ 84%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████                    ] 8Setting up libsz2:arm64 (1.1.3-1+b1) ...
+7[31;0f[42m[30mProgress: [ 85%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                  ] 87[31;0f[42m[30mProgress: [ 86%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████████                  ] 8Setting up python3-odf (1.4.2-4) ...
+7[31;0f[42m[30mProgress: [ 87%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                ] 8Setting up python3-sympy (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [ 88%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋               ] 8Setting up python3-scipy (1.15.3-1) ...
+7[31;0f[42m[30mProgress: [ 89%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████████████              ] 8Setting up python-odf-tools (1.4.2-4) ...
+7[31;0f[42m[30mProgress: [ 90%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍            ] 8Setting up python3-zopfli (0.2.3.post1-1) ...
+7[31;0f[42m[30mProgress: [ 91%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋           ] 8Setting up python3-openpyxl (3.1.5+dfsg-2) ...
+7[31;0f[42m[30mProgress: [ 92%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████          ] 8Setting up isympy3 (1.13.3-5) ...
+7[31;0f[42m[30mProgress: [ 93%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍        ] 8Setting up libhdf5-310:arm64 (1.14.5+repack-3) ...
+7[31;0f[42m[30mProgress: [ 94%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋       ] 8Setting up python3-tables-lib (3.10.2-2+b1) ...
+7[31;0f[42m[30mProgress: [ 95%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████      ] 8Setting up python3-tables (3.10.2-2) ...
+7[31;0f[42m[30mProgress: [ 96%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎    ] 8Setting up python3-fonttools (4.57.0-1+deb13u1) ...
+7[31;0f[42m[30mProgress: [ 97%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋   ] 8Setting up python3-ufolib2 (0.17.1+dfsg1-1) ...
+7[31;0f[42m[30mProgress: [ 98%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████  ] 8Setting up python3-matplotlib (3.10.1+dfsg1-4) ...
+7[31;0f[42m[30mProgress: [ 99%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎] 8Processing triggers for libc-bin (2.41-12+rpt1+deb13u4) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for fontconfig (2.15.0-2.3) ...
+
+7[0;31r8[1A[J[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -c "import pandas, numpy, picamera2; print('pandas', pand[27m[7ma[27m[7ms.__version__, 'numpy', numpy.__version__)"[27m[A]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m .venv/bin/python -c "import pandas, numpy, picamera2; print('pandas', pandas.__version__, 'numpy', numpy.__version__)"
+[?2004lpandas 2.2.3 numpy 2.2.4
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --help[27m.venv/bin/python -m acquisition.combined_logger --help
+[?2004lusage: python -m acquisition.combined_logger [-h] [--plant-id PLANT_ID] [--genotype GENOTYPE] [--water-treatment WATER_TREATMENT]
+                                             [--reproductive-stage REPRODUCTIVE_STAGE] [--block BLOCK] [--position POSITION]
+                                             [--leaf-position LEAF_POSITION] [--light-source LIGHT_SOURCE] [--lamp-distance-mm LAMP_DISTANCE_MM]
+                                             [--window-blocked WINDOW_BLOCKED] [--acclimation-minutes ACCLIMATION_MINUTES] [--fan-state FAN_STATE]
+                                             [--working-distance-mm WORKING_DISTANCE_MM] [--incidence-angle-deg INCIDENCE_ANGLE_DEG]
+                                             [--card-angle-deg CARD_ANGLE_DEG] [--lamp-angle-deg LAMP_ANGLE_DEG] [--lamp-to-card-mm LAMP_TO_CARD_MM]
+                                             [--background BACKGROUND] [--card-id CARD_ID] [--dry-reference-type DRY_REFERENCE_TYPE]
+                                             [--wet-reference-present WET_REFERENCE_PRESENT] [--operator OPERATOR]
+                                             [--porometer-gs-mol POROMETER_GS_MOL] [--notes NOTES] [--root ROOT] [--config CONFIG] [--simulate]
+                                             [--allow-unsynced-clock] [--max-samples MAX_SAMPLES] [--calibration CALIBRATION] [--seed SEED]
+
+Start a measurement session and log all sensors until Ctrl+C. Give any metadata field as a flag; you will be asked for the rest.
+
+options:
+  -h, --help            show this help message and exit
+  --plant-id PLANT_ID   plant label, e.g. HK-03 (letters, digits, - and _)
+  --genotype GENOTYPE   soybean genotype
+  --water-treatment WATER_TREATMENT
+                        watering treatment
+  --reproductive-stage REPRODUCTIVE_STAGE
+                        growth stage (VE, VC, V1-V15 = trifoliate nodes, R1-R8)
+  --block BLOCK         randomised block number (1, 2, ...)
+  --position POSITION   place of the plant in the block, e.g. bench_a_3
+  --leaf-position LEAF_POSITION
+                        which leaf is measured, e.g. top_trifoliate
+  --light-source LIGHT_SOURCE
+                        light source
+  --lamp-distance-mm LAMP_DISTANCE_MM
+                        lamp to leaf distance, mm (led_lamp only)
+  --window-blocked WINDOW_BLOCKED
+                        window covered? true/false
+  --acclimation-minutes ACCLIMATION_MINUTES
+                        minutes the plant sat under this light before logging
+  --fan-state FAN_STATE
+                        fan setting
+  --working-distance-mm WORKING_DISTANCE_MM
+                        camera lens to leaf distance, mm
+  --incidence-angle-deg INCIDENCE_ANGLE_DEG
+                        leaf tilt from facing the camera, degrees 0-90
+  --card-angle-deg CARD_ANGLE_DEG
+                        reference card tilt, degrees 0-90 (optional)
+  --lamp-angle-deg LAMP_ANGLE_DEG
+                        lamp tilt from pointing straight at the leaf, degrees 0-90 (led_lamp only)
+  --lamp-to-card-mm LAMP_TO_CARD_MM
+                        lamp to reference card distance, mm (led_lamp only)
+  --background BACKGROUND
+                        background behind the leaf
+  --card-id CARD_ID     reference card ID from data/reference_cards.csv (optional)
+  --dry-reference-type DRY_REFERENCE_TYPE
+                        dry reference used for the Jones index
+  --wet-reference-present WET_REFERENCE_PRESENT
+                        wet reference in view? true/false
+  --operator OPERATOR   initials of the person running the session
+  --porometer-gs-mol POROMETER_GS_MOL
+                        porometer g_s, mol m-2 s-1 (optional)
+  --notes NOTES         anything unusual (optional)
+  --root ROOT           repository folder (default: current folder)
+  --config CONFIG       path to config.yaml
+  --simulate            simulated sensors (laptop); no clock prompt; output marked synthetic
+  --allow-unsynced-clock
+                        start even if the clock looks wrong or no true time is typed
+  --max-samples MAX_SAMPLES
+                        stop after this many rows (default: run until Ctrl+C)
+  --calibration CALIBRATION
+                        path to calibration.json
+  --seed SEED           random seed for --simulate
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m ^C[?2004l[?2004h[?2004l
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --simulate --max-samples 1[27m[7m2[27m[7m --plant-id BENCHTEST-SIM --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-positi[27m[7mo[27m[7mn none --light-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --backg[27m[7mr[27m[7mound other --dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"[27m[A[A[A.venv/bin/python -m acquisition.combined_logger --simulate --max-samples 12 --plant-id BENCHTEST-SIM --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --light-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other --dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"
+[?2004lcard_angle_deg: reference card tilt, degrees 0-90 (optional) (optional, Enter to skip): 
+card_id: reference card ID from data/reference_cards.csv (optional) (optional, Enter to skip): 
+porometer_gs_mol: porometer g_s, mol m-2 s-1 (optional) (optional, Enter to skip): 
+WARNING calibration file /home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/calibration/calibration.json not found; using config defaults (uncalibrated values will raise or be flagged)
+INFO session BENCHTEST-SIM_2026-12-22T17-04-37-08-00 started; metadata in data/raw/BENCHTEST-SIM_2026-12-22T17-04-37-08-00/session.json
+INFO session BENCHTEST-SIM_2026-12-22T17-04-37-08-00: logging every 5 s; Ctrl+C to stop
+INFO row 1  frame 0  air 24.01 C  lux 20069.12  leaf 22.99 C  card 26.50 C
+INFO row 2  frame 1  air 24.01 C  lux 20164.32  leaf 22.98 C  card 26.51 C
+INFO row 3  frame 2  air 24.07 C  lux 20066.09  leaf 23.00 C  card 26.50 C
+INFO row 4  frame 3  air 23.94 C  lux 19739.37  leaf 23.02 C  card 26.48 C
+INFO row 5  frame 4  air 23.88 C  lux 20181.07  leaf 23.00 C  card 26.52 C
+INFO row 6  frame 5  air 23.96 C  lux 20089.27  leaf 23.02 C  card 26.49 C
+INFO row 7  frame 6  air 24.02 C  lux 19892.61  leaf 23.02 C  card 26.50 C
+INFO row 8  frame 7  air 24.07 C  lux 20116.22  leaf 23.00 C  card 26.51 C
+INFO row 9  frame 8  air 24.05 C  lux 20072.91  leaf 23.00 C  card 26.50 C
+INFO row 10  frame 9  air 23.95 C  lux 20058.83  leaf 22.97 C  card 26.49 C
+INFO row 11  frame 10  air 23.95 C  lux 20005.68  leaf 23.00 C  card 26.52 C
+INFO row 12  frame 11  air 24.03 C  lux 20109.34  leaf 23.03 C  card 26.50 C
+INFO session BENCHTEST-SIM_2026-12-22T17-04-37-08-00 stopped (max_samples): 12 rows in data/raw/BENCHTEST-SIM_2026-12-22T17-04-37-08-00
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m ^C[?2004l[?2004h[?2004l
+--genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --light-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other --dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"^[[201~[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --max-samples 120 --plant-[27m[7mi[27m[7md BENCHTEST-01 --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --l[27m[7mi[27m[7mght-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other[27m[7m [27m[7m--dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"[27m[A[A[A.venv/bin/python -m acquisition.combined_logger --max-samples 120 --plant-id BENCHTEST-01 --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --light-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other --dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"
+[?2004lcard_angle_deg: reference card tilt, degrees 0-90 (optional) (optional, Enter to skip): 
+card_id: reference card ID from data/reference_cards.csv (optional) (optional, Enter to skip): 
+porometer_gs_mol: porometer g_s, mol m-2 s-1 (optional) (optional, Enter to skip): 
+WARNING calibration file /home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/calibration/calibration.json not found; using config defaults (uncalibrated values will raise or be flagged)
+WARNING no ROIs in /home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/calibration/calibration.json: leaf, card and wet-reference columns will be blank until T7.4 writes them
+INFO session BENCHTEST-01_2026-12-22T17-08-09-08-00 started; metadata in data/raw/BENCHTEST-01_2026-12-22T17-08-09-08-00/session.json
+INFO session BENCHTEST-01_2026-12-22T17-08-09-08-00: logging every 5 s; Ctrl+C to stop
+INFO row 1  frame 0  air 15.96 C  lux 5.26  leaf - C  card - C
+INFO row 2  frame 1  air 15.97 C  lux 76.74  leaf - C  card - C
+INFO row 3  frame 2  air 15.99 C  lux 70.13  leaf - C  card - C
+INFO row 4  frame 3  air 16.02 C  lux 76.70  leaf - C  card - C
+INFO row 5  frame 4  air 16.04 C  lux 75.87  leaf - C  card - C
+INFO row 6  frame 5  air 16.06 C  lux 111.65  leaf - C  card - C
+INFO row 7  frame 6  air 16.06 C  lux 110.97  leaf - C  card - C
+^CINFO Ctrl+C: stopping
+INFO session BENCHTEST-01_2026-12-22T17-08-09-08-00 stopped (ctrl_c): 7 rows in data/raw/BENCHTEST-01_2026-12-22T17-08-09-08-00
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7m.venv/bin/python -m acquisition.combined_logger --max-samples 120 --plant-[27m[7mi[27m[7md BENCHTEST-01 --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --l[27m[7mi[27m[7mght-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other[27m[7m [27m[7m--dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"[27m[A[A[A.venv/bin/python -m acquisition.combined_logger --max-samples 120 --plant-id BENCHTEST-01 --genotype Williams_82 --water-treatment well_watered --reproductive-stage V1 --block 1 --position bench_test --leaf-position none --light-source window --window-blocked false --acclimation-minutes 0 --fan-state off --working-distance-mm 200 --incidence-angle-deg 0 --background other --dry-reference-type none --wet-reference-present false --operator A --notes "bench test, not research data"
+[?2004lcard_angle_deg: reference card tilt, degrees 0-90 (optional) (optional, Enter to skip): 
+card_id: reference card ID from data/reference_cards.csv (optional) (optional, Enter to skip): 
+porometer_gs_mol: porometer g_s, mol m-2 s-1 (optional) (optional, Enter to skip): 
+WARNING calibration file /home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/calibration/calibration.json not found; using config defaults (uncalibrated values will raise or be flagged)
+WARNING no ROIs in /home/anika-pi4b-csrsef/stomatal-conductance-leaf-sensor/calibration/calibration.json: leaf, card and wet-reference columns will be blank until T7.4 writes them
+INFO session BENCHTEST-01_2026-12-22T17-09-54-08-00 started; metadata in data/raw/BENCHTEST-01_2026-12-22T17-09-54-08-00/session.json
+INFO session BENCHTEST-01_2026-12-22T17-09-54-08-00: logging every 5 s; Ctrl+C to stop
+INFO row 1  frame 0  air 16.10 C  lux 5.26  leaf - C  card - C
+INFO row 2  frame 1  air 16.10 C  lux 88.66  leaf - C  card - C
+INFO row 3  frame 2  air 16.12 C  lux 88.86  leaf - C  card - C
+INFO row 4  frame 3  air 16.14 C  lux 88.89  leaf - C  card - C
+INFO row 5  frame 4  air 16.15 C  lux 87.84  leaf - C  card - C
+INFO row 6  frame 5  air 16.17 C  lux 88.61  leaf - C  card - C
+INFO row 7  frame 6  air 16.17 C  lux 87.32  leaf - C  card - C
+INFO row 8  frame 7  air 16.19 C  lux 86.84  leaf - C  card - C
+INFO row 9  frame 8  air 16.21 C  lux 88.78  leaf - C  card - C
+INFO row 10  frame 9  air 16.23 C  lux 87.32  leaf - C  card - C
+INFO row 11  frame 10  air 16.24 C  lux 87.73  leaf - C  card - C
+INFO row 12  frame 11  air 16.25 C  lux 86.39  leaf - C  card - C
+INFO row 13  frame 12  air 16.27 C  lux 87.45  leaf - C  card - C
+INFO row 14  frame 13  air 16.28 C  lux 86.47  leaf - C  card - C
+INFO row 15  frame 14  air 16.29 C  lux 88.26  leaf - C  card - C
+INFO row 16  frame 15  air 16.30 C  lux 87.58  leaf - C  card - C
+INFO row 17  frame 16  air 16.33 C  lux 85.63  leaf - C  card - C
+INFO row 18  frame 17  air 16.33 C  lux 83.60  leaf - C  card - C
+INFO row 19  frame 18  air 16.34 C  lux 85.21  leaf - C  card - C
+INFO row 20  frame 19  air 16.35 C  lux 87.37  leaf - C  card - C
+INFO row 21  frame 20  air 16.36 C  lux 87.98  leaf - C  card - C
+INFO row 22  frame 21  air 16.37 C  lux 88.53  leaf - C  card - C
+INFO row 23  frame 22  air 16.37 C  lux 88.57  leaf - C  card - C
+INFO row 24  frame 23  air 16.39 C  lux 89.40  leaf - C  card - C
+INFO row 25  frame 24  air 16.40 C  lux 90.50  leaf - C  card - C
+INFO row 26  frame 25  air 16.41 C  lux 89.49  leaf - C  card - C
+INFO row 27  frame 26  air 16.42 C  lux 90.45  leaf - C  card - C
+INFO row 28  frame 27  air 16.43 C  lux 89.39  leaf - C  card - C
+INFO row 29  frame 28  air 16.42 C  lux 89.46  leaf - C  card - C
+INFO row 30  frame 29  air 16.44 C  lux 91.33  leaf - C  card - C
+INFO row 31  frame 30  air 16.45 C  lux 90.34  leaf - C  card - C
+INFO row 32  frame 31  air 16.46 C  lux 87.64  leaf - C  card - C
+INFO row 33  frame 32  air 16.48 C  lux 87.01  leaf - C  card - C
+INFO row 34  frame 33  air 16.49 C  lux 87.91  leaf - C  card - C
+INFO row 35  frame 34  air 16.49 C  lux 88.86  leaf - C  card - C
+INFO row 36  frame 35  air 16.50 C  lux 88.15  leaf - C  card - C
+INFO row 37  frame 36  air 16.50 C  lux 89.43  leaf - C  card - C
+INFO row 38  frame 37  air 16.51 C  lux 87.76  leaf - C  card - C
+INFO row 39  frame 38  air 16.52 C  lux 89.06  leaf - C  card - C
+INFO row 40  frame 39  air 16.52 C  lux 88.13  leaf - C  card - C
+INFO row 41  frame 40  air 16.53 C  lux 89.30  leaf - C  card - C
+INFO row 42  frame 41  air 16.53 C  lux 87.16  leaf - C  card - C
+INFO row 43  frame 42  air 16.53 C  lux 90.91  leaf - C  card - C
+INFO row 44  frame 43  air 16.54 C  lux 90.02  leaf - C  card - C
+INFO row 45  frame 44  air 16.54 C  lux 91.59  leaf - C  card - C
+INFO row 46  frame 45  air 16.55 C  lux 91.21  leaf - C  card - C
+INFO row 47  frame 46  air 16.56 C  lux 90.16  leaf - C  card - C
+INFO row 48  frame 47  air 16.56 C  lux 91.40  leaf - C  card - C
+INFO row 49  frame 48  air 16.57 C  lux 91.23  leaf - C  card - C
+INFO row 50  frame 49  air 16.57 C  lux 91.38  leaf - C  card - C
+INFO row 51  frame 50  air 16.57 C  lux 89.47  leaf - C  card - C
+INFO row 52  frame 51  air 16.57 C  lux 89.34  leaf - C  card - C
+INFO row 53  frame 52  air 16.58 C  lux 90.51  leaf - C  card - C
+INFO row 54  frame 53  air 16.59 C  lux 89.74  leaf - C  card - C
+INFO row 55  frame 54  air 16.60 C  lux 90.84  leaf - C  card - C
+INFO row 56  frame 55  air 16.62 C  lux 90.42  leaf - C  card - C
+INFO row 57  frame 56  air 16.61 C  lux 90.57  leaf - C  card - C
+INFO row 58  frame 57  air 16.62 C  lux 90.50  leaf - C  card - C
+INFO row 59  frame 58  air 16.63 C  lux 91.99  leaf - C  card - C
+INFO row 60  frame 59  air 16.64 C  lux 91.47  leaf - C  card - C
+INFO row 61  frame 60  air 16.64 C  lux 91.94  leaf - C  card - C
+INFO row 62  frame 61  air 16.65 C  lux 90.24  leaf - C  card - C
+INFO row 63  frame 62  air 16.65 C  lux 91.44  leaf - C  card - C
+INFO row 64  frame 63  air 16.65 C  lux 91.25  leaf - C  card - C
+INFO row 65  frame 64  air 16.66 C  lux 92.18  leaf - C  card - C
+INFO row 66  frame 65  air 16.65 C  lux 92.19  leaf - C  card - C
+INFO row 67  frame 66  air 16.65 C  lux 92.55  leaf - C  card - C
+INFO row 68  frame 67  air 16.65 C  lux 92.03  leaf - C  card - C
+INFO row 69  frame 68  air 16.66 C  lux 92.07  leaf - C  card - C
+INFO row 70  frame 69  air 16.66 C  lux 92.97  leaf - C  card - C
+INFO row 71  frame 70  air 16.66 C  lux 93.91  leaf - C  card - C
+INFO row 72  frame 71  air 16.65 C  lux 92.19  leaf - C  card - C
+INFO row 73  frame 72  air 16.66 C  lux 93.43  leaf - C  card - C
+INFO row 74  frame 73  air 16.66 C  lux 92.48  leaf - C  card - C
+INFO row 75  frame 74  air 16.67 C  lux 93.61  leaf - C  card - C
+INFO row 76  frame 75  air 16.67 C  lux 93.11  leaf - C  card - C
+INFO row 77  frame 76  air 16.69 C  lux 92.73  leaf - C  card - C
+INFO row 78  frame 77  air 16.68 C  lux 93.47  leaf - C  card - C
+INFO row 79  frame 78  air 16.69 C  lux 90.25  leaf - C  card - C
+INFO row 80  frame 79  air 16.68 C  lux 90.54  leaf - C  card - C
+INFO row 81  frame 80  air 16.69 C  lux 90.23  leaf - C  card - C
+INFO row 82  frame 81  air 16.70 C  lux 90.54  leaf - C  card - C
+INFO row 83  frame 82  air 16.69 C  lux 89.76  leaf - C  card - C
+INFO row 84  frame 83  air 16.70 C  lux 89.10  leaf - C  card - C
+INFO row 85  frame 84  air 16.71 C  lux 89.96  leaf - C  card - C
+INFO row 86  frame 85  air 16.71 C  lux 88.62  leaf - C  card - C
+INFO row 87  frame 86  air 16.72 C  lux 89.66  leaf - C  card - C
+INFO row 88  frame 87  air 16.72 C  lux 89.62  leaf - C  card - C
+INFO row 89  frame 88  air 16.71 C  lux 88.57  leaf - C  card - C
+INFO row 90  frame 89  air 16.73 C  lux 88.09  leaf - C  card - C
+INFO row 91  frame 90  air 16.74 C  lux 88.14  leaf - C  card - C
+INFO row 92  frame 91  air 16.74 C  lux 88.24  leaf - C  card - C
+INFO row 93  frame 92  air 16.74 C  lux 88.18  leaf - C  card - C
+INFO row 94  frame 93  air 16.75 C  lux 88.05  leaf - C  card - C
+INFO row 95  frame 94  air 16.75 C  lux 88.47  leaf - C  card - C
+INFO row 96  frame 95  air 16.75 C  lux 91.51  leaf - C  card - C
+INFO row 97  frame 96  air 16.77 C  lux 90.13  leaf - C  card - C
+INFO row 98  frame 97  air 16.76 C  lux 92.06  leaf - C  card - C
+INFO row 99  frame 98  air 16.78 C  lux 92.06  leaf - C  card - C
+INFO row 100  frame 99  air 16.76 C  lux 90.27  leaf - C  card - C
+INFO row 101  frame 100  air 16.77 C  lux 90.16  leaf - C  card - C
+INFO row 102  frame 101  air 16.79 C  lux 90.65  leaf - C  card - C
+INFO row 103  frame 102  air 16.78 C  lux 91.57  leaf - C  card - C
+INFO row 104  frame 103  air 16.78 C  lux 89.75  leaf - C  card - C
+INFO row 105  frame 104  air 16.79 C  lux 90.73  leaf - C  card - C
+INFO row 106  frame 105  air 16.79 C  lux 92.16  leaf - C  card - C
+INFO row 107  frame 106  air 16.80 C  lux 91.17  leaf - C  card - C
+INFO row 108  frame 107  air 16.81 C  lux 92.25  leaf - C  card - C
+INFO row 109  frame 108  air 16.81 C  lux 92.10  leaf - C  card - C
+INFO row 110  frame 109  air 16.80 C  lux 92.03  leaf - C  card - C
+INFO row 111  frame 110  air 16.81 C  lux 93.35  leaf - C  card - C
+INFO row 112  frame 111  air 16.82 C  lux 92.46  leaf - C  card - C
+INFO row 113  frame 112  air 16.83 C  lux 93.25  leaf - C  card - C
+INFO row 114  frame 113  air 16.84 C  lux 93.51  leaf - C  card - C
+INFO row 115  frame 114  air 16.83 C  lux 92.67  leaf - C  card - C
+INFO row 116  frame 115  air 16.84 C  lux 94.15  leaf - C  card - C
+INFO row 117  frame 116  air 16.85 C  lux 92.95  leaf - C  card - C
+INFO row 118  frame 117  air 16.86 C  lux 93.51  leaf - C  card - C
+INFO row 119  frame 118  air 16.86 C  lux 95.97  leaf - C  card - C
+INFO row 120  frame 119  air 16.86 C  lux 94.76  leaf - C  card - C
+INFO session BENCHTEST-01_2026-12-22T17-09-54-08-00 stopped (max_samples): 120 rows in data/raw/BENCHTEST-01_2026-12-22T17-09-54-08-00
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mls -R data/raw | tail -30[27mls -R data/raw | tail -30
+[?2004lBENCHTEST-SIM_2026-12-22T17-04-37-08-00
+debug_logs
+session_metadata.csv
+
+data/raw/BENCHTEST-01_2026-12-22T17-08-09-08-00:
+events.csv
+logger.log
+run_manifest.json
+sensor_log.csv
+session.json
+thermal_frames.f32
+
+data/raw/BENCHTEST-01_2026-12-22T17-09-54-08-00:
+events.csv
+logger.log
+run_manifest.json
+sensor_log.csv
+session.json
+thermal_frames.f32
+
+data/raw/BENCHTEST-SIM_2026-12-22T17-04-37-08-00:
+events.csv
+logger.log
+run_manifest.json
+sensor_log.csv
+session.json
+thermal_frames.f32
+
+data/raw/debug_logs:
+first_sensor_log_(old_combined_logger).csv
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m [7mvcgencmd get_throttled[27mvcgencmd get_throttled
+[?2004lthrottled=0x50000
+[?2004h]0;anika-pi4b-csrsef@Anika-RaspberryPi-4b: ~/stomatal-conductance-leaf-sensor[01;32manika-pi4b-csrsef@Anika-RaspberryPi-4b[00m:[01;34m~/stomatal-conductance-leaf-sensor $[00m exit
+[?2004lexit
+
+Script done on 2026-12-22 17:21:43-08:00 [COMMAND_EXIT_CODE="0"]

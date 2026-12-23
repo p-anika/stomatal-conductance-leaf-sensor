@@ -52,8 +52,10 @@ So the whole program can be built and tested on the laptop before the hardware a
   A clear status with no value is safer (spec: no silent defaults).
 - **Rejected alternatives:**
   - Stepping the TSL gain back up (not in the spec; it could flip gains every reading).
-  - Treating every count below 409 as reverse flow. Still air dipped to about 300 counts on the
-    Pi, so that would flag ordinary still air.
+  - Treating every count below 409 as reverse flow, for now. Still air on this unit sat at
+    443–454 counts (zero about 447, noise about ±4), so a much tighter cut-off would work for
+    this unit. But the zero point differs from unit to unit, so it should be measured, not
+    guessed. That is open item M4 (wind_check).
   - Retrying reverse or overflow readings. These are real answers from the sensor, not bus errors.
   - A 1015 table (the module is a 1005; no table was supplied).
 
@@ -74,9 +76,16 @@ interpolation; no physics involved.
 4. Cut-off = 409 − 171 = **238 counts**. Below 238 the reading is `reverse_or_below_zero`; from 238
    to 409 it is 0 m/s. In words: a reading is called reverse only when it is further below zero
    than the sensor's own stated error.
-5. Check with the Pi data (2026-12-22): still air dipped as low as about 300 counts (→ 0 m/s, ok),
-   and the fan blowing backwards gave 204 counts (→ `reverse_or_below_zero`). The cut-off falls
-   between them.
+5. Check with the Pi data (2026-12-22):
+   - Still air read 443–454 counts (→ 0.07–0.09 m/s, ok).
+   - The fan blowing backwards gave 204 and 223 counts (→ `reverse_or_below_zero`), but also
+     285–291 counts. Those are **above** the 238 cut-off, so they are still reported as 0 m/s ok.
+   - So 171 is a **provisional** default. It catches strong reverse flow, not weak reverse flow.
+   - The fix planned in M4 (wind_check.py) is a per-unit threshold: this unit's measured zero
+     offset minus k × its noise SD, stored in calibration.json.
+   - A correction: an earlier version of this page said "still air dipped to about 304". That came
+     from runs in the bring-up log that had no label; I assumed they were still air. They were
+     not.
 
 **Fan along the arrow.** Count 2977 lies between 2908 (4.96 m/s) and 3256 (5.98 m/s):
 4.96 + (2977 − 2908) / (3256 − 2908) × (5.98 − 4.96) = 4.96 + 0.198 × 1.02 = **5.16 m/s**, matching
@@ -96,9 +105,15 @@ fixed manual focus. Software: Python 3.13 on Raspberry Pi OS (Debian 13).
 - **Hardware status (2026-12-22):** the BME280, TSL2591, MLX90640 and camera pass on the Pi. The
   FS3000 was checked only alone on a bus; the bus-3 setup is untested until its cable arrives.
   See `docs/pi_first_run_checklist.md`.
-- **The reverse-flow cut-off is one value from one bench test.** Reverse flow weaker than about
+- **The reverse-flow cut-off is provisional.** On this unit, backward-fan readings of 285–291
+  counts still pass as 0 m/s ok. It waits for the per-unit threshold from M4. Reverse flow weaker than about
   0.36 m/s cannot be told apart from still air; it reads 0 m/s.
-- **Retries are logged to `logger.log`, not to `sensor_log.csv`** (no column yet).
+- **Retries:** they are recorded in `sensor_log.csv` (`wind_attempts`, `thermal_attempts`). Rows
+  that needed retries get the flag `<sensor>_retried`. That flag is information only: it
+  invalidates nothing.
+- **A sensor fault blanks only that sensor** (owner rule 2026-12-22). A wind fault sets that row's
+  wind to blank, but its thermal, air and light data stay in the measurement window. See
+  `docs/explainers/measurement_windows.md`.
 - **The TSL2591 gain never steps back up** within a session.
 - **Linear interpolation** between the FS3000 table points is an assumption; the datasheet gives
   only the points.

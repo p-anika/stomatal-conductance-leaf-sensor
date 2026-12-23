@@ -24,13 +24,19 @@ So `measurement_windows.py`:
 
 ### build_windows (T3.4)
 `build_windows(sensor_df, events_df, meta, cfg, photo_features=None)` returns one row per window.
-1. **QC first.** `qc.add_qc_flags` is run inside, so it can't be forgotten. Any row with a QC flag is left out of the averages. `n_excluded` counts how many rows were left out.
+1. **QC first.** `qc.add_qc_flags` is run inside, so it can't be forgotten.
+   - **A flag blanks only the sensor it is about** (owner rule 2026-12-22, `qc.invalidated_columns`). A wind fault such as `fs3000_reverse_or_below_zero` sets that row's `wind_ms` and `wind_raw` to blank, but its leaf, card, air and light values are still used.
+   - The window then gets the flag `fs3000_rows_invalid` (or `bme280_`, `tsl2591_`, `mlx90640_rows_invalid`).
+   - Only whole-row flags (`duplicate_timestamp`) and unknown flags leave the row out completely. `n_excluded` counts those rows.
 2. **Windows.** They start at the first logged time and run back to back, 60 s each (`window_sec`). A row belongs to the window whose interval contains it, start included, end excluded.
 3. **Averages.** For every numeric column, the window row keeps the column's name for the mean (e.g. `air_temp_c`) and adds `_sd` for the standard deviation (e.g. `air_temp_c_sd`). Counters (`monotonic_s`, `thermal_frame_idx`) are not averaged.
+   - Each mean uses only that column's valid values.
+   - It needs at least `min_samples` (10) of them, otherwise it is blank.
+   - Example: a window with 3 wind faults out of 12 rows has only 9 valid wind values, so its wind is blank. flat_plate and ml_corrected then report `no_wind` for that window, while card_direct and the Jones index go on as normal.
 4. **Steady-state rule** (next section).
 5. **Photo pairing** (section after that), if `photo_features` is given.
 6. **One reason, all problems in flags.** `reason` is the first of these that applies:
-   - `missing_input`: fewer than 10 clean rows, or no leaf temperature.
+   - `missing_input`: fewer than 10 valid leaf temperatures (`n_samples` is this count).
    - `not_steady_state`
    - `no_photo_in_window`
    - otherwise `ok` (and `valid = true`).
@@ -98,7 +104,7 @@ Fabricated session (tests/test_measurement_windows.py):
    - leaf_moved: (31.0 − 30.0) / 30.5 = 0.033 ≤ 0.05, so no flag. With photos of 30.0 and 33.0 mm: 3.0 / 31.5 = 0.095 > 0.05, so every window is flagged `leaf_moved`.
 
 ## Methods paragraph (draft)
-Sensor records (5 s interval) were grouped into consecutive 60 s windows after excluding every record with a quality-control flag. Window means and standard deviations were computed for each variable. A window was considered steady state when three conditions held: (i) the least-squares slope of leaf temperature over the preceding 3 min was below 0.05 °C min⁻¹ in magnitude; (ii) the light-acclimation time, the logged pre-session acclimation plus elapsed time, restarted at any lamp-on event, was at least 30 min; and (iii) a full 3 min of data was available. Windows with fewer than 10 valid records were excluded as missing input. Leaf geometry was extracted from every photograph (Section T3.1) and assigned to windows by timestamp only: the median of photographs taken within the window, otherwise the photograph nearest the window centre within 120 s. A session was flagged when the range of d_min across photographs exceeded 5 % of its median. Every window was kept in the output with a single reason code and a list of all other quality flags. Software: Python 3.13, pandas 3.1.1, NumPy 2.5.4.
+Sensor records (5 s interval) were grouped into consecutive 60 s windows. A quality-control flag invalidated only the variables of the sensor concerned (for example, an air-velocity fault removed that record's wind speed but not its temperatures); records with duplicate timestamps were excluded entirely. A window variable required at least 10 valid records. Window means and standard deviations were computed for each variable. A window was considered steady state when three conditions held: (i) the least-squares slope of leaf temperature over the preceding 3 min was below 0.05 °C min⁻¹ in magnitude; (ii) the light-acclimation time, the logged pre-session acclimation plus elapsed time, restarted at any lamp-on event, was at least 30 min; and (iii) a full 3 min of data was available. Windows with fewer than 10 valid records were excluded as missing input. Leaf geometry was extracted from every photograph (Section T3.1) and assigned to windows by timestamp only: the median of photographs taken within the window, otherwise the photograph nearest the window centre within 120 s. A session was flagged when the range of d_min across photographs exceeded 5 % of its median. Every window was kept in the output with a single reason code and a list of all other quality flags. Software: Python 3.13, pandas 3.1.1, NumPy 2.5.4.
 
 ## Limitations
 1. **The slope threshold has not been checked against real thermal noise.** See the false-alarm table; measure the ROI noise in T7.4/T7.5.

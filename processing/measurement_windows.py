@@ -3,13 +3,19 @@ geometry by time (T3.4, spec B5 and B15). Settings from config.yaml section `win
 
 Windows: consecutive, window_sec long, starting at the first logged timestamp; a row belongs to
 [start, end). Row time = timestamp_corrected_iso when filled (clock fix, B14), else timestamp_iso.
-Rows with any qc flag (qc.add_qc_flags, applied here so nobody forgets) are left out.
-Each window reports the mean (column keeps its name, e.g. air_temp_c) and the sample standard
-deviation (<name>_sd, ddof = 1) of every numeric variable.
+QC flags (qc.add_qc_flags, applied here so nobody forgets) invalidate only the columns of the
+sensor they concern (qc.invalidated_columns; owner rule 2026-12-22): a wind fault blanks wind_ms
+and wind_raw but keeps the row's thermal, air and light data. Whole-row flags (qc.row_flags) and
+unknown flags still leave the row out (n_excluded). Each window reports the mean (column keeps its
+name, e.g. air_temp_c) and the sample standard deviation (<name>_sd, ddof = 1) of every numeric
+variable over its VALID values; a variable with fewer than min_samples valid values in the window
+is NaN (so a window with too many wind faults has no wind, and flat_plate / ml_corrected treat it
+as no_wind, while card_direct and the Jones index are unaffected). A window in which any row had a
+sensor's columns invalidated gets the flag <sensor>_rows_invalid.
 
 Steady state:
-  slope = least-squares slope of leaf_temp_c against time [deg C min-1], over unflagged rows in
-          [end - stability_minutes, end)
+  slope = least-squares slope of leaf_temp_c against time [deg C min-1], over rows with a valid
+          leaf temperature in [end - stability_minutes, end)
   acclimation [min] = acclimation_minutes (session metadata) + (end - session start), or, after
           an events.csv row labelled acclimation_reset_label (lamp_on), end - that event
   steady_state = |slope| < stability_slope_c_per_min  AND  acclimation >= min_acclimation_minutes
@@ -19,8 +25,8 @@ Photo pairing (attach_photo_features): ok photos inside the window -> median of 
   photo_gap_sec = smallest |photo time - window centre| among the photos used.
   leaf_moved (whole session): (max - min) / median of d_min_mm over ok photos > leaf_moved_range_frac.
 
-One reason per window, first that applies: missing_input (fewer than min_samples unflagged rows
-or no leaf temperature), not_steady_state, no_photo_in_window, else ok. Every other problem is
+One reason per window, first that applies: missing_input (fewer than min_samples valid leaf
+temperatures; n_samples is that count), not_steady_state, no_photo_in_window, else ok. Every other problem is
 also written to flags (";"-joined), so nothing is hidden. Detail flags: stability_window_incomplete,
 leaf_temp_drifting, acclimation_too_short, leaf_moved. With temp_column="card_temp_c" (T4.3) the
 steady-state test uses the card temperature instead (card_slope_c_per_min, card_temp_drifting).
@@ -35,7 +41,7 @@ import numpy as np
 import pandas as pd
 
 from processing.data_io import PHOTO_GEOMETRY_COLUMNS
-from processing.qc import FLAG_COLUMN, SEP, add_qc_flags
+from processing.qc import ALL_COLUMNS, FLAG_COLUMN, SEP, add_qc_flags, invalidated_columns
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +103,33 @@ def _resolve(problems: list[str], flags: list[str]) -> tuple[str, str]:
     return reason, _join(ranked[1:] + flags)
 
 
+def mask_invalid(df: pd.DataFrame, cfg: dict[str, Any]) -> tuple[pd.DataFrame, np.ndarray, dict[str, np.ndarray]]:
+    """(copy of df with each row's invalidated columns set to NaN, whole-row-excluded mask,
+    {sensor: rows where that sensor's columns were invalidated}). Uses the qc_flags column."""
+    out = df.copy()
+    groups = cfg["qc"]["sensor_columns"]
+    excluded = np.zeros(len(df), dtype=bool)
+    by_sensor = {name: np.zeros(len(df), dtype=bool) for name in groups}
+    cache: dict[str, Any] = {}
+    texts = df[FLAG_COLUMN].fillna("").astype(str).to_numpy() if FLAG_COLUMN in df.columns else [""] * len(df)
+    blank: dict[str, list[int]] = {}
+    for i, text in enumerate(texts):
+        for flag in filter(None, (t.strip() for t in text.split(SEP))):
+            cols = cache.setdefault(flag, invalidated_columns(flag, cfg))
+            if cols is ALL_COLUMNS:
+                excluded[i] = True
+                continue
+            for c in cols:
+                blank.setdefault(c, []).append(i)
+            for name, gcols in groups.items():
+                if cols & set(gcols):
+                    by_sensor[name][i] = True
+    for c, rows in blank.items():
+        if c in out.columns:
+            out.iloc[rows, out.columns.get_loc(c)] = np.nan
+    return out, excluded, by_sensor
+
+
 def build_windows(sensor_df: pd.DataFrame, events_df: pd.DataFrame | None, meta: Any,
                   cfg: dict[str, Any], photo_features: pd.DataFrame | None = None,
                   temp_column: str = LEAF_COLUMN) -> pd.DataFrame:
@@ -124,7 +157,7 @@ def build_windows(sensor_df: pd.DataFrame, events_df: pd.DataFrame | None, meta:
     if not has_time.any():
         raise ValueError("sensor log has no readable timestamps")
     df, times = df[has_time], times[has_time]
-    clean = df[FLAG_COLUMN].fillna("").astype(str).str.strip() == ""
+    df, excluded, by_sensor = mask_invalid(df, cfg)
     t0 = times.min()
     elapsed_s = (times - t0).dt.total_seconds().to_numpy()
     window_idx = np.floor(elapsed_s / window_s).astype(int)
@@ -138,23 +171,25 @@ def build_windows(sensor_df: pd.DataFrame, events_df: pd.DataFrame | None, meta:
         resets = _parse_times(ev["timestamp_iso"]).dropna().sort_values()
 
     leaf = df[temp_column].to_numpy(float) if temp_column in df.columns else np.full(len(df), np.nan)
-    clean_np = clean.to_numpy()
+    kept = ~excluded
+    leaf_ok = kept & np.isfinite(leaf)
     rows: list[dict[str, Any]] = []
     for k in range(int(window_idx.max()) + 1):
         start = t0 + pd.Timedelta(seconds=k * window_s)
         end = start + pd.Timedelta(seconds=window_s)
         in_win = window_idx == k
-        good = in_win & clean_np
+        good = in_win & kept
         row: dict[str, Any] = {"window_start_iso": start.isoformat(), "window_end_iso": end.isoformat(),
-                               "n_samples": int(good.sum()), "n_excluded": int((in_win & ~clean_np).sum())}
+                               "n_samples": int((in_win & leaf_ok).sum()), "n_excluded": int((in_win & excluded).sum())}
         sub = df[good]
         for c in numeric:
-            vals = sub[c].astype(float)
-            row[c] = float(vals.mean()) if len(vals) else math.nan
-            row[f"{c}_sd"] = float(vals.std(ddof=1)) if len(vals) > 1 else math.nan
+            vals = sub[c].astype(float).dropna()
+            enough = len(vals) >= min_samples          # a variable needs min_samples valid values
+            row[c] = float(vals.mean()) if enough else math.nan
+            row[f"{c}_sd"] = float(vals.std(ddof=1)) if enough and len(vals) > 1 else math.nan
 
         end_min = (end - t0).total_seconds() / SECONDS_PER_MINUTE
-        trail = clean_np & (t_min_all >= end_min - stab_min) & (t_min_all < end_min)
+        trail = leaf_ok & (t_min_all >= end_min - stab_min) & (t_min_all < end_min)
         slope = leaf_slope_c_per_min(t_min_all[trail], leaf[trail])
         past = resets[resets <= end]
         if len(past):
@@ -163,8 +198,8 @@ def build_windows(sensor_df: pd.DataFrame, events_df: pd.DataFrame | None, meta:
             acclimation = logged_acc + end_min
 
         problems: list[str] = []
-        flags: list[str] = []
-        if row["n_samples"] < min_samples or not np.isfinite(leaf[good]).any():
+        flags: list[str] = [f"{name}_rows_invalid" for name, rows in by_sensor.items() if (rows & in_win).any()]
+        if row["n_samples"] < min_samples:
             problems.append("missing_input")
         complete = end_min - stab_min >= -1e-9
         if not complete:

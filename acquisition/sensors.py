@@ -88,7 +88,8 @@ class Tsl2591Reading:
 class ThermalFrame:
     frame_c: np.ndarray | None = None
     status: str = UNAVAILABLE
-    retries: int = 0
+    retries: int = 0               # bad frames before this one
+    attempts: int = 0              # getFrame calls for this reading (0 = Null sensor)
 
 
 @dataclass(frozen=True)
@@ -198,12 +199,12 @@ class Mlx90640Sensor:
         for attempt in range(self.max_retries):
             try:
                 self.driver.getFrame(frame)
-                return ThermalFrame(np.array(frame, dtype=float).reshape(FRAME_SHAPE), OK, attempt)
+                return ThermalFrame(np.array(frame, dtype=float).reshape(FRAME_SHAPE), OK, attempt, attempt + 1)
             except ValueError:                       # occasional bad frame: retry (T7.1)
                 continue
             except (OSError, RuntimeError):
-                return ThermalFrame(None, READ_ERROR, attempt)
-        return ThermalFrame(None, READ_ERROR, self.max_retries)
+                return ThermalFrame(None, READ_ERROR, attempt, attempt + 1)
+        return ThermalFrame(None, READ_ERROR, self.max_retries, self.max_retries)
 
 
 # ---------------------------------------------------------------- FS3000
@@ -333,7 +334,7 @@ class SimulatedMlx90640Sensor(_Sim):
         r0, r1, c0, c1 = s["card_block"]
         f[r0:r1, c0:c1] += float(s["card_offset_c"])
         f += self.rng.normal(0.0, float(s["noise_sd"]["pixel_c"]), FRAME_SHAPE)
-        return ThermalFrame(f, OK, 0)
+        return ThermalFrame(f, OK, 0, 1)
 
 
 class SimulatedFs3000Sensor(_Sim):

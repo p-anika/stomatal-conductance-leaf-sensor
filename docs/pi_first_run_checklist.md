@@ -59,13 +59,14 @@ on the Pi with `dtoverlay -h i2c3`).
    | Qwiic wire | Signal | Pi header pin |
    | --- | --- | --- |
    | red | 3.3 V | pin 1 |
-   | black | GND | pin 9 |
+   | black | GND | pin 9 (or 14 or 20) |
    | blue | SDA (GPIO4) | pin 7 |
    | yellow | SCL (GPIO5) | pin 29 |
 
    - The SparkFun board's own 2.2 kΩ pull-up resistors serve bus 3, so no extra resistors are
      needed.
-   - If the STEMMA QT breakout already covers pin 1, use **pin 17** (also 3.3 V) for the red wire.
+   - If the STEMMA QT breakout covers pin 1, use **pin 17** for 3.3 V.
+   - Ground can go on **pin 9, 14 or 20**.
 3. Power on and check:
    ```
    ls /dev/i2c-3
@@ -146,9 +147,9 @@ Run it four times:
 
 | Run | Setup | Expected (values from 2026-12-22, sensor alone on a bus) |
 | --- | --- | --- |
-| a | Still air (cover the sensor with a cup) | count about 445–465, about 0.08–0.11 m/s, `ok`. Brief dips to about 300 counts read `0.00 m/s ok`. |
+| a | Still air (cover the sensor with a cup) | count about 443–454 (this unit's zero is about 447, noise about ±4), about 0.07–0.09 m/s, `ok`. |
 | b | Fan blowing **along** the AIRFLOW arrow printed on the board | A steady value, for example count 2977 = **5.16 m/s**, `ok`. If the fan is very close: count about 3891, `overflow`. |
-| c | Fan blowing **against** the arrow | count about 204, status **`reverse_or_below_zero`**, m/s `nan`. Before 2026-12-22 this was wrongly shown as 0.00 m/s `ok`. |
+| c | Fan blowing **against** the arrow | count 204–223: status **`reverse_or_below_zero`**, m/s `nan` (before 2026-12-22 this was wrongly shown as 0.00 m/s `ok`). **Known gap:** weaker backward flow (285–291 counts on 2026-12-22) still reads 0.00 m/s `ok` with the provisional cut-off of 238 counts, until wind_check.py sets a per-unit threshold. |
 | d | Still air again | the same as run a |
 
 - If the library loaded, its m/s should be within about 0.05 m/s of the raw decoder. They agreed

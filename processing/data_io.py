@@ -204,9 +204,11 @@ SENSOR_LOG_COLUMNS = (
     "session_id", "timestamp_iso", "timestamp_corrected_iso", "monotonic_s", "air_temp_c",
     "humidity_pct", "pressure_hpa", "lux", "tsl_visible", "tsl_infrared", "tsl_full_spectrum",
     "tsl_gain", "tsl_integration_ms", "wind_ms", "wind_raw", "wind_status", "wind_source",
-    "thermal_frame_idx", "thermal_min_c", "thermal_max_c", "thermal_mean_c", "leaf_temp_c",
+    "wind_attempts", "thermal_frame_idx", "thermal_attempts", "thermal_min_c", "thermal_max_c", "thermal_mean_c", "leaf_temp_c",
     "leaf_temp_median_c", "leaf_temp_std_c", "leaf_n_px", "card_temp_c", "card_temp_std_c",
     "card_n_px", "wet_ref_temp_c", "wet_ref_n_px", "image_file", "qc_flags")
+# Added 2026-12-22: logs written before then lack these; they load as blank (NaN).
+SENSOR_LOG_OPTIONAL_COLUMNS = ("wind_attempts", "thermal_attempts")
 # Text columns of the sensor log; every other column must be a number or blank.
 SENSOR_LOG_TEXT_COLUMNS = ("session_id", "tsl_gain", "wind_status", "wind_source", "image_file",
                            "qc_flags")
@@ -333,6 +335,9 @@ def load_sensor_log(path: str | Path) -> pd.DataFrame:
     if not path.is_file():
         raise SchemaError(f"sensor_log.csv not found: {path}")
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    for col in SENSOR_LOG_OPTIONAL_COLUMNS:
+        if col not in df.columns:
+            df[col] = ""
     _require_columns(path, list(df.columns), SENSOR_LOG_COLUMNS)
     for col in SENSOR_LOG_COLUMNS:
         if col in SENSOR_LOG_TIME_COLUMNS:

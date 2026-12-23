@@ -235,3 +235,13 @@ def test_ground_truth_missing_file(tmp_path: Path):
 def test_reference_cards_default_path(repo_root: Path, monkeypatch):
     monkeypatch.chdir(repo_root)
     assert isinstance(load_reference_cards(), dict)
+
+
+def test_log_without_attempt_columns_loads(tmp_path: Path):
+    """Logs written before 2026-12-22 have no wind_attempts / thermal_attempts: filled blank."""
+    raw = tmp_path / "raw"
+    d = fabricate(raw)
+    log = pd.read_csv(d / "sensor_log.csv", dtype=str, keep_default_na=False)
+    log.drop(columns=["wind_attempts", "thermal_attempts"]).to_csv(d / "sensor_log.csv", index=False)
+    s = load_session(SID, raw)
+    assert s.sensor["wind_attempts"].isna().all() and s.sensor["thermal_attempts"].isna().all()

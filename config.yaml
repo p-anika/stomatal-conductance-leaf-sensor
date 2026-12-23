@@ -103,6 +103,19 @@ qc:                                     # Added in T3.3 (2026-11-09); ranges fro
   # Added 2026-12-22: sessions whose plant_id starts with one of these (any case) are bench tests,
   # never plant data; processing.data_io.list_sessions skips them unless include_bench_tests=True.
   bench_test_plant_id_prefixes: [BENCHTEST]
+  # Added 2026-12-22 (owner rule): a single-sensor fault invalidates only that sensor's columns in
+  # measurement windows; the row stays. Flags map to a sensor by name (<sensor>_<status>,
+  # <sensor>_retried), by column (range_<col>, spike_<col>) or as listed below.
+  sensor_columns:
+    bme280: [air_temp_c, humidity_pct, pressure_hpa]
+    tsl2591: [lux, tsl_visible, tsl_infrared, tsl_full_spectrum, tsl_integration_ms]
+    mlx90640: [thermal_min_c, thermal_max_c, thermal_mean_c, leaf_temp_c, leaf_temp_median_c,
+               leaf_temp_std_c, card_temp_c, card_temp_std_c, wet_ref_temp_c]
+    fs3000: [wind_ms, wind_raw]
+  sensor_flags: {sensor_overflow: tsl2591}         # flag names that do not start with the sensor name
+  row_flags: [duplicate_timestamp]                 # these (and any unknown flag) exclude the whole row
+  # A row whose <sensor> needed more than one read gets <sensor>_retried (informational, invalidates nothing)
+  attempt_columns: {fs3000: wind_attempts, mlx90640: thermal_attempts}
 clock:
   min_valid_date: "2026-10-01"           # refuse to start if the system time is earlier (B14)
   allow_unsynced: false
@@ -140,10 +153,12 @@ sensors:
   # i2c_bus 3: the Adafruit TSL2591 also answers at 0x28, the FS3000's fixed address, so the FS3000
   #   has its own bus (dtoverlay=i2c3, GPIO4 SDA pin 7, GPIO5 SCL pin 29).
   # max_retries: extra reads after a checksum_error or read_error (so at most 1 + 3 reads per row).
-  # below_zero_margin_counts: counts below 409 - margin are reported reverse_or_below_zero (NaN),
-  #   not 0 m/s. 171 counts = the datasheet accuracy (5 % of 7.23 m/s = 0.36 m/s) divided by the
-  #   first table slope (1.07 m/s / (915 - 409) counts = 0.00211 m/s per count). Bring-up 2026-12-22:
-  #   still air dipped to 304 counts, the fan blowing backwards gave 204; the cut-off 238 lies between.
+  # below_zero_margin_counts: PROVISIONAL (owner 2026-12-22). Counts below 409 - margin are reported
+  #   reverse_or_below_zero (NaN), not 0 m/s. 171 counts = the datasheet accuracy (5 % of 7.23 m/s =
+  #   0.36 m/s) divided by the first table slope (1.07 m/s / (915 - 409) counts = 0.00211 m/s per count).
+  #   KNOWN GAP: the owner's runs gave a backward fan at 204, 223 and 285-291 counts; 285-291 pass
+  #   the 238 cut-off as 0 m/s ok. To be replaced by a per-unit threshold from wind_check.py (M4:
+  #   measured zero offset minus k x noise SD, stored in calibration.json).
   fs3000: {enabled: false, variant: 1005, i2c_bus: 3, max_retries: 3, below_zero_margin_counts: 171}
   # Added 2026-11-11 (T7.1/M1, decision_log). FS3000-1005 count -> m/s from the Renesas FS3000 datasheet
   # (REN_FS3000_DST_20220531.pdf, R36DS0009EU0100 Rev.1.00, Figure 2 table). OWNER: confirm visually against the PDF.

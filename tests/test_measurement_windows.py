@@ -83,16 +83,66 @@ def test_ten_windows_of_twelve_samples(cfg):
     assert "monotonic_s" not in w.columns            # counters are not averaged
 
 
-def test_qc_flagged_rows_excluded(cfg):
+def test_sensor_fault_invalidates_only_that_sensor(cfg):
+    """Owner rule 2026-12-22: a single-sensor fault blanks that sensor's variables, never the row."""
     log = make_log()
-    log.loc[30, "air_temp_c"] = 60.0                 # out of range -> flagged by qc.add_qc_flags
+    log["wind_ms"] = 1.0
+    log.loc[30, "air_temp_c"] = 60.0                 # out of range -> range_air_temp_c (qc.add_qc_flags)
     log.loc[[50, 51, 52], "qc_flags"] = "spike_lux"  # flags already in the file are respected
     w = build_windows(log, no_events(), {"acclimation_minutes": 40}, cfg)
-    assert w["n_samples"].iloc[2] == 11 and w["n_excluded"].iloc[2] == 1
-    assert w["air_temp_c"].iloc[2] == pytest.approx(22.0)
-    assert w["n_samples"].iloc[4] == 9
-    assert w["reason"].iloc[4] == "missing_input"    # fewer than min_samples (10) left
-    assert not w["valid"].iloc[4]
+    assert w["n_samples"].iloc[2] == 12 and w["n_excluded"].iloc[2] == 0
+    assert w["air_temp_c"].iloc[2] == pytest.approx(22.0)          # mean of the 11 good values
+    assert "bme280_rows_invalid" in flags_of(w.iloc[2]) and w["valid"].iloc[2]
+    assert w["n_samples"].iloc[4] == 12 and w["valid"].iloc[4]
+    assert "tsl2591_rows_invalid" in flags_of(w.iloc[4])
+
+
+def test_wind_fault_keeps_thermal_air_and_light(cfg):
+    log = make_log()
+    log["wind_ms"], log["wind_raw"] = 1.0, 1000.0
+    rows = list(range(60, 72))                       # all of window 5
+    log.loc[rows, "qc_flags"] = "fs3000_reverse_or_below_zero"
+    log.loc[rows, ["wind_ms"]] = np.nan
+    log.loc[rows, ["wind_raw"]] = 204.0
+    log.loc[85, "qc_flags"] = "fs3000_checksum_error"  # one fault in window 7
+    w = build_windows(log, no_events(), {"acclimation_minutes": 40}, cfg)
+    five = w.iloc[5]
+    assert five["valid"] and five["n_samples"] == 12
+    assert five["leaf_temp_c"] == pytest.approx(25.0, abs=0.05) and five["air_temp_c"] == pytest.approx(22.0)
+    assert np.isnan(five["wind_ms"]) and np.isnan(five["wind_raw"])   # -> no_wind for flat_plate, ml
+    assert "fs3000_rows_invalid" in flags_of(five)
+    assert w["wind_ms"].iloc[7] == pytest.approx(1.0) and w["valid"].iloc[7]
+
+
+def test_variable_needs_min_samples_valid_values(cfg):
+    log = make_log()
+    log["wind_ms"] = 1.0
+    log.loc[[84, 85, 86], "qc_flags"] = "fs3000_read_error"        # 9 valid wind values left (< 10)
+    log.loc[[96, 97, 98], "qc_flags"] = "mlx90640_read_error"      # 9 valid leaf values left
+    log.loc[[96, 97, 98], "leaf_temp_c"] = np.nan
+    w = build_windows(log, no_events(), {"acclimation_minutes": 40}, cfg)
+    assert np.isnan(w["wind_ms"].iloc[7]) and w["leaf_temp_c"].iloc[7] == pytest.approx(25.0, abs=0.05)
+    assert w["valid"].iloc[7]
+    assert w["n_samples"].iloc[8] == 9 and w["reason"].iloc[8] == "missing_input"
+    assert w["air_temp_c"].iloc[8] == pytest.approx(22.0)            # air still averaged
+
+
+def test_whole_row_flags_still_exclude_the_row(cfg):
+    log = make_log()
+    log.loc[[50, 51, 52], "qc_flags"] = "duplicate_timestamp"
+    log.loc[53, "qc_flags"] = "made_up_flag"                         # unknown -> whole row, conservative
+    w = build_windows(log, no_events(), {"acclimation_minutes": 40}, cfg)
+    assert w["n_samples"].iloc[4] == 8 and w["n_excluded"].iloc[4] == 4
+    assert w["reason"].iloc[4] == "missing_input" and not w["valid"].iloc[4]
+
+
+def test_retried_rows_are_kept_whole(cfg):
+    log = make_log()
+    log["wind_ms"] = 1.0
+    log.loc[[50, 51], "qc_flags"] = "fs3000_retried;mlx90640_retried"
+    w = build_windows(log, no_events(), {"acclimation_minutes": 40}, cfg)
+    assert w["n_samples"].iloc[4] == 12 and w["wind_ms"].iloc[4] == pytest.approx(1.0)
+    assert not any(f.endswith("_rows_invalid") for f in flags_of(w.iloc[4]))
 
 
 def test_corrected_timestamp_preferred():

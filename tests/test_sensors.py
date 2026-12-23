@@ -35,7 +35,7 @@ def test_counts_to_wind_table_and_edges(default_config):
     m = _margin(default_config)
     for c, w in zip(t["counts"], t["wind_ms"]):
         assert S.fs3000_counts_to_wind(c, t, m) == (pytest.approx(w), S.OK)
-    assert S.fs3000_counts_to_wind(300, t, m) == (0.0, S.OK)                 # still-air dip seen on the Pi
+    assert S.fs3000_counts_to_wind(300, t, m) == (0.0, S.OK)                 # inside the provisional margin
     mid, st = S.fs3000_counts_to_wind((915 + 1522) // 2, t, m)
     assert st == S.OK and 1.07 < mid < 2.01                                   # linear between points
     w, st = S.fs3000_counts_to_wind(3687, t, m)
@@ -57,6 +57,14 @@ def test_counts_clearly_below_zero_are_reverse_not_zero(default_config):
     assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
     w, st = S.fs3000_counts_to_wind(204, t, m)                                # fan blowing backwards, 2026-12-22
     assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
+
+
+def test_known_gap_of_the_provisional_margin(default_config):
+    """KNOWN GAP (owner 2026-12-22): the backward fan also gave 285-291 counts, which the provisional
+    171-count margin still calls 0 m/s ok. M4 (wind_check) will replace it with a per-unit threshold.
+    If this test starts failing, the margin changed: update the decision_log and this test."""
+    t = default_config["sensors"]["fs3000_table_1005"]
+    assert S.fs3000_counts_to_wind(288, t, _margin(default_config)) == (0.0, S.OK)
 
 
 def test_decode_keeps_raw_count_for_every_status(default_config):
@@ -217,12 +225,20 @@ def test_mlx_retries_then_ok(default_config):
     d = FakeMlx(fails=2)
     r = S.Mlx90640Sensor(default_config, driver=d).read()
     assert r.status == S.OK and r.frame_c.shape == (24, 32) and r.retries == 2
+    assert r.attempts == 3                                           # 2 bad frames + the good one
 
 
 def test_mlx_gives_up_after_max_retries(default_config):
     d = FakeMlx(fails=99)
     r = S.Mlx90640Sensor(default_config, driver=d).read()
     assert r.status == S.READ_ERROR and r.frame_c is None and d.calls == 5
+    assert r.attempts == 5
+
+
+def test_attempts_of_simulated_and_null_readings(default_config):
+    assert S.SimulatedMlx90640Sensor(default_config, seed=0).read().attempts == 1
+    assert S.SimulatedFs3000Sensor(default_config, fan_state="low", seed=0).read().attempts == 1
+    assert S.NullMlx90640Sensor().read().attempts == 0 and S.NullFs3000Sensor().read().attempts == 0
 
 
 # ---------------------------------------------------------------- BME280

@@ -13,6 +13,14 @@ Flags (all thresholds in config `qc`):
   sensor_overflow     a TSL2591 raw channel >= overflow_count, or lux is +/-inf
   duplicate_timestamp the timestamp appears more than once (every copy is flagged, because
                       there is no way to tell which copy is right)
+  <sensor>_retried    the sensor needed more than one read (qc.attempt_columns > 1); informational
+The logger adds <sensor>_<status> flags (for example fs3000_reverse_or_below_zero).
+
+What a flag invalidates (owner rule 2026-12-22, invalidated_columns): only the columns of the
+sensor it concerns (qc.sensor_columns), so a wind fault never removes thermal, air or light data.
+  <sensor>_<anything>, range_<col>, spike_<col>, qc.sensor_flags -> that sensor's columns
+  <sensor>_retried                                                 -> nothing
+  qc.row_flags (duplicate_timestamp) and any unknown flag          -> the whole row (ALL_COLUMNS)
 """
 from __future__ import annotations
 
@@ -23,6 +31,32 @@ import pandas as pd
 
 FLAG_COLUMN = "qc_flags"
 SEP = ";"
+RETRIED_SUFFIX = "_retried"
+ALL_COLUMNS: frozenset[str] = frozenset({"*"})     # sentinel: the flag invalidates the whole row
+
+
+def _sensor_of_column(col: str, cfg: dict[str, Any]) -> str | None:
+    return next((name for name, cols in cfg["qc"]["sensor_columns"].items() if col in cols), None)
+
+
+def invalidated_columns(flag: str, cfg: dict[str, Any]) -> frozenset[str] | set[str]:
+    """Columns one row flag makes invalid (rules in the module docstring). Unknown flags give
+    ALL_COLUMNS, so a new flag is never ignored by accident."""
+    q = cfg["qc"]
+    groups = q["sensor_columns"]
+    if flag in q["row_flags"]:
+        return ALL_COLUMNS
+    if flag.endswith(RETRIED_SUFFIX) and flag[: -len(RETRIED_SUFFIX)] in groups:
+        return set()
+    sensor = q.get("sensor_flags", {}).get(flag)
+    if sensor is None:
+        for prefix in ("range_", "spike_"):
+            if flag.startswith(prefix):
+                sensor = _sensor_of_column(flag[len(prefix):], cfg)
+                break
+        else:
+            sensor = next((name for name in groups if flag.startswith(name + "_")), None)
+    return set(groups[sensor]) if sensor is not None else ALL_COLUMNS
 
 
 def hampel_flags(x: np.ndarray, window: int, n_sigma: float, mad_to_sigma: float,
@@ -67,7 +101,7 @@ def _column(df: pd.DataFrame, col: str) -> np.ndarray:
 
 
 def qc_flag_table(df: pd.DataFrame, cfg: dict[str, Any]) -> list[list[str]]:
-    """New flag names for each row, in a fixed order (range, spike, overflow, duplicate)."""
+    """New flag names for each row, in a fixed order (range, spike, overflow, duplicate, retried)."""
     q = cfg["qc"]
     flags: list[list[str]] = [[] for _ in range(len(df))]
 
@@ -101,6 +135,10 @@ def qc_flag_table(df: pd.DataFrame, cfg: dict[str, Any]) -> list[list[str]]:
     ts_col = next((c for c in q["timestamp_columns"] if c in df.columns), None)
     if ts_col is not None:
         add(df[ts_col].duplicated(keep=False).to_numpy(), "duplicate_timestamp")
+
+    for sensor, col in q["attempt_columns"].items():
+        if col in df.columns:
+            add(np.nan_to_num(_column(df, col), nan=0.0) > 1, f"{sensor}{RETRIED_SUFFIX}")
     return flags
 
 

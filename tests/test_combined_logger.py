@@ -369,6 +369,20 @@ def test_fs3000_retries_are_logged(tmp_path, cfg, caplog):
                       deps(FakeClock()), max_samples=2)
     msgs = [r.getMessage() for r in caplog.records if "FS3000" in r.getMessage()]
     assert len(msgs) == 2 and "3 attempts" in msgs[0]
+    log = pd.read_csv(tmp_path / "sensor_log.csv", keep_default_na=False)
+    assert list(log["wind_attempts"]) == [3, 3] and list(log["thermal_attempts"]) == [1, 1]
+    assert all("fs3000_retried" in f.split(";") for f in log["qc_flags"])
+
+
+def test_attempt_columns_in_row(cfg):
+    from acquisition.sensors import Bme280Reading, ThermalFrame, Tsl2591Reading, WindReading
+    sensors = build_sensors(cfg, simulate=True)
+    frame = np.full((24, 32), 22.0)
+    row = cl.make_row(cfg, "S1", START, None, 1000.0, Bme280Reading(22.0, 50.0, 995.0, "ok"),
+                      Tsl2591Reading(status="ok"), ThermalFrame(frame, "ok", 2, attempts=3), 0,
+                      WindReading(), sensors, {"leaf": None, "card": None, "wet_ref": None}, "")
+    assert row["thermal_attempts"] == "3" and row["wind_attempts"] == ""   # wind sensor off
+    assert "mlx90640_retried" in row["qc_flags"].split(";")
 
 
 def test_reverse_flow_row_is_flagged(cfg):

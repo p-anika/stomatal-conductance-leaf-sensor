@@ -206,3 +206,34 @@ def test_several_flags_on_one_row(default_config):
 def test_empty_frame(default_config):
     out = qc.add_qc_flags(pd.DataFrame({"timestamp_iso": [], "lux": []}), default_config)
     assert len(out) == 0 and "qc_flags" in out.columns
+
+
+# ---------- per-sensor invalidation (owner rule 2026-12-22) ----------
+
+def test_flag_invalidates_only_its_sensor(default_config):
+    groups = default_config["qc"]["sensor_columns"]
+    wind, thermal = set(groups["fs3000"]), set(groups["mlx90640"])
+    bme, light = set(groups["bme280"]), set(groups["tsl2591"])
+    inv = lambda f: qc.invalidated_columns(f, default_config)
+    for f in ("fs3000_reverse_or_below_zero", "fs3000_read_error", "fs3000_checksum_error", "fs3000_overflow"):
+        assert inv(f) == wind
+    assert inv("mlx90640_read_error") == thermal
+    assert inv("range_leaf_temp_c") == thermal and inv("spike_thermal_max_c") == thermal
+    assert inv("range_air_temp_c") == bme and inv("bme280_read_error") == bme
+    assert inv("sensor_overflow") == light and inv("spike_lux") == light and inv("tsl2591_read_error") == light
+
+
+def test_retried_flags_invalidate_nothing(default_config):
+    assert qc.invalidated_columns("fs3000_retried", default_config) == set()
+    assert qc.invalidated_columns("mlx90640_retried", default_config) == set()
+
+
+def test_whole_row_and_unknown_flags(default_config):
+    assert qc.invalidated_columns("duplicate_timestamp", default_config) is qc.ALL_COLUMNS
+    assert qc.invalidated_columns("something_new", default_config) is qc.ALL_COLUMNS   # conservative
+
+
+def test_rows_that_needed_retries_are_flagged(default_config):
+    out = qc.add_qc_flags(frame(wind_attempts=[1, 2, np.nan, 4], thermal_attempts=[1, 1, 3, np.nan]),
+                          default_config)
+    assert flags_of(out) == [set(), {"fs3000_retried"}, {"mlx90640_retried"}, {"fs3000_retried"}]

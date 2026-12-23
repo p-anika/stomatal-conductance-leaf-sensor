@@ -19,10 +19,10 @@ Code: `acquisition/sensors.py` (BME280, TSL2591, MLX90640, FS3000) and
 
   | Condition | Count | Reading |
   | --- | --- | --- |
-  | Still air (and under a cup) | about 447–460 | about 0.08–0.11 m/s; brief dips to about 300 read 0 m/s |
+  | Still air (and under a cup) | 443–454 (zero about 447, noise about ±4) | about 0.07–0.09 m/s |
   | Fan along the printed AIRFLOW arrow | 2977 | 5.16 m/s |
   | Fan very close | 3891 | overflow |
-  | Fan blowing backwards | about 204 | used to be reported as 0.00 m/s `ok`; now `reverse_or_below_zero` |
+  | Fan blowing backwards | 204, 223 and 285–291 | used to be 0.00 m/s `ok`. Now 204 and 223 are `reverse_or_below_zero`; 285–291 still pass as 0 m/s `ok` with the provisional cut-off (238), until M4 |
   | Stuck bus | `00 00 00 00 00` | passes the checksum; used to be 0.00 m/s `ok`; now `read_error` |
 
   - The raw decoder and the SparkFun library agreed.
@@ -65,7 +65,7 @@ GPIO4 and GPIO5 are the default pins (`dtoverlay -h i2c3`).
 | Pin 1 (or pin 17, also 3.3 V, if pin 1 is covered) | 3.3 V | red | FS3000 3V3 |
 | Pin 7 | GPIO4 = SDA3 | blue | FS3000 SDA |
 | Pin 29 | GPIO5 = SCL3 | yellow | FS3000 SCL |
-| Pin 9 | GND | black | FS3000 GND |
+| Pin 9 (or 14 or 20) | GND | black | FS3000 GND |
 
 - The SparkFun board's own 2.2 kΩ pull-ups serve bus 3.
 - **Why a separate bus:** the TSL2591 also answers at 0x28. **Before adding any I2C part, check
@@ -107,7 +107,7 @@ rpicam-hello --list-cameras
   - BME280: room temperature about 18–28 °C, humidity 20–80 %, pressure about 950–1050 hPa.
   - MLX90640: a 24 × 32 frame with a median near room temperature.
 - **FS3000:**
-  - Fan off: about 0.1 m/s (counts about 445–465).
+  - Fan off: about 0.08 m/s (counts about 443–454).
   - Fan along the arrow: a steady value. Accuracy is **5 % of full scale, about ±0.36 m/s**
     (datasheet 3.3).
   - Fan against the arrow: `reverse_or_below_zero`.

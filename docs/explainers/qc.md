@@ -5,11 +5,19 @@ Sensors sometimes give readings that are clearly wrong: a light sensor that sudd
 
 ## How it works
 1. **`add_qc_flags(df, cfg)`** takes a table (pandas DataFrame) of sensor rows and returns a **copy** with a `qc_flags` column. Several flags on one row are joined with `;`, for example `range_lux;duplicate_timestamp`. An empty string means the row is clean. Flags that were already in the column are kept.
-2. It runs four kinds of checks, each only on the columns that exist in the file (so the old 8-column debug log and the new `sensor_log.csv` both work):
+2. It runs five kinds of checks, each only on the columns that exist in the file (so the old 8-column debug log and the new `sensor_log.csv` both work):
    1. **Range checks** → `range_<column>`
    2. **Spike checks** (Hampel filter) → `spike_<column>`
    3. **Overflow** → `sensor_overflow`
    4. **Duplicate timestamps** → `duplicate_timestamp`
+   5. **Retries** (added 2026-12-22) → `fs3000_retried` or `mlx90640_retried`, when `wind_attempts` or `thermal_attempts` is above 1. This flag is information only.
+2b. **What a flag makes invalid** (`invalidated_columns`, owner rule 2026-12-22). A flag blanks only the columns of the sensor it is about (config `qc.sensor_columns`). The row stays.
+   - `fs3000_*` (for example `fs3000_reverse_or_below_zero`) → `wind_ms`, `wind_raw`
+   - `mlx90640_*`, or a range or spike flag on a thermal column → all thermal, leaf, card and wet-reference temperatures
+   - `bme280_*`, `range_air_temp_c` and the like → air temperature, humidity, pressure
+   - `tsl2591_*`, `sensor_overflow`, `spike_lux` → the light columns
+   - `*_retried` → nothing
+   - `duplicate_timestamp`, and any flag the code does not know → the whole row (to be safe)
 3. **`hampel_flags(x, window, n_sigma, mad_to_sigma, min_abs, min_rel)`** is the spike check for one column. It returns True for each row that is a spike.
 
 ## Every rule and its threshold
@@ -77,6 +85,10 @@ Two rows with exactly the same timestamp mean the logger wrote a row twice, or t
 
 ## Why it is done this way
 - **Flag, never delete** (spec B12). Raw data stays as it was recorded. Every decision to leave a row out can be seen, counted and reversed.
+- **Invalidate only the faulty sensor** (owner 2026-12-22).
+  - The card_direct method and the Jones index do not use wind.
+  - So a wind-sensor fault must not throw away good thermal, air and light readings.
+  - Before this change, any flag dropped the whole row.
 - **Hampel instead of mean ± 3 SD.** One wild value inflates the standard deviation so much that it can hide itself. The median and MAD are not pulled by it.
 - **Centred window.** A row is compared with readings before and after it, so a short dip in the middle is caught, and a lasting change is not.
 
