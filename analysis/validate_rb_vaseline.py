@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(args.config)
     label, suffix = ("SYNTHETIC", "_synthetic") if args.synthetic else ("real", "")
     raw = Path(args.raw_dir)
-    sessions = [load_session(s, raw) for s in list_sessions(raw)] if raw.is_dir() else []
+    sessions = [load_session(s, raw) for s in list_sessions(raw, cfg)] if raw.is_dir() else []
     sessions = [s for s in sessions if s.synthetic == args.synthetic
                 and str(s.metadata.get("dry_reference_type", "")).strip() == VASELINE]
     if not sessions:

@@ -354,6 +354,36 @@ def test_camera_called_every_photo_interval(tmp_path, cfg):
     assert list(log.index[log["image_file"] != ""]) == [0, 12, 24]
 
 
+def test_fs3000_retries_are_logged(tmp_path, cfg, caplog):
+    from acquisition.sensors import WindReading
+
+    class RetryingWind:
+        def read(self):
+            return WindReading(1.0, 1000.0, "ok", attempts=3)
+
+    sensors = build_sensors(cfg, simulate=True)
+    sensors.fs3000 = RetryingWind()
+    rois, _ = cl.roi_rects({}, cfg, simulate=True)
+    with caplog.at_level("WARNING", logger=cl.logger.name):
+        cl.run_logger(tmp_path, "S1", sensors, cfg, rois, cl.ClockResult("ntp_synced", 0.0, ()),
+                      deps(FakeClock()), max_samples=2)
+    msgs = [r.getMessage() for r in caplog.records if "FS3000" in r.getMessage()]
+    assert len(msgs) == 2 and "3 attempts" in msgs[0]
+
+
+def test_reverse_flow_row_is_flagged(cfg):
+    from acquisition.sensors import Bme280Reading, ThermalFrame, Tsl2591Reading, WindReading
+    sensors = build_sensors(cfg, simulate=True)
+    sensors.fs3000 = object()                          # anything but a Null sensor counts as wind on
+    row = cl.make_row(cfg, "S1", START, None, 1000.0, Bme280Reading(22.0, 50.0, 995.0, "ok"),
+                      Tsl2591Reading(status="ok"), ThermalFrame(status="read_error"), None,
+                      WindReading(float("nan"), 204.0, "reverse_or_below_zero", attempts=1),
+                      sensors, {"leaf": None, "card": None, "wet_ref": None}, "")
+    assert row["wind_status"] == "reverse_or_below_zero" and row["wind_raw"] == "204"
+    assert row["wind_ms"] == ""
+    assert "fs3000_reverse_or_below_zero" in row["qc_flags"].split(";")
+
+
 def test_manifest_fields_and_git(tmp_path, cfg):
     def run_cmd(cmd):
         return {"git": "abc123", "vcgencmd": "throttled=0x0"}.get(cmd[0])

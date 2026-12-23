@@ -100,6 +100,9 @@ qc:                                     # Added in T3.3 (2026-11-09); ranges fro
   overflow_columns: [tsl_full_spectrum, tsl_infrared]
   overflow_count: 65535                 # 16-bit full scale; OPEN: use adafruit_tsl2591's own limit (check on Pi)
   timestamp_columns: [timestamp_iso, timestamp]   # first one present is checked for duplicates
+  # Added 2026-12-22: sessions whose plant_id starts with one of these (any case) are bench tests,
+  # never plant data; processing.data_io.list_sessions skips them unless include_bench_tests=True.
+  bench_test_plant_id_prefixes: [BENCHTEST]
 clock:
   min_valid_date: "2026-10-01"           # refuse to start if the system time is earlier (B14)
   allow_unsynced: false
@@ -133,7 +136,15 @@ segmentation:                           # Added in T3.1 (2026-11-09). ALL PLACEH
   max_incidence_angle_deg: 60.0         # above this, area / cos(angle) is too sensitive to angle error
   min_contrast: 30.0                    # mean ExG (leaf) or darkness (card) inside minus outside the mask, colour levels
 sensors:
-  fs3000: {enabled: false, variant: 1005}
+  # i2c_bus, max_retries, below_zero_margin_counts added 2026-12-22 (Pi bring-up, decision_log).
+  # i2c_bus 3: the Adafruit TSL2591 also answers at 0x28, the FS3000's fixed address, so the FS3000
+  #   has its own bus (dtoverlay=i2c3, GPIO4 SDA pin 7, GPIO5 SCL pin 29).
+  # max_retries: extra reads after a checksum_error or read_error (so at most 1 + 3 reads per row).
+  # below_zero_margin_counts: counts below 409 - margin are reported reverse_or_below_zero (NaN),
+  #   not 0 m/s. 171 counts = the datasheet accuracy (5 % of 7.23 m/s = 0.36 m/s) divided by the
+  #   first table slope (1.07 m/s / (915 - 409) counts = 0.00211 m/s per count). Bring-up 2026-12-22:
+  #   still air dipped to 304 counts, the fan blowing backwards gave 204; the cut-off 238 lies between.
+  fs3000: {enabled: false, variant: 1005, i2c_bus: 3, max_retries: 3, below_zero_margin_counts: 171}
   # Added 2026-11-11 (T7.1/M1, decision_log). FS3000-1005 count -> m/s from the Renesas FS3000 datasheet
   # (REN_FS3000_DST_20220531.pdf, R36DS0009EU0100 Rev.1.00, Figure 2 table). OWNER: confirm visually against the PDF.
   # No 1015 table on purpose. Linear interpolation between points is an ASSUMPTION; <= 409 -> 0 m/s; > 3686 -> overflow.

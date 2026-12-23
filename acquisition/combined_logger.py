@@ -466,6 +466,8 @@ def run_logger(session_dir: Path, session_id: str, sensors: SensorSet, cfg: dict
                 os.fsync(f.fileno())
             if row["qc_flags"]:
                 logger.warning("row %d flags: %s", n, row["qc_flags"])
+            if getattr(wind, "attempts", 1) > 1:       # retries are not in sensor_log.csv (no column yet)
+                logger.warning("row %d FS3000 needed %d attempts (status %s)", n, wind.attempts, wind.status)
             short = {k: (f"{float(row[k]):.2f}" if row[k] else "-")
                      for k in ("air_temp_c", "lux", "leaf_temp_c", "card_temp_c")}
             logger.info("row %d  frame %s  air %s C  lux %s  leaf %s C  card %s C", n,

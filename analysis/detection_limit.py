@@ -286,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         pairs = synthetic_brackets(reading, cfg, cal)
     else:
         raw = Path(args.raw_dir)
-        sessions = [load_session(x, raw) for x in list_sessions(raw)] if raw.is_dir() else []
+        sessions = [load_session(x, raw) for x in list_sessions(raw, cfg)] if raw.is_dir() else []
         pairs = session_brackets([x for x in sessions if not x.synthetic], cfg, reading.r_bh)
     brackets = bracket_table(pairs, cfg, cal, s)
 

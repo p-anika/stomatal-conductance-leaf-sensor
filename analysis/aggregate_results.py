@@ -490,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config(args.config)
-    sessions = [load_session(s, args.raw_dir) for s in list_sessions(args.raw_dir)]
+    sessions = [load_session(s, args.raw_dir) for s in list_sessions(args.raw_dir, cfg)]
     sessions = [s for s in sessions if s.synthetic == args.synthetic]
     label = "SYNTHETIC" if args.synthetic else "real"
     if not sessions:

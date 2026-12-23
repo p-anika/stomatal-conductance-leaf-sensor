@@ -9,7 +9,7 @@ Every sensor has three versions with the same read():
     Null<Name>Sensor        blanks (NaN) with status "unavailable", for a disabled sensor.
 read() returns a small frozen record with the values and a status:
     ok, overflow (beyond the sensor's range), read_error (I2C or frame error), checksum_error (FS3000),
-    unavailable (Null sensor).
+    reverse_or_below_zero (FS3000 count clearly below its zero point), unavailable (Null sensor).
 
 BME280: air_temp_c [deg C], humidity_pct [%], pressure_hpa [hPa].
 TSL2591: lux, visible, infrared, full_spectrum (raw counts), gain, integration_ms. Starts at
@@ -19,14 +19,20 @@ TSL2591: lux, visible, infrared, full_spectrum (raw counts), gain, integration_m
     is used only if sensors.tsl2591.allow_max_gain is true.
 MLX90640: frame_c, a 24 x 32 array [deg C]; getFrame is retried on ValueError up to
     sensors.mlx90640_max_retries times; refresh rate acquisition.thermal_refresh_hz.
-FS3000 (Renesas datasheet R36DS0009EU0100 Rev.1.00): read 5 bytes from address 0x28:
+FS3000 (Renesas datasheet R36DS0009EU0100 Rev.1.00): read 5 bytes from address 0x28 on I2C bus
+    sensors.fs3000.i2c_bus (3: the TSL2591 also answers at 0x28, so the FS3000 has its own bus):
     byte 1 checksum, byte 2 flow high byte (only the lower 4 bits valid), byte 3 flow low byte,
     bytes 4-5 generic checksum data (byte layout: datasheet Figure 7, UNVERIFIED on our module).
     Valid when (sum of all 5 bytes) mod 256 == 0 (datasheet 5.3: the checksum is the two's complement
     of the 8-bit sum of the data bytes). count = ((byte2 & 0x0F) << 8) | byte3 (12 bit).
     wind_ms = linear interpolation in sensors.fs3000_table_1005 (datasheet Figure 2; linear between
-    points is an ASSUMPTION); count <= 409 -> 0 m/s; count > 3686 -> overflow. Accuracy 5 % of full
-    scale (about +/- 0.36 m/s for the 1005). Only variant 1005 has a table.
+    points is an ASSUMPTION); 409 - margin <= count <= 409 -> 0 m/s; count < 409 - margin ->
+    reverse_or_below_zero (NaN; flow against the arrow or a fault), margin =
+    sensors.fs3000.below_zero_margin_counts; count > 3686 -> overflow. An all-zero response (a stuck
+    bus; it passes the checksum) is read_error, never 0 m/s. checksum_error and read_error are retried
+    up to sensors.fs3000.max_retries times; the reading records the number of attempts. The raw count
+    is kept whenever bytes were read. Accuracy 5 % of full scale (about +/- 0.36 m/s for the 1005).
+    Only variant 1005 has a table.
 build_sensors(cfg, simulate, light_source, fan_state) picks the versions from config.
 """
 from __future__ import annotations
@@ -42,6 +48,7 @@ from acquisition.camera_capture import ArducamCamera, CameraUnavailable, NullCam
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OK, OVERFLOW, READ_ERROR, CHECKSUM_ERROR, UNAVAILABLE = "ok", "overflow", "read_error", "checksum_error", "unavailable"
+REVERSE_OR_BELOW_ZERO = "reverse_or_below_zero"     # FS3000 only
 FRAME_SHAPE = (24, 32)                       # MLX90640 pixels (datasheet)
 GAIN_ORDER = ("max", "high", "medium", "low")
 NAN = float("nan")
@@ -87,8 +94,9 @@ class ThermalFrame:
 @dataclass(frozen=True)
 class WindReading:
     wind_ms: float = NAN
-    wind_raw: float = NAN
+    wind_raw: float = NAN          # 12-bit FS3000 count; NaN only when no bytes were read
     status: str = UNAVAILABLE
+    attempts: int = 0              # reads tried for this reading (0 = Null sensor)
 
 
 # ---------------------------------------------------------------- BME280
@@ -210,15 +218,33 @@ def fs3000_count(b: bytes) -> int:
     return ((b[1] & 0x0F) << 8) | b[2]
 
 
-def fs3000_counts_to_wind(count: int, table: dict[str, list[float]]) -> tuple[float, str]:
-    """(wind m s-1, status): linear interpolation in the datasheet table; <= first count -> 0;
-    above the last count -> (nan, overflow)."""
+def fs3000_counts_to_wind(count: int, table: dict[str, list[float]],
+                          below_zero_margin_counts: float) -> tuple[float, str]:
+    """(wind m s-1, status): linear interpolation in the datasheet table.
+    count < first - margin -> (nan, reverse_or_below_zero); first - margin <= count <= first -> 0 m/s;
+    above the last count -> (nan, overflow). margin in counts (config, derivation there)."""
     counts, speeds = table["counts"], table["wind_ms"]
+    if count < counts[0] - below_zero_margin_counts:
+        return NAN, REVERSE_OR_BELOW_ZERO
     if count <= counts[0]:
         return 0.0, OK
     if count > counts[-1]:
         return NAN, OVERFLOW
     return float(np.interp(count, counts, speeds)), OK
+
+
+def fs3000_decode(b: bytes, table: dict[str, list[float]], below_zero_margin_counts: float,
+                  attempts: int = 1) -> WindReading:
+    """5 raw bytes -> WindReading. All-zero bytes (stuck bus) -> read_error; bad checksum ->
+    checksum_error; otherwise fs3000_counts_to_wind. The raw count is kept in every case."""
+    b = bytes(b)
+    count = float(fs3000_count(b)) if len(b) == 5 else NAN
+    if len(b) == 5 and not any(b):
+        return WindReading(NAN, count, READ_ERROR, attempts)      # sum 0 passes the checksum, but it is no reading
+    if not fs3000_checksum_ok(b):
+        return WindReading(NAN, count, CHECKSUM_ERROR, attempts)
+    wind, status = fs3000_counts_to_wind(int(count), table, below_zero_margin_counts)
+    return WindReading(wind, count, status, attempts)
 
 
 class Fs3000Sensor:
@@ -234,11 +260,14 @@ class Fs3000Sensor:
             raise ValueError(f"no count-to-m/s table for FS3000-{variant} in config (only 1005 is from the "
                              "datasheet so far); add sensors.{key} from the datasheet first")
         self.table = s[key]
+        self.max_retries = int(s["fs3000"]["max_retries"])
+        self.margin_counts = float(s["fs3000"]["below_zero_margin_counts"])
         if raw_reader is None:
             address = int(s["fs3000_i2c_address"])
+            bus_number = int(s["fs3000"]["i2c_bus"])
             try:
                 from smbus2 import SMBus, i2c_msg
-                bus = SMBus(1)
+                bus = SMBus(bus_number)
             except (ImportError, OSError, FileNotFoundError, PermissionError) as e:
                 raise _need_pi("FS3000", e) from e
 
@@ -249,15 +278,19 @@ class Fs3000Sensor:
         self.raw_reader = raw_reader
 
     def read(self) -> WindReading:
-        try:
-            b = bytes(self.raw_reader())
-        except (OSError, RuntimeError, ValueError):
-            return WindReading(status=READ_ERROR)
-        if not fs3000_checksum_ok(b):
-            return WindReading(status=CHECKSUM_ERROR)
-        count = fs3000_count(b)
-        wind, status = fs3000_counts_to_wind(count, self.table)
-        return WindReading(wind, float(count), status)
+        """One reading; checksum_error and read_error are retried up to max_retries times.
+        ok, overflow and reverse_or_below_zero are real answers and are not retried."""
+        r = WindReading(status=READ_ERROR)
+        for attempt in range(1, self.max_retries + 2):
+            try:
+                b = bytes(self.raw_reader())
+            except (OSError, RuntimeError, ValueError):
+                r = WindReading(NAN, NAN, READ_ERROR, attempt)
+                continue
+            r = fs3000_decode(b, self.table, self.margin_counts, attempt)
+            if r.status not in (READ_ERROR, CHECKSUM_ERROR):
+                break
+        return r
 
 
 # ---------------------------------------------------------------- simulated (M2) and null
@@ -314,7 +347,7 @@ class SimulatedFs3000Sensor(_Sim):
 
     def read(self) -> WindReading:
         w = min(max((self.lo + self.hi) / 2.0 + self.noise("wind_ms"), self.lo, 0.0), self.hi)
-        return WindReading(w, NAN, OK)
+        return WindReading(w, NAN, OK, 1)
 
 
 class NullBme280Sensor:

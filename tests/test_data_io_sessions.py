@@ -36,11 +36,11 @@ def _write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def fabricate(raw: Path, sid: str = SID, n: int = 3) -> Path:
+def fabricate(raw: Path, sid: str = SID, n: int = 3, plant_id: str = "HK-01") -> Path:
     d = raw / sid
     (d / "images").mkdir(parents=True)
     meta = {k: "" for k in FIELDNAMES}
-    meta.update(session_id=sid, timestamp_start="2026-11-09T10:00:00+00:00", plant_id="HK-01",
+    meta.update(session_id=sid, timestamp_start="2026-11-09T10:00:00+00:00", plant_id=plant_id,
                 acclimation_minutes=40.0)
     (d / "session.json").write_text(json.dumps(meta), encoding="utf-8")
     manifest = {k: None for k in MANIFEST_FIELDS}
@@ -84,6 +84,32 @@ def test_list_sessions_needs_manifest(tmp_path: Path):
     (raw / "session_metadata.csv").write_text("x\n")
     assert list_sessions(raw) == ["A_session", "B_session"]
     assert list_sessions(tmp_path / "missing") == []
+
+
+def test_list_sessions_skips_bench_tests_by_plant_id(tmp_path: Path, default_config):
+    raw = tmp_path / "raw"
+    fabricate(raw, SID)
+    fabricate(raw, "BENCHTEST-01_2026-12-22T17-09-54-08-00", plant_id="BENCHTEST-01")
+    fabricate(raw, "benchtest-02_2026-12-22T18-00-00-08-00", plant_id="benchtest-02")   # any case
+    assert default_config["qc"]["bench_test_plant_id_prefixes"] == ["BENCHTEST"]
+    assert list_sessions(raw) == [SID]
+    assert list_sessions(raw, default_config) == [SID]
+    assert len(list_sessions(raw, default_config, include_bench_tests=True)) == 3
+
+
+def test_bench_test_prefixes_come_from_config(tmp_path: Path, default_config):
+    raw = tmp_path / "raw"
+    fabricate(raw, SID)
+    fabricate(raw, "DRYRUN-1_2026-12-22T17-00-00-08-00", plant_id="DRYRUN-1")
+    cfg = {**default_config, "qc": {**default_config["qc"], "bench_test_plant_id_prefixes": ["DRYRUN"]}}
+    assert list_sessions(raw, cfg) == [SID]
+
+
+def test_bench_test_without_session_json_uses_folder_name(tmp_path: Path):
+    raw = tmp_path / "raw"
+    d = fabricate(raw, "BENCHTEST-03_2026-12-22T17-00-00-08-00", plant_id="BENCHTEST-03")
+    (d / "session.json").unlink()
+    assert list_sessions(raw) == []
 
 
 def test_missing_events_gives_empty_table(tmp_path: Path):

@@ -249,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config(args.config)
     cal = load_calibration(args.calibration)
-    sessions = [load_session(s, args.raw_dir) for s in list_sessions(args.raw_dir)]
+    sessions = [load_session(s, args.raw_dir) for s in list_sessions(args.raw_dir, cfg)]
     sessions = [s for s in sessions if args.include_synthetic or not s.synthetic]
     if not any(str(s.metadata.get("card_id") or "").strip() for s in sessions):
         raise SystemExit(f"no card windows: no session under {args.raw_dir} has a card_id"

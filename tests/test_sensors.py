@@ -3,9 +3,11 @@ hardware. Real-sensor tests are in test_sensors_hardware.py (marked hardware).""
 from __future__ import annotations
 
 import copy
+import importlib.util
 import math
 import subprocess
 import sys
+import types
 
 import numpy as np
 import pytest
@@ -24,15 +26,57 @@ def test_count_uses_lower_nibble_of_high_byte():
     assert S.fs3000_count(bytes([0x00, 0xF1, 0x99, 0x00, 0x00])) == 0x199
 
 
+def _margin(cfg) -> float:
+    return cfg["sensors"]["fs3000"]["below_zero_margin_counts"]
+
+
 def test_counts_to_wind_table_and_edges(default_config):
     t = default_config["sensors"]["fs3000_table_1005"]
+    m = _margin(default_config)
     for c, w in zip(t["counts"], t["wind_ms"]):
-        assert S.fs3000_counts_to_wind(c, t) == (pytest.approx(w), S.OK)
-    assert S.fs3000_counts_to_wind(300, t) == (0.0, S.OK)
-    mid, st = S.fs3000_counts_to_wind((915 + 1522) // 2, t)
+        assert S.fs3000_counts_to_wind(c, t, m) == (pytest.approx(w), S.OK)
+    assert S.fs3000_counts_to_wind(300, t, m) == (0.0, S.OK)                 # still-air dip seen on the Pi
+    mid, st = S.fs3000_counts_to_wind((915 + 1522) // 2, t, m)
     assert st == S.OK and 1.07 < mid < 2.01                                   # linear between points
-    w, st = S.fs3000_counts_to_wind(3687, t)
+    w, st = S.fs3000_counts_to_wind(3687, t, m)
     assert st == S.OVERFLOW and math.isnan(w)
+
+
+def test_fs3000_new_config_defaults(default_config):
+    f = default_config["sensors"]["fs3000"]
+    assert f["i2c_bus"] == 3 and f["max_retries"] == 3
+    assert f["below_zero_margin_counts"] == 171
+
+
+def test_counts_clearly_below_zero_are_reverse_not_zero(default_config):
+    t = default_config["sensors"]["fs3000_table_1005"]
+    m = _margin(default_config)
+    edge = t["counts"][0] - m                                                 # 409 - 171 = 238
+    assert S.fs3000_counts_to_wind(edge, t, m) == (0.0, S.OK)                 # within the margin: zero flow
+    w, st = S.fs3000_counts_to_wind(edge - 1, t, m)
+    assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
+    w, st = S.fs3000_counts_to_wind(204, t, m)                                # fan blowing backwards, 2026-12-22
+    assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
+
+
+def test_decode_keeps_raw_count_for_every_status(default_config):
+    t = default_config["sensors"]["fs3000_table_1005"]
+    m = _margin(default_config)
+    r = S.fs3000_decode(_frame(204), t, m)
+    assert r.status == S.REVERSE_OR_BELOW_ZERO and r.wind_raw == 204 and math.isnan(r.wind_ms)
+    r = S.fs3000_decode(_frame(2977), t, m)                                   # fan along the arrow
+    assert r.status == S.OK and r.wind_ms == pytest.approx(5.16, abs=0.01)
+    r = S.fs3000_decode(_frame(3891), t, m)
+    assert r.status == S.OVERFLOW and r.wind_raw == 3891
+    bad = bytes([0, 5, 0xF2, 0, 0])
+    r = S.fs3000_decode(bad, t, m)
+    assert r.status == S.CHECKSUM_ERROR and r.wind_raw == S.fs3000_count(bad) and math.isnan(r.wind_ms)
+
+
+def test_all_zero_response_is_read_error_not_zero_wind(default_config):
+    t = default_config["sensors"]["fs3000_table_1005"]
+    r = S.fs3000_decode(bytes(5), t, _margin(default_config))                  # passes the checksum
+    assert r.status == S.READ_ERROR and r.wind_raw == 0 and math.isnan(r.wind_ms)
 
 
 def _frame(count: int) -> bytes:
@@ -44,12 +88,66 @@ def test_fs3000_sensor_raw_reader(default_config):
     s = S.Fs3000Sensor(default_config, raw_reader=lambda: _frame(1522))
     r = s.read()
     assert r.status == S.OK and r.wind_raw == 1522 and r.wind_ms == pytest.approx(2.01)
+    assert r.attempts == 1
     bad = S.Fs3000Sensor(default_config, raw_reader=lambda: bytes([0, 5, 0xF2, 0, 0]))
     assert bad.read().status == S.CHECKSUM_ERROR
 
     def boom():
         raise OSError("bus")
-    assert S.Fs3000Sensor(default_config, raw_reader=boom).read().status == S.READ_ERROR
+    r = S.Fs3000Sensor(default_config, raw_reader=boom).read()
+    assert r.status == S.READ_ERROR and math.isnan(r.wind_raw)
+
+
+def _sequence(*responses):
+    """raw_reader that returns (or raises) the given responses in order, then repeats the last."""
+    calls = {"n": 0}
+
+    def reader():
+        x = responses[min(calls["n"], len(responses) - 1)]
+        calls["n"] += 1
+        if isinstance(x, Exception):
+            raise x
+        return x
+    return reader, calls
+
+
+@pytest.mark.parametrize("first", [bytes([0, 5, 0xF2, 0, 0]), OSError("bus"), bytes(5)])
+def test_fs3000_retries_then_succeeds(default_config, first):
+    reader, calls = _sequence(first, _frame(1522))
+    r = S.Fs3000Sensor(default_config, raw_reader=reader).read()
+    assert r.status == S.OK and r.attempts == 2 and calls["n"] == 2
+
+
+def test_fs3000_gives_up_after_max_retries(default_config):
+    cfg = copy.deepcopy(default_config)
+    cfg["sensors"]["fs3000"]["max_retries"] = 2
+    reader, calls = _sequence(bytes([0, 5, 0xF2, 0, 0]))
+    r = S.Fs3000Sensor(cfg, raw_reader=reader).read()
+    assert r.status == S.CHECKSUM_ERROR and r.attempts == 3 and calls["n"] == 3   # 1 try + 2 retries
+
+
+def test_fs3000_reverse_and_overflow_are_not_retried(default_config):
+    for count, status in ((204, S.REVERSE_OR_BELOW_ZERO), (3891, S.OVERFLOW)):
+        reader, calls = _sequence(_frame(count))
+        r = S.Fs3000Sensor(default_config, raw_reader=reader).read()
+        assert r.status == status and r.attempts == 1 and calls["n"] == 1
+
+
+def test_fs3000_opens_the_configured_bus(default_config, monkeypatch):
+    opened = []
+
+    class FakeBus:
+        def __init__(self, n):
+            opened.append(n)
+
+    fake = types.ModuleType("smbus2")
+    fake.SMBus, fake.i2c_msg = FakeBus, object()
+    monkeypatch.setitem(sys.modules, "smbus2", fake)
+    cfg = copy.deepcopy(default_config)
+    S.Fs3000Sensor(cfg)
+    cfg["sensors"]["fs3000"]["i2c_bus"] = 1
+    S.Fs3000Sensor(cfg)
+    assert opened == [3, 1]
 
 
 def test_fs3000_variant_without_table_refused(default_config):
@@ -191,6 +289,13 @@ def test_build_sensors_simulate(default_config):
     assert isinstance(S.build_sensors(cfg, simulate=True, fan_state="low").fs3000, S.SimulatedFs3000Sensor)
 
 
+# On the Pi the hardware libraries are installed, so the "clear error on a laptop" test cannot
+# happen there. find_spec looks for the module without importing it.
+_PI_LIBS = [m for m in ("board", "adafruit_bme280") if importlib.util.find_spec(m) is not None]
+
+
+@pytest.mark.skipif(bool(_PI_LIBS), reason=f"hardware libraries installed ({', '.join(_PI_LIBS)}): "
+                    "this test checks the laptop error message and cannot run on the Pi")
 def test_build_sensors_real_on_laptop_raises_clear_error(default_config):
     with pytest.raises(S.SensorUnavailable, match="Raspberry Pi"):
         S.build_sensors(default_config, simulate=False)
@@ -203,3 +308,15 @@ def test_importing_sensors_loads_no_hardware_library():
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=str(S.REPO_ROOT))
     assert out.returncode == 0, out.stderr
     assert out.stdout.strip() == "[]"
+
+
+@pytest.mark.skipif(importlib.util.find_spec("smbus2") is not None,
+                    reason="smbus2 installed (Pi): the script would talk to the real sensor")
+def test_fs3000_script_imports_when_run_directly():
+    """hardware_tests/test_fs3000.py run as a plain script from the repo root must find
+    'acquisition' (it failed with ModuleNotFoundError on the Pi, 2026-12-22). On a laptop it then
+    stops with the clear SensorUnavailable message."""
+    out = subprocess.run([sys.executable, "hardware_tests/test_fs3000.py"], capture_output=True,
+                         text=True, cwd=str(S.REPO_ROOT))
+    assert "No module named 'acquisition'" not in out.stderr
+    assert "SensorUnavailable" in out.stderr and "bus 3" in out.stdout

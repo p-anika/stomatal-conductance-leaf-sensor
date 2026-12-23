@@ -238,12 +238,41 @@ class Session:
     synthetic: bool
 
 
-def list_sessions(raw_dir: str | Path = REPO_ROOT / "data" / "raw") -> list[str]:
-    """Session ids (folder names) under raw_dir that contain run_manifest.json, sorted."""
+def _plant_id(folder: Path) -> str:
+    """plant_id from session.json; if that is missing or unreadable, the folder name
+    (session_id = plant_id + '_' + start time, so it starts with the plant_id)."""
+    try:
+        with open(folder / "session.json", encoding="utf-8") as f:
+            pid = json.load(f).get("plant_id")
+        if isinstance(pid, str) and pid.strip():
+            return pid.strip()
+    except (OSError, ValueError, AttributeError):
+        pass
+    return folder.name
+
+
+def list_sessions(raw_dir: str | Path = REPO_ROOT / "data" / "raw", cfg: dict[str, Any] | None = None,
+                  include_bench_tests: bool = False) -> list[str]:
+    """Session ids (folder names) under raw_dir that contain run_manifest.json, sorted.
+
+    Bench tests are never plant data: a session whose plant_id starts (any case) with one of
+    cfg qc.bench_test_plant_id_prefixes (default config.yaml if cfg is None) is skipped unless
+    include_bench_tests is True."""
     raw_dir = Path(raw_dir)
     if not raw_dir.is_dir():
         return []
-    return sorted(p.name for p in raw_dir.iterdir() if (p / "run_manifest.json").is_file())
+    found = sorted(p for p in raw_dir.iterdir() if (p / "run_manifest.json").is_file())
+    if include_bench_tests:
+        return [p.name for p in found]
+    if cfg is None:
+        from processing.config import load_config
+        cfg = load_config(REPO_ROOT / "config.yaml")
+    prefixes = tuple(str(x).upper() for x in cfg["qc"]["bench_test_plant_id_prefixes"])
+    keep = [p.name for p in found if not _plant_id(p).upper().startswith(prefixes)]
+    if len(keep) < len(found):
+        logger.info("skipped %d bench-test session(s) (plant_id prefix %s) under %s",
+                    len(found) - len(keep), list(prefixes), raw_dir)
+    return keep
 
 
 def _read_json(path: Path) -> dict[str, Any]:

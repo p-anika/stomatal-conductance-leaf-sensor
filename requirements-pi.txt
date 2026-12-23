@@ -1,13 +1,24 @@
-# Raspberry Pi hardware libraries (T0.3). Install on the Pi only.
-# picamera2 comes from apt (sudo apt install python3-picamera2), not pip.
+# Raspberry Pi packages (T0.3). Install on the Pi only, in a venv made with --system-site-packages.
+#
+# From apt, NOT pip (Debian builds that match each other; a newer pip numpy next to apt pandas can break):
+#   sudo apt install -y python3-picamera2 python3-numpy python3-scipy python3-pandas
+#   python3-picamera2  camera (acquisition/camera_capture.py); also brings libcamera
+#   python3-numpy      every module (numpy 2.2.4 on the Pi, 2026-12-22)
+#   python3-scipy      processing/thermal_roi.py (scipy.ndimage), used by the logger
+#   python3-pandas     acquisition/combined_logger.py, processing/qc.py, processing/data_io.py
+#                      (pandas 2.2.3; without it the logger stops with ModuleNotFoundError: pandas)
+# python3-pandas also pulls in python-dateutil and tzdata.
+#
 # FS3000 (T7.1, 2026-11-11): smbus2 for the raw datasheet read; the SparkFun library is used only by
-# hardware_tests/test_fs3000.py to compare (package name UNVERIFIED).
-# Not pinned yet: pin after the first clean install on the Pi (Pi Python version still unchecked).
+# hardware_tests/test_fs3000.py to compare (pip name sparkfun-qwiic-fs3000 UNVERIFIED; the module
+# qwiic_fs3000 imported on the Pi 2026-12-22).
+# Not pinned yet: pin after the first clean install on the Pi (Python 3.13.5).
 adafruit-circuitpython-bme280
 adafruit-circuitpython-tsl2591
 adafruit-circuitpython-mlx90640
 adafruit-blinka
-numpy
+numpy                  # already satisfied by apt python3-numpy; never pip-upgrade it
 pyyaml
 smbus2
-# sparkfun-qwiic-fs3000  (install separately, see docs/pi_first_run_checklist.md; the name is UNVERIFIED and a wrong name would stop this whole file)
+pytest
+# sparkfun-qwiic-fs3000  (install separately: .venv/bin/pip install sparkfun-qwiic-fs3000)

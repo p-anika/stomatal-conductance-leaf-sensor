@@ -3,6 +3,7 @@ picamera2 object; the real camera test is in test_sensors_hardware.py (marked ha
 from __future__ import annotations
 
 import copy
+import importlib.util
 import json
 from pathlib import Path
 
@@ -78,6 +79,8 @@ def test_arducam_manual_focus_and_sidecar(tmp_path, default_config):
     assert meta["working_distance_mm"] == 300 and meta["resolution"] == [2304, 1296]
 
 
+@pytest.mark.skipif(importlib.util.find_spec("picamera2") is not None,
+                    reason="picamera2 is installed (Pi): this test checks the laptop error message")
 def test_arducam_without_picamera2_raises_clear_error(default_config):
     cfg = copy.deepcopy(default_config)
     cfg["sensors"]["arducam"]["working_distance_mm"] = 300
