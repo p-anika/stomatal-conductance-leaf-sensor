@@ -1,5 +1,7 @@
 ## 8. Blocked items: CSI-to-HDMI cable (Arducam) and FS3000 (wind)
 
+**Status update (2026-12-22).** The FS3000 and the CSI-to-HDMI kit are both in hand. Camera update (2026-12-22): the CSI-to-HDMI extension passed a 10-minute rpicam-vid test with no errors, the direct 15-pin ribbon also works, and a test photo was clear, so the “Blocked by: Cable” rows below are no longer blocked. Decision: use the extension so the Pi sits about 50 cm from the sensor head. Assumption: with the Pi kept away, its heat does not bias the BME280 air reading or the card and leaf temperatures; an optional check compares sessions with the Pi near the head and about 50 cm away. Bring-up on the Pi (2026-11-27): the BME280, TSL2591 and MLX90640 hardware tests pass; the FS3000 reads correctly when alone on the bus (zero offset about 447 counts, about 0.08 m/s) but every read fails the checksum with all four sensors chained; the camera was not detected yet on that date (see the camera update above). Fixes for the FS3000 and camera are separate tasks.
+
 ### 8.1 Summary
 
 | Item | Blocked by | Write and test now | Do when the part arrives |
@@ -28,7 +30,7 @@
 
 **When the cable arrives**
 
-1. Power the Pi off. Connect the extension kit between the Arducam and the Pi’s camera (CSI) connector, not the display connector. Seat the ribbon fully with the contacts the right way round and close the latch. Power on.
+1. Power the Pi off. Connect the Arducam to the Pi’s camera (CSI) connector, not the display connector, through the CSI-to-HDMI extension kit (decision 2026-12-22; a direct 15-pin ribbon also works). Seat the ribbon fully with the contacts the right way round and close the latch. Power on.
 2. Check detection: rpicam-hello --list-cameras (libcamera-hello on older Raspberry Pi OS). Expect an imx708 entry. If none appears, reseat both ends of the extension and check the connector.
 3. Install: sudo apt install -y python3-picamera2 python3-opencv. If you use a virtual environment on the Pi, create it with --system-site-packages so picamera2 is visible.
 4. Run hardware\_tests/test\_arducam.py. Confirm a clean image. If the long cable causes frame errors or dropouts, reseat it, shorten it, or lower the resolution, and record the finding in docs/pi\_setup.md.

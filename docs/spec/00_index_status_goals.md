@@ -10,8 +10,8 @@ Task tags used throughout:
 
 - **\[READY\]** can be done now, on any computer, with no hardware.
 - **\[PI\]** needs the Raspberry Pi with the sensors that already work (BME280, TSL2591, MLX90640).
-- **\[BLOCKED-CAM\]** needs the CSI-to-HDMI extension cable so the Arducam camera can be connected. Write and unit-test the code now; run it on hardware when the cable arrives.
-- **\[BLOCKED-WIND\]** needs the SparkFun FS3000 wind sensor (shipped, in delivery). Same rule.
+- **\[BLOCKED-CAM\]** needs the Arducam camera connected and detected on the Pi. Write and unit-test the code now; run it on hardware when the camera is detected. (Update 2026-12-22: no longer blocked. The camera works over the CSI-to-HDMI extension, which is used so the Pi sits about 50 cm from the sensor head, and also over a direct 15-pin ribbon, Section 8.2.)
+- **\[BLOCKED-WIND\]** needs the SparkFun FS3000 wind sensor working in the full sensor chain (in hand; every read fails the checksum when chained with the other sensors, bring-up 2026-11-27, Section 8.3). Same rule.
 - **\[OWNER\]** a physical task or a decision only the project owner can make.
 - **P0 / P1 / P2**: priority. P0 is required for the core claim, P1 for the machine-learning claim, P2 is optional polish. \[DEFER\] marks work that is worthwhile but must not start until Tier 1 works end to end (a real card\_direct g\_s from a session, checked against ground truth); where a task is marked DEFER, the plan says which minimal version to build meanwhile.
 
@@ -33,8 +33,8 @@ Task tags used throughout:
 | BME280 | Air temperature, humidity, pressure | Wired, mounted, logging |
 | TSL2591 | Light (lux, visible and IR channels) | Wired, mounted, logging |
 | MLX90640 (32×24 pixels, 55° field of view) | Thermal camera | Wired, mounted, logging |
-| Arducam Camera Module 3 (12 MP, autofocus) | Leaf photos for geometry | Delivered, not mounted; waiting for the CSI-to-HDMI extension cable |
-| SparkFun FS3000 air-velocity sensor | Wind speed at the leaf | Shipped, in delivery |
+| Arducam Camera Module 3 (12 MP, autofocus) | Leaf photos for geometry | Working over the CSI-to-HDMI extension (10-minute rpicam-vid test with no errors, clear test photo; direct 15-pin ribbon also works); Pi about 50 cm from the sensor head |
+| SparkFun FS3000 air-velocity sensor | Wind speed at the leaf | In hand; reads correctly alone, every read fails the checksum with all four sensors chained (bring-up 2026-11-27) |
 | Reference cards (several shapes) | Dry reference | In progress |
 | Measurement lamp (LED flood light) | Constant light during measurements | Not bought yet (recommended) |
 

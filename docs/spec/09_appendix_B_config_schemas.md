@@ -260,7 +260,7 @@ Rules: k\_wm2\_per\_lux is a number above 0 and a\_s\_leaf is a number in (0, 1\
 
 **events.csv columns:** timestamp\_iso, label, note.
 
-**run\_manifest.json fields:** session\_id, start\_iso, end\_iso, clock\_status, clock\_offset\_s, n\_samples, git\_commit, config\_snapshot, calibration\_sha256, package\_versions, sensor\_settings, throttled\_flags.
+**run\_manifest.json fields:** session\_id, start\_iso, end\_iso, clock\_status, clock\_offset\_s, n\_samples, git\_commit, config\_snapshot, calibration\_sha256, package\_versions, sensor\_settings, throttled\_flags ({start, end}: vcgencmd get\_throttled output at start and at stop), session\_flags (session-level flags such as clock\_unsynced), stop\_reason (ctrl\_c or max\_samples).
 
 **data/raw/session\_metadata.csv columns:** session\_id, timestamp\_start, plant\_id, genotype, water\_treatment, reproductive\_stage, block, position, leaf\_position, light\_source, lamp\_distance\_mm, window\_blocked, acclimation\_minutes, fan\_state, working\_distance\_mm, incidence\_angle\_deg, card\_angle\_deg, lamp\_angle\_deg, lamp\_to\_card\_mm, background, card\_id, dry\_reference\_type, wet\_reference\_present, operator, porometer\_gs\_mol, notes.
 
