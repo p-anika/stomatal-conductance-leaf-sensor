@@ -81,6 +81,17 @@ qc:
   overflow_columns: [tsl_full_spectrum, tsl_infrared]
   overflow_count: 65535                 # until the adafruit_tsl2591 library's own limit is checked on the Pi
   timestamp_columns: [timestamp_iso, timestamp]
+  # 2026-12-22: bench tests and per-sensor invalidation (T3.3, T3.4, T4.1)
+  bench_test_plant_id_prefixes: [BENCHTEST]   # list_sessions skips these plant_ids (any case)
+  sensor_columns:                       # a flag invalidates only its sensor's columns
+    bme280: [air_temp_c, humidity_pct, pressure_hpa]
+    tsl2591: [lux, tsl_visible, tsl_infrared, tsl_full_spectrum, tsl_integration_ms]
+    mlx90640: [thermal_min_c, thermal_max_c, thermal_mean_c, leaf_temp_c, leaf_temp_median_c,
+               leaf_temp_std_c, card_temp_c, card_temp_std_c, wet_ref_temp_c]
+    fs3000: [wind_ms, wind_raw]
+  sensor_flags: {sensor_overflow: tsl2591}
+  row_flags: [duplicate_timestamp]      # these and unknown flags exclude the whole row
+  attempt_columns: {fs3000: wind_attempts, mlx90640: thermal_attempts}   # > 1 -> <sensor>_retried
 clock:
   min_valid_date: 2026-10-01            # refuse to start if the system time is earlier (B14)
   allow_unsynced: false
@@ -110,7 +121,7 @@ segmentation:                           # T3.1; ALL PLACEHOLDERS, tune on Arduca
   max_incidence_angle_deg: 60.0         # larger angles raise an error
   min_contrast: 30.0                    # mean ExG (leaf) or darkness (card) inside minus outside the mask; below -> segmentation_failed
 sensors:
-  fs3000: {enabled: false, variant: 1005}
+  fs3000: {enabled: false, variant: 1005, i2c_bus: 3, max_retries: 3, below_zero_margin_counts: 171}   # 2026-12-22 (M1): own bus (TSL2591 also at 0x28); margin PROVISIONAL (A54, M4)
   arducam: {enabled: false, working_distance_mm: null, lens_position: null, resolution: [2304, 1296]}
   mlx90640: {hfov_deg: 55, vfov_deg: 35}   # Adafruit 55 x 35 deg listing; confirm at T7.4
   # T7.1 / M1 / M2 (2026-11-11)
@@ -256,7 +267,7 @@ synthetic:                              # T4.2; used only by ml/synthetic_data.p
 
 Rules: k\_wm2\_per\_lux is a number above 0 and a\_s\_leaf is a number in (0, 1\]; the spatial factors are above 0. For led\_lamp, k stays null in config.yaml with no default and no fallback anywhere. The sunlight value in config.yaml is a reference value, not a calibration, so uncalibrated sunlight also needs allow\_uncalibrated\_k and carries the k\_uncalibrated flag. Values quoted in chat (for example 0.004) are examples, never defaults. Temperature offsets and ROIs get keys when their tasks (T7.4, T7.5) are written.
 
-**data/raw/\<session\_id>/sensor\_log.csv columns:** session\_id, timestamp\_iso, timestamp\_corrected\_iso, monotonic\_s, air\_temp\_c, humidity\_pct, pressure\_hpa, lux, tsl\_visible, tsl\_infrared, tsl\_full\_spectrum, tsl\_gain, tsl\_integration\_ms, wind\_ms, wind\_raw, wind\_status, wind\_source, thermal\_frame\_idx, thermal\_min\_c, thermal\_max\_c, thermal\_mean\_c, leaf\_temp\_c, leaf\_temp\_median\_c, leaf\_temp\_std\_c, leaf\_n\_px, card\_temp\_c, card\_temp\_std\_c, card\_n\_px, wet\_ref\_temp\_c, wet\_ref\_n\_px, image\_file, qc\_flags.
+**data/raw/\<session\_id>/sensor\_log.csv columns:** session\_id, timestamp\_iso, timestamp\_corrected\_iso, monotonic\_s, air\_temp\_c, humidity\_pct, pressure\_hpa, lux, tsl\_visible, tsl\_infrared, tsl\_full\_spectrum, tsl\_gain, tsl\_integration\_ms, wind\_ms, wind\_raw, wind\_status, wind\_source, wind\_attempts, thermal\_frame\_idx, thermal\_attempts, thermal\_min\_c, thermal\_max\_c, thermal\_mean\_c, leaf\_temp\_c, leaf\_temp\_median\_c, leaf\_temp\_std\_c, leaf\_n\_px, card\_temp\_c, card\_temp\_std\_c, card\_n\_px, wet\_ref\_temp\_c, wet\_ref\_n\_px, image\_file, qc\_flags.
 
 **events.csv columns:** timestamp\_iso, label, note.
 

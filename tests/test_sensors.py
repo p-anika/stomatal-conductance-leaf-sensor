@@ -55,12 +55,12 @@ def test_counts_clearly_below_zero_are_reverse_not_zero(default_config):
     assert S.fs3000_counts_to_wind(edge, t, m) == (0.0, S.OK)                 # within the margin: zero flow
     w, st = S.fs3000_counts_to_wind(edge - 1, t, m)
     assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
-    w, st = S.fs3000_counts_to_wind(204, t, m)                                # fan blowing backwards, 2026-12-22
+    w, st = S.fs3000_counts_to_wind(204, t, m)                                # fan blowing backwards (bench test)
     assert st == S.REVERSE_OR_BELOW_ZERO and math.isnan(w)
 
 
 def test_known_gap_of_the_provisional_margin(default_config):
-    """KNOWN GAP (owner 2026-12-22): the backward fan also gave 285-291 counts, which the provisional
+    """KNOWN GAP (owner 2026-12-22): in the 2026-11-27 bench test the backward fan also gave 285-291 counts, which the provisional
     171-count margin still calls 0 m/s ok. M4 (wind_check) will replace it with a per-unit threshold.
     If this test starts failing, the margin changed: update the decision_log and this test."""
     t = default_config["sensors"]["fs3000_table_1005"]

@@ -156,7 +156,7 @@ sensors:
   # below_zero_margin_counts: PROVISIONAL (owner 2026-12-22). Counts below 409 - margin are reported
   #   reverse_or_below_zero (NaN), not 0 m/s. 171 counts = the datasheet accuracy (5 % of 7.23 m/s =
   #   0.36 m/s) divided by the first table slope (1.07 m/s / (915 - 409) counts = 0.00211 m/s per count).
-  #   KNOWN GAP: the owner's runs gave a backward fan at 204, 223 and 285-291 counts; 285-291 pass
+  #   KNOWN GAP: the owner's 2026-11-27 bench test gave a backward fan at 204, 223 and 285-291 counts; 285-291 pass
   #   the 238 cut-off as 0 m/s ok. To be replaced by a per-unit threshold from wind_check.py (M4:
   #   measured zero offset minus k x noise SD, stored in calibration.json).
   fs3000: {enabled: false, variant: 1005, i2c_bus: 3, max_retries: 3, below_zero_margin_counts: 171}
