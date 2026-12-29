@@ -136,7 +136,11 @@ def test_simulated_10_minute_session_produces_every_file(tmp_path, cfg):
     assert m["config_snapshot"] == json.loads(json.dumps(cfg, default=str))   # dates become text
     assert m["calibration_sha256"] == ""
     assert m["sensor_settings"]["simulate"] is True
-    assert m["sensor_settings"]["roi_source"] == "simulated_blocks"
+    assert m["sensor_settings"]["roi_source"] == {"leaf": "simulated_blocks", "card": "simulated_blocks",
+                                                  "wet_ref": "none"}
+    meta = json.loads((folder / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"]["leaf"] == cfg["sensors"]["simulated"]["leaf_block"]      # ROIs used, per session
+    assert m["sensor_settings"]["roi"] == meta["roi"]
     assert s.sensor["timestamp_corrected_iso"].isna().all()
 
 
@@ -251,7 +255,7 @@ def test_simulate_skips_the_prompt(cfg, tmp_path):
 def test_typed_offset_fills_corrected_timestamps(tmp_path):
     typed = iter(["2026-11-11 10:00:30"])
     answers_iter = lambda p: next(typed)                          # noqa: E731
-    code = cl.main(argv(tmp_path, "--max-samples", "3"),
+    code = cl.main(argv(tmp_path, "--max-samples", "3", "--roi-leaf", "8-15,10-19", "--roi-card", "2-5,24-29"),
                    input_fn=answers_iter, deps=deps(FakeClock(), ntp=False, build=always_simulated))
     assert code == 0
     s = load_session(only_session(tmp_path).name, raw_dir=tmp_path / "data" / "raw")
@@ -408,3 +412,118 @@ def test_manifest_fields_and_git(tmp_path, cfg):
     assert m["throttled_flags"] == {"start": "throttled=0x0", "end": None}
     assert m["end_iso"] is None and m["n_samples"] == 0
     assert "numpy" in m["package_versions"]
+
+
+# ---------------------------------------------------------------- per-session ROIs (T7.4, owner change 2026-12-28)
+
+def write_cal(tmp_path: Path) -> Path:
+    path = tmp_path / "cal.json"
+    path.write_text(json.dumps({
+        "roi": {"leaf": [9, 15, 11, 19], "card": [3, 5, 25, 29], "wet_ref": [19, 22, 3, 6]},
+        "roi_definition": {"typed": {"leaf": [8, 16, 10, 20], "card": [2, 6, 24, 30], "wet_ref": [18, 23, 2, 7]},
+                           "working_distance_mm": 200.0}}), encoding="utf-8")
+    return path
+
+
+class Responder:
+    """Answers prompts by their first words; records every prompt seen."""
+
+    def __init__(self, **replies: list[str]):
+        self.replies = {k: list(v) for k, v in replies.items()}
+        self.seen: list[str] = []
+
+    def __call__(self, prompt: str) -> str:
+        self.seen.append(prompt)
+        for key, answers in self.replies.items():
+            if prompt.lower().startswith(key) and answers:
+                return answers.pop(0)
+        raise AssertionError(f"unexpected prompt: {prompt}")
+
+
+def run_real(tmp_path: Path, responder, *extra: str, **kw) -> int:
+    """A non --simulate run on a laptop: simulated sensors stand in for the real ones."""
+    return cl.main(argv(tmp_path, "--max-samples", "3", "--calibration", str(write_cal(tmp_path)), *extra, **kw),
+                   input_fn=responder, deps=deps(FakeClock(), ntp=True, build=always_simulated))
+
+
+def sessions(tmp_path: Path) -> list[Path]:
+    return sorted(p for p in (tmp_path / "data" / "raw").iterdir() if p.is_dir())
+
+
+def test_enter_keeps_calibration_rois_and_files_are_saved(tmp_path, cfg):
+    r = Responder(leaf=[""], card=[""])
+    assert run_real(tmp_path, r) == 0
+    folder = only_session(tmp_path)
+    meta = json.loads((folder / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"] == {"leaf": [9, 15, 11, 19], "card": [3, 5, 25, 29], "wet_ref": [19, 22, 3, 6]}
+    assert meta["roi_typed"]["leaf"] == [8, 16, 10, 20]
+    assert meta["roi_source"] == {"leaf": "calibration", "card": "calibration", "wet_ref": "calibration"}
+    assert meta["roi_n_pure_px"] == {"leaf": 48, "card": 8, "wet_ref": 9}
+    manifest = json.loads((folder / "run_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["sensor_settings"]["roi"] == meta["roi"]
+    log = pd.read_csv(folder / "sensor_log.csv")
+    assert log["leaf_n_px"].between(40, 48).all()         # 48 pure pixels minus any MAD-trimmed outliers
+    assert (folder / "roi_overlay.png").is_file()
+    assert (folder / "roi_preview_frame.f32").stat().st_size == 768 * 4
+    assert (tmp_path / "data" / "processed" / "roi_preview" / "roi_frame_latest.png").is_file()
+
+
+def test_typed_leaf_overrides_and_small_roi_warns(tmp_path, capsys):
+    r = Responder(leaf=["9-10,11-12", "8-11,10-14"], card=[""])       # first: too small, asked again
+    assert run_real(tmp_path, r) == 0
+    out = capsys.readouterr().out
+    assert "too small" in out and "WARNING" in out                     # pure 2 x 3 = 6 < 2 x 6
+    meta = json.loads((only_session(tmp_path) / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"]["leaf"] == [9, 11, 11, 14] and meta["roi_source"]["leaf"] == "typed"
+    assert "6 pure pixels" in out
+
+
+def test_same_card_is_not_asked_again_and_leaf_defaults_to_previous(tmp_path):
+    assert run_real(tmp_path, Responder(leaf=["8-15,12-19"], card=["2-5,23-29"])) == 0
+    r = Responder(leaf=[""])                                          # no card prompt this time
+    assert run_real(tmp_path, r, plant_id="HK-04") == 0
+    assert not any(p.lower().startswith("card") for p in r.seen)
+    assert "rows 8-15, cols 12-19" in r.seen[0]                        # previous session's leaf shown
+    second = [p for p in sessions(tmp_path) if p.name.startswith("HK-04")][0]
+    meta = json.loads((second / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi_source"]["card"] == "previous_session_same_card"
+    assert meta["roi_source"]["leaf"] == "previous_session"
+    assert meta["roi"]["card"] == [3, 5, 24, 29]
+
+
+def test_new_card_id_asks_for_the_card(tmp_path):
+    assert run_real(tmp_path, Responder(leaf=[""], card=[""])) == 0
+    r = Responder(leaf=[""], card=[""])
+    assert run_real(tmp_path, r, plant_id="HK-04", card_id="card02") == 0
+    assert any(p.lower().startswith("card") for p in r.seen)
+
+
+def test_flags_skip_prompts(tmp_path):
+    assert run_real(tmp_path, Responder(), "--roi-leaf", "8-15,10-19", "--roi-card", "none") == 0
+    meta = json.loads((only_session(tmp_path) / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"]["leaf"] == [9, 15, 11, 19] and meta["roi"]["card"] is None
+    assert meta["roi_source"]["leaf"] == "flag"
+
+
+def test_too_small_flag_refuses_and_writes_no_session(tmp_path):
+    assert run_real(tmp_path, Responder(), "--roi-leaf", "8-9,10-11", "--roi-card", "none") == 2
+    assert not (tmp_path / "data" / "raw").exists() or sessions(tmp_path) == []
+
+
+def test_no_wet_reference_present_means_no_wet_roi(tmp_path):
+    assert run_real(tmp_path, Responder(leaf=[""], card=[""]), wet_reference_present="false") == 0
+    meta = json.loads((only_session(tmp_path) / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"]["wet_ref"] is None and meta["roi_source"]["wet_ref"] == "no_wet_reference"
+
+
+def test_working_distance_change_is_warned(tmp_path, caplog):
+    assert run_real(tmp_path, Responder(leaf=[""], card=[""]), working_distance_mm="150") == 0
+    assert "working distance" in caplog.text and "200" in caplog.text
+
+
+def test_simulate_takes_roi_flags_without_prompting(tmp_path):
+    code = cl.main(argv(tmp_path, "--simulate", "--max-samples", "2", "--roi-leaf", "9-13,12-17"),
+                   input_fn=no_input, deps=deps(FakeClock()))
+    assert code == 0
+    meta = json.loads((only_session(tmp_path) / "session.json").read_text(encoding="utf-8"))
+    assert meta["roi"]["leaf"] == [10, 13, 13, 17] and meta["roi_source"]["card"] == "simulated_blocks"

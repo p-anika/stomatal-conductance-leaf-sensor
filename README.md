@@ -60,6 +60,7 @@ python3 hardware_tests/test_mlx90640.py
 | requirements-pi.txt | n/a | Untested on hardware | Not installed or pinned on the Pi yet |
 | hardware_tests/ (BME280, TSL2591, MLX90640) | n/a (Pi scripts) | Untested on hardware for this version | The spec lists them as done; an early debug log from 2026-09-01 exists. Re-run and paste output to confirm |
 | acquisition/combined_logger.py | none | Untested on hardware for this version | Old version made the 2026-09-01 debug log; rewrite planned in a later phase |
+| calibration/define_thermal_rois.py (T7.4: ROIs, per-session ROIs in the logger, recompute) | pass (2026-12-28) | Untested on hardware | Laptop path (--session, --recompute) tested; --live and the logger's session-start ROI prompt need the Pi. See docs/hardware/define_thermal_rois.md |
 | acquisition/session_metadata.py | none | not needed | To be extended in Phase 2 |
 | processing/physics_baseline.py, gs_calculator.py, energy_balance_utils.py | none | not needed | Old physics; to be corrected in Phase 1 (assumptions A1 to A3) |
 | Camera (Arducam), wind sensor (FS3000) | n/a | Untested on hardware | Blocked: parts not set up yet |

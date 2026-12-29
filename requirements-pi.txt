@@ -1,12 +1,15 @@
 # Raspberry Pi packages (T0.3). Install on the Pi only, in a venv made with --system-site-packages.
 #
 # From apt, NOT pip (Debian builds that match each other; a newer pip numpy next to apt pandas can break):
-#   sudo apt install -y python3-picamera2 python3-numpy python3-scipy python3-pandas
+#   sudo apt install -y python3-picamera2 python3-numpy python3-scipy python3-pandas python3-matplotlib
 #   python3-picamera2  camera (acquisition/camera_capture.py); also brings libcamera
 #   python3-numpy      every module (numpy 2.2.4 on the Pi, 2026-12-22)
 #   python3-scipy      processing/thermal_roi.py (scipy.ndimage), used by the logger
 #   python3-pandas     acquisition/combined_logger.py, processing/qc.py, processing/data_io.py
 #                      (pandas 2.2.3; without it the logger stops with ModuleNotFoundError: pandas)
+#   python3-matplotlib labeled ROI pictures (processing/roi_definition.py): calibration/define_thermal_rois.py
+#                      and the logger's session-start ROI step (T7.4, 2026-12-28; without it the logger
+#                      warns and runs, but saves no picture)
 # python3-pandas also pulls in python-dateutil and tzdata.
 #
 # FS3000 (T7.1, 2026-11-11): smbus2 for the raw datasheet read; the SparkFun library is used only by

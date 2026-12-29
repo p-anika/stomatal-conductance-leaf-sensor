@@ -18,14 +18,14 @@ pass their hardware tests.
 ## Setup and wiring (with pin names)
 The wiring is the same as for the sensors: pin 1 3.3 V, pin 3 SDA (GPIO2), pin 5 SCL (GPIO3) and pin 6 GND.
 
-**Regions of interest (ROIs).** The leaf, card and wet-reference temperatures come from rectangles
-in `calibration/calibration.json`. The full tool for drawing them (T7.4) is not written yet. Until it
-is, you can type them by hand in this format:
-```json
-{ "roi": { "leaf": [8, 16, 10, 20], "card": [2, 6, 24, 30] } }
-```
-Each rectangle is `[first row, last row + 1, first column, last column + 1]` on the 24 × 32 thermal
-frame. Rows count from 0 at the top and columns from 0 at the left.
+**Regions of interest (ROIs).** Updated 2026-12-28 (T7.4): see `docs/hardware/define_thermal_rois.md`.
+The wet-reference ROI and the default leaf and card ROIs are in `calibration/calibration.json`, written
+by `python -m calibration.define_thermal_rois`. At every session start the logger saves a labeled
+picture (`data/processed/roi_preview/roi_frame_latest.png`) and asks you to confirm (Enter) or retype
+the leaf ROI, and the card ROI when `card_id` changed. `--roi-leaf 8-15,10-19` / `--roi-card ...`
+skip the questions. The ROIs used are saved in the session's `session.json` and `run_manifest.json`.
+Stored rectangles are `[first row, last row + 1, first column, last column + 1]` of the *pure* pixels;
+what you type is inclusive (`8-15` = rows 8 to 15).
 
 **Rule: choose ROIs from where the leaf and card physically are (image geometry), never from
 which pixels look hot or cold.** Choosing by temperature would bias the result towards what you

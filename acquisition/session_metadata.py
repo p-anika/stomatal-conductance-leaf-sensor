@@ -307,11 +307,18 @@ def _csv_value(v: Any) -> str:
 
 def start_session(raw: Mapping[str, Any], cfg: dict[str, Any], root: str | Path = ".",
                   manifest_path: str | Path | None = None,
-                  now: datetime | None = None) -> SessionMetadata:
+                  now: datetime | None = None,
+                  extra: Mapping[str, Any] | None = None) -> SessionMetadata:
     """Validate, then write data/raw/<session_id>/session.json and append one row to
     data/raw/session_metadata.csv (both under root). Nothing is written if validation
-    fails, the CSV header is not current, or session.json already exists."""
+    fails, the CSV header is not current, or session.json already exists.
+    extra: more keys for session.json only (not the CSV), for example the ROIs the logger uses
+    (T7.4); they may not reuse a metadata field name."""
     s = make_session(raw, cfg, now)
+    extra = dict(extra or {})
+    clash = sorted(set(extra) & set(FIELDNAMES))
+    if clash:
+        raise ValueError(f"session.json extra keys {clash} clash with metadata fields")
     root = Path(root)
     csv_path = root / METADATA_RELPATH
     check_metadata_file(csv_path)
@@ -323,7 +330,7 @@ def start_session(raw: Mapping[str, Any], cfg: dict[str, Any], root: str | Path 
 
     session_dir.mkdir(parents=True, exist_ok=True)
     with open(json_path, "x", encoding="utf-8") as f:        # "x": fail rather than overwrite
-        json.dump(asdict(s), f, indent=2)
+        json.dump({**asdict(s), **extra}, f, indent=2)
     new_file = not csv_path.exists()
     with open(csv_path, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDNAMES)

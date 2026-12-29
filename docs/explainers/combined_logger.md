@@ -109,8 +109,10 @@ entered the true time and the offset was applied to all timestamps.
   still shows the true spacing.
 - **No RTC module yet**, and the typed time is not re-checked at the end of the session (deferred
   B14 parts).
-- **The ROI format in calibration.json is provisional** until T7.4. Without ROIs, the leaf, card and
-  wet-reference columns are blank.
+- **ROIs (updated 2026-12-28, T7.4).** The provisional calibration.json format is now final: `roi`
+  holds pure-pixel rectangles, and `roi_definition` records how they were made. The ROIs each session
+  uses are chosen at session start and stored in session.json; see `docs/explainers/define_thermal_rois.md`.
+  Without any ROI, the leaf, card and wet-reference columns are blank.
 - **The simulated thermal frame has no wet-reference block**, so the wet-reference columns are
   blank in simulation.
 - **Only range checks run while logging.** Spike checks need the neighbouring rows and run later in

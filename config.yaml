@@ -77,6 +77,13 @@ acquisition:
   roi_mad_k: 3.0                        # trim ROI pixels more than k x 1.4826 x MAD from the median
   min_pixel_coverage: 1.0               # keep a thermal pixel only if this fraction lies inside the leaf mask
   warp_supersample: 4                   # sample points per thermal pixel side when warping an RGB mask
+  # Added in T7.4 (2026-12-28, see decision_log). ROI definition and per-session ROIs.
+  roi_erode_px: 1                       # edge rings removed from a typed ROI -> pure pixels (raise if the mug test shows wider blur)
+  roi_small_warn_factor: 2.0            # warn (not refuse) when pure pixels < this x min_roi_pixels (owner, 2026-12-28)
+  roi_define_n_frames: 10               # frames averaged for the ROI picture (live, at session start, or from a session)
+  roi_png_px_per_pixel: 36              # screen pixels per thermal pixel in the labeled PNG
+  roi_png_annotate_temps: true          # write each pixel's temperature on the PNG
+  roi_distance_warn_mm: 10              # warn when working distance differs from the ROI-definition distance by more
 qc:                                     # Added in T3.3 (2026-11-09); ranges from spec T3.3
   ranges:                               # [low, high], inclusive; null = no limit
     air_temp_c: [-10.0, 50.0]

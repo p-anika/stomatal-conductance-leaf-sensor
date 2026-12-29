@@ -11,7 +11,14 @@ Order of steps (decision_log 2026-11-11, T7.2):
     true time from a phone and store clock_offset_s = typed time - system time [s];
  3. build the sensors (real, simulated or null; acquisition.sensors), so a missing sensor stops
     the run before any session folder exists;
- 4. start_session: data/raw/<session_id>/session.json and one row in session_metadata.csv;
+ 3b. per-session ROIs (T7.4, owner decision 2026-12-28): average acquisition.roi_define_n_frames
+    frames, save a labeled PNG (data/processed/roi_preview/roi_frame_latest.png) with the default
+    ROIs drawn, then confirm (Enter) or retype the leaf ROI, and the card ROI when card_id differs
+    from the previous session (--roi-leaf / --roi-card skip the prompts). The wet reference comes
+    from calibration.json. With --simulate nothing is asked;
+ 4. start_session: data/raw/<session_id>/session.json (with the ROIs used: roi, roi_typed,
+    roi_source, roi_n_pure_px, roi_erode_px) and one row in session_metadata.csv; the averaged frame
+    and an overlay go to roi_preview_frame.f32 and roi_overlay.png in the session folder;
  5. write run_manifest.json and an empty events.csv (header only);
  6. every acquisition.log_interval_sec: read all sensors, append the thermal frame to
     thermal_frames.f32, compute leaf / card / wet-reference ROI statistics, range-check, write one
@@ -59,12 +66,15 @@ from acquisition.sensors import (OK, UNAVAILABLE, NullFs3000Sensor, SensorSet, S
 from processing.config import load_calibration, load_config
 from processing.data_io import EVENTS_COLUMNS, SENSOR_LOG_COLUMNS
 from processing.qc import SEP, qc_flag_table
-from processing.thermal_roi import MLX_COLS, MLX_ROWS, MLX_SHAPE, rect_mask, roi_stats
+from processing.roi_definition import (ROI_NAMES, RoiChoice, as_rect, calibration_rois, check_roi,
+                                       choice_message, describe_rect, distance_mismatch, mean_frame,
+                                       parse_roi_text, roi_columns, save_roi_png)
+from processing.thermal_roi import MLX_COLS, MLX_ROWS, MLX_SHAPE
 
 logger = logging.getLogger(__name__)
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CALIBRATION = REPO_ROOT / "calibration" / "calibration.json"
-ROI_NAMES = ("leaf", "card", "wet_ref")
+ROI_PREVIEW_RELPATH = Path("data") / "processed" / "roi_preview" / "roi_frame_latest.png"
 FRAME_DTYPE = "<f4"                                   # float32 little-endian (B13)
 PACKAGES = ("numpy", "scipy", "pandas", "pyyaml", "adafruit-circuitpython-bme280",
             "adafruit-circuitpython-tsl2591", "adafruit-circuitpython-mlx90640", "adafruit-blinka",
@@ -208,41 +218,147 @@ def resolve_clock(cfg: dict[str, Any], metadata_csv: Path, simulate: bool, allow
     return ClockResult("manual_offset", offset, tuple(flags))
 
 
-# ---------------------------------------------------------------- ROIs (provisional calibration.json format)
+# ---------------------------------------------------------------- ROIs (T7.4; per session, owner decision 2026-12-28)
 
 def roi_rects(cal: Mapping[str, Any], cfg: dict[str, Any], simulate: bool
               ) -> tuple[dict[str, tuple[int, int, int, int] | None], str]:
-    """ROI rectangles [r0, r1, c0, c1) (rows, columns of the 24 x 32 frame) for leaf, card, wet_ref.
-    Provisional format (owner-approved 2026-11-11, until T7.4): calibration.json
-    "roi": {"leaf": [r0, r1, c0, c1], "card": [...], "wet_ref": [...]}.
-    Source: "calibration" if any ROI is there; else with simulate the sensors.simulated leaf and
-    card blocks ("simulated_blocks"); else "none" (ROI columns stay blank).
-    ROIs are chosen from where the leaf and card physically are, never from hot or cold pixels."""
-    raw = cal.get("roi") or {}
-    if not isinstance(raw, Mapping):
-        raise ValueError("calibration.json roi must be an object like {\"leaf\": [r0, r1, c0, c1]}")
+    """Calibration-time ROI rectangles [r0, r1, c0, c1) (pure pixels, rows and columns of the 24 x 32
+    frame) for leaf, card, wet_ref from calibration.json "roi" (written by
+    calibration/define_thermal_rois.py). Source: "calibration" if any ROI is there; else with
+    simulate the sensors.simulated leaf and card blocks ("simulated_blocks"); else "none".
+    These are only the defaults: the ROIs a session uses come from choose_session_rois."""
+    pure, _ = calibration_rois(cal)
+    if any(v is not None for v in pure.values()):
+        return pure, "calibration"
     out: dict[str, tuple[int, int, int, int] | None] = {n: None for n in ROI_NAMES}
-    if raw:
-        source = "calibration"
-        for name, rect in raw.items():
-            if name not in ROI_NAMES:
-                raise ValueError(f"calibration.json roi.{name}: unknown region; use {list(ROI_NAMES)}")
-            if rect is None:
-                continue
-            if not (isinstance(rect, (list, tuple)) and len(rect) == 4 and all(isinstance(v, int) for v in rect)):
-                raise ValueError(f"calibration.json roi.{name} must be four whole numbers [r0, r1, c0, c1], got {rect!r}")
-            try:
-                rect_mask(*rect)
-            except ValueError as e:
-                raise ValueError(f"calibration.json roi.{name}: {e}") from e
-            out[name] = tuple(rect)
-    elif simulate:
-        source = "simulated_blocks"
+    if simulate:
         sim = cfg["sensors"]["simulated"]
         out["leaf"], out["card"] = tuple(sim["leaf_block"]), tuple(sim["card_block"])
+        return out, "simulated_blocks"
+    return out, "none"
+
+
+def previous_session(raw_dir: Path) -> dict[str, Any] | None:
+    """session.json of the latest session (largest timestamp_start) under raw_dir, or None.
+    Unreadable files are skipped with a warning."""
+    best: tuple[datetime, dict[str, Any]] | None = None
+    for path in Path(raw_dir).glob("*/session.json"):
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+            t = datetime.fromisoformat(str(meta["timestamp_start"]))
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            logger.warning("skipping %s when looking for the previous session: %s", path, e)
+            continue
+        if t.tzinfo is None:
+            continue
+        if best is None or t > best[0]:
+            best = (t, meta)
+    return None if best is None else best[1]
+
+
+def default_rois(cfg: dict[str, Any], cal: Mapping[str, Any], previous: Mapping[str, Any] | None,
+                 wet_present: bool, simulate: bool) -> dict[str, RoiChoice]:
+    """ROI shown before any prompt. leaf, card: previous session's ROI (not in simulate), else
+    calibration.json, else (simulate) the simulated blocks, else none. wet_ref: calibration.json
+    (fixed wet reference), or none when wet_reference_present is false."""
+    cal_pure, cal_typed = calibration_rois(cal)
+    prev = previous.get("roi") if previous else None
+    prev = prev if isinstance(prev, Mapping) and not simulate else {}
+    prev_typed = (previous or {}).get("roi_typed") or {}
+    sim = cfg["sensors"]["simulated"]
+    out: dict[str, RoiChoice] = {}
+    for n in ("leaf", "card"):
+        p = as_rect(prev.get(n), f"previous session.json roi.{n}") if n in prev else None
+        if p is not None:
+            out[n] = check_roi(n, as_rect(prev_typed.get(n), f"previous session roi_typed.{n}"), cfg,
+                               "previous_session", pure=p)
+        elif cal_pure[n] is not None:
+            out[n] = check_roi(n, cal_typed[n], cfg, "calibration", pure=cal_pure[n])
+        elif simulate:
+            out[n] = check_roi(n, None, cfg, "simulated_blocks", pure=tuple(sim[f"{n}_block"]))
+        else:
+            out[n] = check_roi(n, None, cfg, "none")
+    if not wet_present:
+        out["wet_ref"] = check_roi("wet_ref", None, cfg, "no_wet_reference")
+    elif cal_pure["wet_ref"] is not None:
+        out["wet_ref"] = check_roi("wet_ref", cal_typed["wet_ref"], cfg, "calibration", pure=cal_pure["wet_ref"])
     else:
-        source = "none"
-    return out, source
+        out["wet_ref"] = check_roi("wet_ref", None, cfg, "none")
+    return out
+
+
+def _ask_roi(name: str, default: RoiChoice, cfg: dict[str, Any], input_fn: Callable[[str], str]) -> RoiChoice:
+    """Quick prompt: Enter keeps the shown ROI; a typed range replaces it; too small -> asked again."""
+    label = {"leaf": "Leaf", "card": "Card", "wet_ref": "Wet reference"}[name]
+    shown = (f"{describe_rect(default.typed or default.pure)} from {default.source}"
+             if default.pure is not None else "none")
+    while True:
+        text = input_fn(f"{label} ROI [{shown}]  Enter = keep, or type rows,cols like 8-14,10-20, or none: ")
+        if not text.strip():
+            choice = default
+        else:
+            try:
+                choice = check_roi(name, parse_roi_text(text), cfg, "typed")
+            except ValueError as e:
+                print(f"  {e}. Try again.")                    # interactive feedback
+                continue
+        if choice.status == "too_small":
+            print(f"  {choice_message(choice, cfg)}. Try again.")
+            continue
+        print(f"  {choice_message(choice, cfg)}")
+        return choice
+
+
+def choose_session_rois(cfg: dict[str, Any], defaults: Mapping[str, RoiChoice],
+                        flags: Mapping[str, str | None], previous: Mapping[str, Any] | None,
+                        card_id: str | None, simulate: bool, input_fn: Callable[[str], str]
+                        ) -> dict[str, RoiChoice]:
+    """The ROIs this session uses (owner decision 2026-12-28: leaf and card change between sessions).
+    leaf: --roi-leaf, else (not simulate) ask with the default shown, else the default.
+    card: --roi-card; else in simulate the default; else if the previous session used the same card_id
+    its card ROI is kept without asking; else ask. wet_ref: the default (calibration.json), never asked.
+    A flag ROI that is too small raises ValueError. Every ROI is printed with its pure-pixel count."""
+    out: dict[str, RoiChoice] = {}
+    for n in ("leaf", "card"):
+        if flags.get(n) is not None:
+            c = check_roi(n, parse_roi_text(flags[n]), cfg, "flag")
+            if c.status == "too_small":
+                raise ValueError(f"--roi-{n}: {choice_message(c, cfg)}")
+            print(choice_message(c, cfg))
+        elif simulate:
+            c = defaults[n]
+        elif (n == "card" and previous is not None and defaults[n].source == "previous_session"
+              and (previous.get("card_id") or None) == (card_id or None)):
+            c = RoiChoice(**{**defaults[n].__dict__, "source": "previous_session_same_card"})
+            print(choice_message(c, cfg) + "  (same card_id as the previous session: kept)")
+        else:
+            c = _ask_roi(n, defaults[n], cfg, input_fn)
+        out[n] = c
+    out["wet_ref"] = defaults["wet_ref"]
+    if not simulate:
+        print(choice_message(out["wet_ref"], cfg))
+    return out
+
+
+def capture_preview(sensor: Any, n_frames: int) -> np.ndarray | None:
+    """Mean of up to n_frames good MLX90640 frames [deg C] for the ROI picture; None if none was good.
+    These frames are not part of thermal_frames.f32 (logging has not started)."""
+    good = []
+    for _ in range(int(n_frames)):
+        r = sensor.read()
+        if r.status == OK and r.frame_c is not None:
+            good.append(np.asarray(r.frame_c, dtype=float))
+    return mean_frame(np.stack(good)) if good else None
+
+
+def _save_png(frame: np.ndarray, path: Path, cfg: dict[str, Any], choices: Mapping[str, RoiChoice],
+              title: str) -> Path | None:
+    try:
+        # No per-pixel temperatures: they take seconds to draw, and this runs at every session start.
+        return save_roi_png(frame, path, cfg, choices=choices, title=title, annotate=False)
+    except ImportError as e:
+        logger.warning("ROI picture not saved (%s); on the Pi: sudo apt install python3-matplotlib", e)
+        return None
 
 
 # ---------------------------------------------------------------- thermal frame file (B13)
@@ -364,16 +480,10 @@ def make_row(cfg: dict[str, Any], session_id: str, now: datetime, offset_s: floa
              image_file: str) -> dict[str, str]:
     """One sensor_log.csv row as text, in Appendix B column order. Temperatures deg C, humidity %,
     pressure hPa, light lux (raw), wind m/s. ROI statistics from processing.thermal_roi.roi_stats
-    (one MAD-trim pass); an invalid or missing ROI leaves its columns blank."""
+    (one MAD-trim pass, via processing.roi_definition.roi_columns); an invalid or missing ROI leaves
+    its temperature columns blank."""
     frame = thermal.frame_c if thermal.status == OK and thermal.frame_c is not None else None
-    stats = {n: (roi_stats(frame, rect_mask(*r), cfg) if frame is not None and r is not None else None)
-             for n, r in rois.items()}
-
-    def roi(name: str, attr: str) -> Any:
-        s = stats.get(name)
-        if s is None:
-            return None
-        return s.n_px if attr == "n_px" else (getattr(s, attr) if s.valid else None)
+    roi_cols = roi_columns(frame, rois, cfg)        # same function as the recompute tool (T7.4)
 
     wind_on = not isinstance(sensors.fs3000, NullFs3000Sensor)
     wind_source = ("simulated" if type(sensors.fs3000).__name__.startswith("Simulated") else "sensor") if wind_on else ""
@@ -389,11 +499,7 @@ def make_row(cfg: dict[str, Any], session_id: str, now: datetime, offset_s: floa
         "thermal_min_c": float(np.nanmin(frame)) if frame is not None else None,
         "thermal_max_c": float(np.nanmax(frame)) if frame is not None else None,
         "thermal_mean_c": float(np.nanmean(frame)) if frame is not None else None,
-        "leaf_temp_c": roi("leaf", "mean_c"), "leaf_temp_median_c": roi("leaf", "median_c"),
-        "leaf_temp_std_c": roi("leaf", "std_c"), "leaf_n_px": roi("leaf", "n_px"),
-        "card_temp_c": roi("card", "mean_c"), "card_temp_std_c": roi("card", "std_c"),
-        "card_n_px": roi("card", "n_px"), "wet_ref_temp_c": roi("wet_ref", "mean_c"),
-        "wet_ref_n_px": roi("wet_ref", "n_px"),
+        **roi_cols,
     }
     flags = _status_flags(bme, tsl, thermal, wind)
     one = pd.DataFrame([{k: (np.nan if v is None else float(v)) for k, v in nums.items()}])
@@ -506,11 +612,15 @@ def build_parser() -> argparse.ArgumentParser:
                    help="stop after this many rows (default: run until Ctrl+C)")
     p.add_argument("--calibration", default=str(DEFAULT_CALIBRATION), help="path to calibration.json")
     p.add_argument("--seed", type=int, default=0, help="random seed for --simulate")
+    p.add_argument("--roi-leaf", default=None, metavar="ROWS,COLS",
+                   help="leaf ROI for this session, inclusive rows,cols like 8-14,10-20 (or none); skips the prompt")
+    p.add_argument("--roi-card", default=None, metavar="ROWS,COLS",
+                   help="card ROI for this session, like --roi-leaf; skips the prompt")
     return p
 
 
 def _sensor_settings(cfg: dict[str, Any], sensors: SensorSet, simulate: bool,
-                     rois: Mapping[str, Any], roi_source: str) -> dict[str, Any]:
+                     choices: Mapping[str, RoiChoice]) -> dict[str, Any]:
     acq, s = cfg["acquisition"], cfg["sensors"]
     return {
         "simulate": simulate, "synthetic": simulate,
@@ -521,9 +631,19 @@ def _sensor_settings(cfg: dict[str, Any], sensors: SensorSet, simulate: bool,
         "thermal_frame_format": "float32 little-endian, 768 values per frame, row-major 24 x 32, deg C",
         "tsl2591": s["tsl2591"], "mlx90640_max_retries": s["mlx90640_max_retries"],
         "fs3000": s["fs3000"], "arducam": s["arducam"],
-        "roi": {k: (list(v) if v else None) for k, v in rois.items()}, "roi_source": roi_source,
+        **_roi_record(cfg, choices),
         "min_roi_pixels": acq["min_roi_pixels"], "roi_mad_k": acq["roi_mad_k"],
     }
+
+
+def _roi_record(cfg: dict[str, Any], choices: Mapping[str, RoiChoice]) -> dict[str, Any]:
+    """The ROIs a session used, for session.json and run_manifest.json sensor_settings.
+    roi = pure rectangles [r0, r1, c0, c1) that were averaged; roi_typed = the rectangles typed."""
+    return {"roi": {n: (list(c.pure) if c.pure else None) for n, c in choices.items()},
+            "roi_typed": {n: (list(c.typed) if c.typed else None) for n, c in choices.items()},
+            "roi_source": {n: c.source for n, c in choices.items()},
+            "roi_n_pure_px": {n: c.n_pure for n, c in choices.items()},
+            "roi_erode_px": int(cfg["acquisition"]["roi_erode_px"])}
 
 
 def main(argv: list[str] | None = None, input_fn: Callable[[str], str] = input,
@@ -551,9 +671,16 @@ def main(argv: list[str] | None = None, input_fn: Callable[[str], str] = input,
         logger.error("not started: %s", e)
         return 2
 
+    for n in ("leaf", "card"):
+        text = getattr(args, f"roi_{n}")
+        if text is not None:
+            try:
+                parse_roi_text(text)
+            except ValueError as e:
+                parser.error(f"--roi-{n}: {e}")
     cal = load_calibration(args.calibration)
     try:
-        rois, roi_source = roi_rects(cal, cfg, args.simulate)
+        calibration_rois(cal)                                                # malformed ROI: stop now
         sensors = deps.build_sensors(                                       # step 3
             cfg, simulate=args.simulate,
             light_source=sm.parse_field("light_source", answers["light_source"], cfg),
@@ -564,13 +691,40 @@ def main(argv: list[str] | None = None, input_fn: Callable[[str], str] = input,
     except SensorUnavailable as e:
         logger.error("not started: %s", e)
         return 1
-    if roi_source == "none":
-        logger.warning("no ROIs in %s: leaf, card and wet-reference columns will be blank until "
-                       "T7.4 writes them", args.calibration)
+
+    # step 3b (T7.4): per-session ROIs, chosen on a labeled picture of the current frame
+    distance = sm.parse_field("working_distance_mm", answers["working_distance_mm"], cfg)
+    mismatch = distance_mismatch(cal, distance, cfg)
+    if mismatch:
+        logger.warning(mismatch)
+    previous = previous_session(root / sm.METADATA_RELPATH.parent)
+    wet_present = bool(sm.parse_field("wet_reference_present", answers["wet_reference_present"], cfg))
+    card_id = sm.parse_field("card_id", answers.get("card_id", ""), cfg) or None
+    try:
+        defaults = default_rois(cfg, cal, previous, wet_present, args.simulate)
+        preview = None
+        if not args.simulate:
+            preview = capture_preview(sensors.mlx90640, cfg["acquisition"]["roi_define_n_frames"])
+            if preview is None:
+                logger.warning("no good thermal frame for the ROI picture; ROIs can still be typed")
+            else:
+                png = _save_png(preview, root / ROI_PREVIEW_RELPATH, cfg, defaults,
+                                "Current frame with the default ROIs (dashed = typed, solid = pure pixels)")
+                if png is not None:
+                    print(f"ROI picture: {png.resolve()}\n  view it on the laptop: scp <user>@<pi>:\"{png.resolve()}\" .")
+        choices = choose_session_rois(cfg, defaults, {"leaf": args.roi_leaf, "card": args.roi_card},
+                                      previous, card_id, args.simulate, input_fn)
+    except ValueError as e:
+        logger.error("not started: %s", e)
+        return 2
+    rois = {n: c.pure for n, c in choices.items()}
+    if rois["leaf"] is None:
+        logger.warning("no leaf ROI: leaf columns will be blank (define one with --roi-leaf or "
+                       "python -m calibration.define_thermal_rois)")
 
     start = deps.now()
     try:                                                                     # step 4
-        session = sm.start_session(answers, cfg, root=root, now=start)
+        session = sm.start_session(answers, cfg, root=root, now=start, extra=_roi_record(cfg, choices))
     except (ValueError, sm.MetadataFileError) as e:
         logger.error("not started: %s", e)
         return 2
@@ -581,10 +735,13 @@ def main(argv: list[str] | None = None, input_fn: Callable[[str], str] = input,
     old_level = root_logger.level
     root_logger.addHandler(handler)
     root_logger.setLevel(logging.INFO)                 # INFO rows reach logger.log even without basicConfig
+    if preview is not None:                       # record of what the ROIs were chosen on (new raw files)
+        preview.astype(FRAME_DTYPE).tofile(session_dir / "roi_preview_frame.f32")
+        _save_png(preview, session_dir / "roi_overlay.png", cfg, choices, f"{session.session_id}: ROIs used")
     try:
         manifest_path = session_dir / "run_manifest.json"                   # step 5
         manifest = build_manifest(session.session_id, start, clock, cfg, Path(args.calibration),
-                                  _sensor_settings(cfg, sensors, args.simulate, rois, roi_source),
+                                  _sensor_settings(cfg, sensors, args.simulate, choices),
                                   deps.run_cmd)
         write_json_atomic(manifest_path, manifest)
         events = session_dir / "events.csv"

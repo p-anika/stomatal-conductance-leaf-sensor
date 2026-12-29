@@ -10,6 +10,8 @@ __pycache__/
 # Raw images and thermal frames are too big for git; back them up separately (spec Section 6)
 data/raw/*/images/
 data/raw/*/thermal_frames.f32
+# Session-start ROI picture, overwritten at every logger start (T7.4)
+data/processed/roi_preview/
 # Segmentation overlays are regenerable from the raw photos (T3.5, owner decision 2026-11-09)
 data/processed/*/overlays/
 
